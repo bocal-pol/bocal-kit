@@ -436,8 +436,22 @@ CI should never be the first place a locally-fixable problem is discovered — C
 limited resource, and a PR that fails for a reason a local check would have caught is a PR that
 burns that budget for nothing.
 
-- Before any `git push` of a branch destined for a PR, run **every local check available for this
-  repo** (validation script, test suite, lint) — never push "to see if CI passes."
+- **The hook enforces this rule. No bypass exists.** The `pre-tool-use.sh` hook (section 4) refuses
+  every `git push` and every PR creation (`gh pr create`, `gh api …/pulls` with POST) until
+  `bash ~/.claude/pr-gate.sh` passes **on the current commit**. A new commit makes the proof invalid:
+  run it again. No environment variable removes this refusal (`GIT_ALLOW_PROTECTED_PUSH` has no
+  effect here). These actions are exempt because they publish no code to test: push of a tag,
+  deletion of a remote branch, `--dry-run`. The agent runs `pr-gate.sh` itself first, whether the
+  user asks for the PR or the agent starts it.
+- `pr-gate.sh` reads the checks of the repository in `.claude/pr-checks.json`
+  (`{"checks": ["cmd", …]}`; an empty array is valid only with a `reason` field). Otherwise it
+  detects `npm test`/`lint`, `composer test`, `pytest`, `dotnet test`. If nothing is declared or
+  detected, it refuses: the repository must declare its checks. It also refuses a dirty working tree
+  and a failure of the `fix-until-green` integrity guard (deleted or weakened tests). Checks that
+  need infrastructure that is not available locally (E2E, services) stay in CI. Do not declare them.
+- The lock constrains the agent. It does not constrain a `git push` typed by hand in a terminal.
+  Never forge the stamp (`.git/claude-pr-gate/`) and never weaken `pr-checks.json` to pass: the hook
+  refuses the stamp write, and a removed check is visible in the PR diff.
 - If a project has a local script that reproduces a CI check exactly, run it with the same
   environment as CI expects — a missing dependency in the invocation (e.g. `git` not in `PATH`) can
   silently change the script's filtering and produce false positives on gitignored files. An
@@ -445,7 +459,8 @@ burns that budget for nothing.
 - If a CI failure is confirmed to be unrelated to the content (e.g. an account with no CI credit, a
   job that never started) after a clean local check: say so explicitly before any workaround
   (`--admin`), never assume it without having verified it.
-- A project with no local check equivalent to the CI check: flag it rather than pushing blind.
+- A project with no local check equivalent to the CI check: the lock refuses the push. The project
+  declares its checks in `.claude/pr-checks.json` rather than pushing blind.
 - **Run every check BEFORE the first push.** CI and review confirm a result. They do not find the
   defects. For a visual change, run the full matrix locally: each themed app × light and dark × 390
   and 1440 px × each screen the change touches. Add the CI checks of the repository that run locally.
