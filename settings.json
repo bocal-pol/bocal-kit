@@ -68,7 +68,7 @@
     ],
     "PreToolUse": [
       {
-        "matcher": "Bash|PowerShell",
+        "matcher": "Bash|PowerShell|Write|Edit",
         "hooks": [
           { "type": "command", "command": "bash ~/.claude/pre-tool-use.sh" }
         ]

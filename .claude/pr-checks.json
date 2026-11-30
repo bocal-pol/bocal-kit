@@ -1,0 +1,5 @@
+{
+  "checks": [
+    "bash tests/test-pr-gate.sh"
+  ]
+}
