@@ -78,8 +78,8 @@ fi
 # Exemption: GIT_ALLOW_PROTECTED_PUSH=1, for history-maintenance operations
 # explicitly approved by the user. That's the path to take rather than
 # neutralizing this file.
-PROTECTED='git[[:space:]]+push([^"]*)[[:space:]:]origin[[:space:]]+(-f[[:space:]]+|--force[[:space:]]+)?(main|master|develop)([[:space:]:"\\]|$)'
-FORCE='git[[:space:]]+push([^"]*)(--force([[:space:]]|$)|--force-with-lease|[[:space:]]-f([[:space:]]|$))'
+PROTECTED='git[[:space:]]+push([^;&|"]*)[[:space:]:]origin[[:space:]]+(-f[[:space:]]+|--force[[:space:]]+)?(main|master|develop)([[:space:]:"\\]|$)'
+FORCE='git[[:space:]]+push([^;&|"]*)(--force([[:space:]]|$)|--force-with-lease|[[:space:]]-f([[:space:]]|$))'
 
 if [ "${GIT_ALLOW_PROTECTED_PUSH:-}" != "1" ]; then
   if printf '%s' "$SCAN" | grep -Eq "$PROTECTED"; then
@@ -104,7 +104,7 @@ fi
 # `GIT_CONFIG_*`: three ways to silently disable pre-commit/commit-msg/pre-push.
 # Exemption: GIT_ALLOW_PROTECTED_PUSH=1 (same lever as the guardrails above —
 # deliberate, explicit maintenance remains possible).
-NO_VERIFY='git[[:space:]]+(commit|push|merge|cherry-pick|rebase|am)([^"]*)(--no-verify|[[:space:]]-n([[:space:]]|$))'
+NO_VERIFY='git[[:space:]]+(commit|push|merge|cherry-pick|rebase|am)([^;&|"]*)(--no-verify|[[:space:]]-n([[:space:]]|$))'
 HOOKS_PATH_OVERRIDE='core\.hookspath[[:space:]]*='
 
 if [ "${GIT_ALLOW_PROTECTED_PUSH:-}" != "1" ]; then

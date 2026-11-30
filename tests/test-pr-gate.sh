@@ -89,6 +89,19 @@ expect_pass "gh pr view"                                    Bash 'gh pr view 12'
 expect_pass "a commit message that mentions gh pr create"   Bash 'git commit -m "docs: explain gh pr create and git push rules"'
 expect_pass "echo that mentions git push"                   Bash 'echo "git push"'
 
+echo "pre-tool-use.sh — section 2 and 3 false positives (patterns crossing ; && |)"
+expect_pass "push --delete then pull origin develop (same line)"   Bash 'git push origin --delete feature/old && git pull -q origin develop'
+expect_pass "push --delete ; git pull origin main"                 Bash 'git push origin --delete feature/old; git pull origin main'
+expect_pass "push --delete followed by rm -f"                      Bash 'git push origin --delete feature/old && rm -f /tmp/x'
+expect_pass "push --delete followed by ls -n"                      Bash 'git push origin --delete feature/old; ls -n'
+expect_pass "commit then an unrelated command with --force"        Bash 'git commit -m "x" && ls --force'
+expect_block "push --force is still refused"                       Bash 'git push --force origin feature/x'
+expect_block "push -f is still refused"                            Bash 'git push -f origin feature/x'
+expect_block "push origin HEAD:main is still refused"              Bash 'git push origin HEAD:main'
+expect_block "push origin main after another command is refused"   Bash 'git status && git push origin main'
+expect_block "commit --no-verify is still refused"                 Bash 'git commit --no-verify -m x'
+expect_block "push --no-verify is still refused"                   Bash 'git push --no-verify origin feature/x'
+
 echo "pre-tool-use.sh — with a stamp"
 expect_gate_ok "pr-gate.sh on the new HEAD"
 expect_pass "gh pr create with a valid stamp"               Bash 'gh pr create --base develop --title "x"'
