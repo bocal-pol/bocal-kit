@@ -39,7 +39,8 @@ forcing a technical grid onto non-technical content.
 
 ### Phase 2 — Judge panel (Council)
 
-Launch the 5 judges in parallel via the Agent tool, each with:
+Launch the 5 judges in parallel via the Agent tool. Set `model: "opus"` in each call (since Claude Code 2.1.330,
+a subagent does not inherit the skill `model` and would stay on the session model). Give each judge:
 - The full deliverable (no summary — each judge must see the complete version).
 - Their persona and exclusive angle — no visibility into the other judges' verdicts (independent
   judgment, no contamination).

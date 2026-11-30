@@ -55,7 +55,8 @@ Default panel (5 profiles, generic for any personal or professional decision):
 5. **The Aligned** — consistency with one's values comes first: alignment with what truly
    matters, impact on others, pride in the choice 5 years from now regardless of outcome.
 
-Launch the 5 profiles in parallel via the Agent tool. Each receives exactly the rephrased
+Launch the 5 profiles in parallel via the Agent tool. Set `model: "opus"` in each call: since Claude Code 2.1.330,
+a subagent does not inherit the skill `model` and would stay on the session model. Each receives exactly the rephrased
 question + the retained context + its bias + the strict isolation instruction (no visibility
 into the others' answers) + this mandatory answer format:
 - Position/leaning (one clear line, no hedging)
