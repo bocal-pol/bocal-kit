@@ -34,7 +34,7 @@ An approval for one repository does not apply to the others.
 ## Chain, repository by repository
 
 1. **State.** Run `git status` and read the current branch. On `main` or `develop`: create `feature/<slug>` from an up-to-date `develop` (call the Skill tool with `git-workflow` if the hooks are missing). Never commit on a protected branch.
-2. **Local check.** Run all local checks of the repository before any push. For `claude-config`: `node .github/scripts/validate-frontmatter.mjs` with `git` in the PATH. A failure stops the chain. CI is not a test tool. A repository with no local check: say so.
+2. **Local check.** Run `bash ~/.claude/pr-gate.sh`. It runs all checks of the repository (declared in `.claude/pr-checks.json`) and writes the stamp that the hook requires before any push or PR. No exemption exists. A failure stops the chain. CI is not a test tool. A repository with no declared check is refused: it must declare its checks, or an empty list with a `reason`.
 3. **Commit.** Conventional Commits (`type(scope): description`, 72 characters maximum, imperative mood, no final period). No `Co-Authored-By` trailer. No mention of Claude. One commit = one intention.
 4. **Push + PR.** Run `git push -u origin <branch>`, then `gh pr create --base develop`. The flag is mandatory: without it the PR targets `main`. Read `gh pr view <n> --json baseRefName`. The base must be `develop`.
 5. **Merge into develop.** After green CI (`statusCheckRollup`) and `mergeable`. Missing CI is reported, not assumed green. A CI failure unrelated to the content is reported before any bypass.
