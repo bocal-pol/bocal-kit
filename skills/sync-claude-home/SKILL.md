@@ -22,8 +22,8 @@ conflicts: []
 2. **Classify.** Both `HEAD` equal and both trees clean: nothing to do. Say so and stop. Otherwise there are four cases: uncommitted changes on one side, local commits not pushed, one side behind `origin/develop`, both sides moved (a real conflict).
 3. **Choose the direction.** Ask (AskUserQuestion) only if the argument is missing and both sides hold clean changes. The direction decides which version is overwritten.
 4. **Move through git:**
-   - `home-to-work`: in `~/.claude`, create `feature/<slug>` from an up-to-date `develop`, commit (Conventional Commits, no trailer), push, open the PR with `--base develop`. After the merge, run `git pull origin develop` in the working clone.
-   - `work-to-home`: after the merge into `develop`, run `git -C ~/.claude checkout develop && git -C ~/.claude pull origin develop`. A dirty `~/.claude` tree blocks the pull. Say so. Do not run `reset --hard` or `stash` without approval.
+   - `home-to-work`: in `~/.claude`, work in an up-to-date `develop` (or a local `feature/<slug>` branch merged locally), commit (Conventional Commits, no trailer), run a green `pr-gate.sh`, run `git push origin develop`, then open the `develop` → `main` PR (`--base main --head develop`). After the merge, run `git pull origin develop` in the working clone.
+   - `work-to-home`: after the merge into `main`, run `git -C ~/.claude checkout main && git -C ~/.claude pull --ff-only origin main` (or `develop` if this workstation follows `develop`). A dirty `~/.claude` tree blocks the pull. Say so. Do not run `reset --hard` or `stash` without approval.
    - Real conflict: show both versions of the file, let the user decide, do not resolve it in silence.
 5. **Prove.** `git -C ~/.claude rev-parse HEAD` must equal `git -C <work> rev-parse HEAD`, and `git status` must be clean on both sides. A committed fix is not a deployed fix: without this equality, do not report "synchronized".
 

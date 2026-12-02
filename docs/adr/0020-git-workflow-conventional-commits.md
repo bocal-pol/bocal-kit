@@ -1,6 +1,6 @@
 # ADR 0020 — Global Git workflow and Conventional Commits
 
-- **Status**: accepted
+- **Status**: accepted — partially superseded by ADR 0079 (branches and one PR for each work item); the Conventional Commits stay in force
 - **Date**: 2026-07-13
 
 ## Context

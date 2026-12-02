@@ -47,9 +47,9 @@ with the main checkout. One session per worktree = separate files, no possible c
 
 3. **Check where each worktree starts from.** By default (`worktree.baseRef: "fresh"`), a worktree
    branches from the remote's default branch (`main`/`master`), **not** from your current working
-   branch: your unpushed commits aren't there. This ecosystem (`CLAUDE.md`, Global Git Workflow)
-   requires always working on a `feature/*`/`bugfix/*`/`hotfix/*` branch — for worktrees to branch
-   from it, set in `settings.json` (project or user scope):
+   branch: your unpushed commits aren't there. This ecosystem (`CLAUDE.md`, Global Git Workflow,
+   ADR 0079) keeps the work local in `develop` or in a local `feature/*`/`bugfix/*`/`hotfix/*` branch,
+   never pushed — for worktrees to branch from it, set in `settings.json` (project or user scope):
    ```json
    { "worktree": { "baseRef": "head" } }
    ```

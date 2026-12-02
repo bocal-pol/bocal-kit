@@ -35,8 +35,9 @@ gh api repos/<owner>/<repo>/git/refs -f ref='refs/heads/develop' -f sha='<first-
 gh api repos/<owner>/<repo> -X PATCH -f default_branch=main
 ```
 
-Caution: pushing a `feature/*` branch first on an empty repo makes it the repo's default branch
-automatically — fix that with the last command above once `main` exists.
+Caution: pushing any branch other than `main` first on an empty repo makes it the repo's default
+branch automatically — fix that with the last command above once `main` exists. After that, GitHub
+carries only `main` and `develop` (ADR 0079).
 
 ### Step 1 — Detect project state
 
@@ -61,7 +62,7 @@ If there's no Git repo: offer `git init` + creating `main` and `develop` branche
 What should be installed?
 
 [ ] commit-msg hook   — validates the Conventional Commits format
-[ ] pre-commit hook   — blocks commits on main and develop
+[ ] pre-commit hook   — blocks commits on main
 [ ] README section    — documents the workflow in README.md
 [ ] commitlint + Husky — automatic message linting (requires npm)
 [ ] Install everything — recommended
@@ -112,13 +113,14 @@ exit 0
 chmod +x .git/hooks/commit-msg
 ```
 
-### Step 4 — `pre-commit` hook (block main and develop)
+### Step 4 — `pre-commit` hook (block main)
 
 Create `.git/hooks/pre-commit`:
 
 ```bash
 #!/bin/sh
-# Blocks direct commits on main and develop
+# Blocks direct commits on main — main receives code only through the develop -> main PR.
+# develop stays committable: the work is integrated there locally (ADR 0079).
 
 BRANCH=$(git symbolic-ref --short HEAD 2>/dev/null)
 
@@ -126,20 +128,9 @@ if [ "$BRANCH" = "main" ] || [ "$BRANCH" = "master" ]; then
     echo ""
     echo "❌ Direct commit on '$BRANCH' is forbidden."
     echo ""
-    echo "   → Create a feature/* or hotfix/* branch:"
+    echo "   → Work in develop (or a local work branch):"
     echo "     git checkout develop"
     echo "     git pull origin develop"
-    echo "     git checkout -b feature/my-feature"
-    echo ""
-    exit 1
-fi
-
-if [ "$BRANCH" = "develop" ]; then
-    echo ""
-    echo "❌ Direct commit on 'develop' is forbidden."
-    echo ""
-    echo "   → Create a feature/* branch:"
-    echo "     git checkout -b feature/my-feature"
     echo ""
     exit 1
 fi
@@ -205,40 +196,43 @@ Add to `README.md` (create it if absent):
 
 | Branch | Role | Direct push |
 |---------|------|-------------|
-| `main` | Production | ❌ Forbidden |
-| `develop` | Integration | ❌ Forbidden |
-| `feature/*` | New features | ✅ Via PR |
-| `bugfix/*` | Bug fixes | ✅ Via PR |
-| `hotfix/*` | Urgent fixes (prod) | ✅ Via PR |
+| `main` | Production | ❌ Never a direct push — only through the `develop` → `main` PR |
+| `develop` | Integration | ✅ Pushed from `develop`, local checks green |
+| `feature/*` · `bugfix/*` · `hotfix/*` | Work items | 🏠 Local only, never pushed |
 
-### Create a new branch
+GitHub carries only `develop` and `main`.
+
+### Work
 
 ```bash
 # Always start from an up-to-date develop
 git checkout develop
 git pull origin develop
 
-# Create the branch
+# Local work branch (optional)
 git checkout -b feature/my-feature
-# or
-git checkout -b bugfix/xyz-fix
 ```
 
-### Submit your changes
+### Deliver a batch
 
 ```bash
-# Commit
+# Commit on the work branch
 git add .
 git commit -m "feat(scope): short description"
 
-# Run the local checks (mandatory: the hook refuses push and PR without this stamp)
+# Integrate locally into develop
+git checkout develop
+git merge --no-ff feature/my-feature
+
+# Local checks on develop (mandatory: the hook refuses push and PR without this stamp)
 bash ~/.claude/pr-gate.sh
 
-# Push
-git push origin feature/my-feature
-
-# Open a Pull Request to develop on GitHub
+# Push develop, then open ONE develop -> main PR (only if the checks are green)
+git push origin develop
+gh pr create --base main --head develop
 ```
+
+After the PR merge: `git fetch origin && git checkout develop && git merge --ff-only origin/main`.
 
 ### Commit convention
 
@@ -262,32 +256,32 @@ Rules:
 ### Strict rules
 
 - ❌ `git push origin main` — **forbidden**
-- ❌ `git push origin develop` — **forbidden**
-- ❌ Local merge into `develop` or `main` — **forbidden**
-- ✅ Always go through a GitHub Pull Request
+- ❌ Push of any branch other than `develop` — **forbidden** (work branches stay local)
+- ❌ Open a PR from any branch other than `develop` — **forbidden**
+- ✅ `git push origin develop` from `develop`, after local integration
+- ✅ One single PR for each batch: `develop` → `main`, `--base main --head develop`
 - ✅ No `git push` and no PR without a passing `bash ~/.claude/pr-gate.sh` on the current commit — **no exemption**; a repository declares its checks in `.claude/pr-checks.json`
-- 🧹 A branch merged into `develop` **and then** into `main` is deleted (remote and local)
+- 🧹 A local work branch whose content is in `main` is deleted
 ```
 
 ### Cleanup of merged branches
 
 Permanent convention (see "Cleanup of merged branches" in the main instruction file). Delete without
-asking a `feature/*` / `bugfix/*` / `hotfix/*` branch that is in both `origin/develop` and
+asking a **local** `feature/*` / `bugfix/*` / `hotfix/*` work branch whose content is in
 `origin/main`. List first, delete after:
 
 ```bash
 git fetch --prune origin
-for b in $(git for-each-ref --format='%(refname:short)' 'refs/remotes/origin/feature/*' \
-    'refs/remotes/origin/bugfix/*' 'refs/remotes/origin/hotfix/*' | sed 's#^origin/##'); do
-  git merge-base --is-ancestor "origin/$b" origin/develop \
-    && git merge-base --is-ancestor "origin/$b" origin/main && echo "$b"
+for b in $(git for-each-ref --format='%(refname:short)' 'refs/heads/feature/*' \
+    'refs/heads/bugfix/*' 'refs/heads/hotfix/*'); do
+  git merge-base --is-ancestor "$b" origin/main && echo "$b"
 done
 ```
 
-Show this list, then for each branch run `git push origin --delete <branch>` and
-`git branch -d <branch>` (never `-D`). Never touch `main`, `develop`, the current branch or the
-branch of another author. Branch merged by squash or rebase: the ancestry test fails. Check
-`gh pr list --state merged --head <branch>`. Without proof that the content is in `main`, keep it.
+Show this list, then for each branch run `git branch -d <branch>` (never `-D`). Never touch
+`main`, `develop`, the current branch or the branch of another author. A work branch still on
+GitHub (left over from the old workflow) and merged into `main` is deleted with
+`git push origin --delete <branch>`.
 
 ### Step 7 — GitHub Branch Protection recommendations
 
@@ -303,11 +297,10 @@ For the main branch (Settings → Branches → Add rule):
   ✅ Restrict who can push to matching branches
 
 For the develop branch:
-  ✅ Require a pull request before merging
-  ✅ Require status checks to pass before merging
-  ✅ Restrict who can push to matching branches
+  ❌ No "Require a pull request" — develop is pushed directly (ADR 0079 workflow)
+  ✅ Allow force pushes disabled, deletions disabled
 
-Recommended options (both branches):
+Recommended options (main):
   ✅ Do not allow bypassing the above settings
   ❌ Allow force pushes — disable
   ❌ Allow deletions — disable
@@ -322,7 +315,7 @@ Display a summary of what was installed:
 
 Hooks created:
   .git/hooks/commit-msg   — Conventional Commits validation
-  .git/hooks/pre-commit   — blocks commits on main/develop
+  .git/hooks/pre-commit   — blocks commits on main
 
 [If Husky]:
   .husky/commit-msg       — commitlint via Husky
@@ -334,5 +327,5 @@ README:
 Next steps:
   1. Configure Branch Protection on GitHub (recommendations above)
   2. git checkout develop && git pull origin develop
-  3. git checkout -b feature/my-first-branch
+  3. Work in develop (or a local branch), pr-gate.sh, git push origin develop, one develop -> main PR
 ```
