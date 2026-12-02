@@ -381,68 +381,82 @@ covers plugins, with keys prefixed `plugin:`. Format:
 
 ## Global Git Workflow — permanent rule for all projects
 
-### Branches
+### Principle — GitHub carries only `develop` and `main`
 
-- `main` = production — **direct push forbidden**
-- `develop` = integration — **direct push forbidden**
-- `feature/*` = new features
-- `bugfix/*` = bug fixes
-- `hotfix/*` = urgent fixes
+Work happens **locally**, in `develop`. Push `develop`, then open **one single `develop` → `main`
+PR**, merged when the tests are green. No work branch is pushed to GitHub: a pushed branch or one PR
+for each work item starts the CI for nothing, and the CI budget of a free account is limited
+([ADR 0079](docs/adr/0079-develop-main-workflow.md), which replaces the "branches and PR" part of
+ADR 0020).
 
-### Before creating any branch (mandatory)
+- `main` = production — **never a direct push**; receives code only through the `develop` → `main` PR
+- `develop` = integration — pushed **from `develop`**, after local integration and green checks on
+  that commit
+- `feature/*` · `bugfix/*` · `hotfix/*` = work branches, **local only** (optional: they isolate a
+  work item or allow parallel work with a worktree, and never open a PR)
+
+### Work cycle
 
 ```bash
-git checkout develop
-git pull origin develop
-git checkout -b feature/short-name
+git checkout develop && git pull origin develop      # start from an up-to-date develop
+git checkout -b feature/short-name                    # optional, local
+# … work, Conventional Commits …
+git checkout develop && git merge --no-ff feature/short-name   # LOCAL integration
+bash ~/.claude/pr-gate.sh                             # local checks green on the HEAD of develop
+git push origin develop                               # the only allowed push
+gh pr create --base main --head develop               # one PR for each batch, from develop
+gh pr checks <n>                                      # CI green
+gh pr merge <n> --merge                               # merge into main
+git fetch origin && git merge --ff-only origin/main   # develop catches up with main (then pr-gate + push if it diverges)
 ```
 
-One branch = one single goal.
+One work branch = one single goal. Group several work items in the same batch before you push: one
+PR for each batch, not one PR for each work item.
 
 ### Push & Merge
 
-- Push only the `feature/*` / `bugfix/*` / `hotfix/*` branch
-- Open a Pull Request toward `develop` (never merge locally)
-- **Forbidden**: `git push origin main`, `git push origin develop`, local merge into develop
-- **Always pass `--base develop` explicitly to `gh pr create`.** Without this flag, the command
-  silently targets the repository's default branch (`main`), not `develop`. Before any
-  `gh pr merge`, check `gh pr view <n> --json baseRefName` and merge only if the resolved base
-  is `develop` (except for an explicit `develop`→`main` catch-up PR the user requested). Real
-  incident on 2026-11-17: a PR created without `--base` merged directly into `main` on three
-  repositories before it was caught, each requiring a catch-up PR.
+- **Forbidden**: `git push origin main`; pushing any branch other than `develop`; opening a PR from a
+  branch other than `develop`; force-push.
+- **Allowed**: `git push origin develop` from `develop` with the `pr-gate.sh` stamp on the current
+  commit; a local merge into `develop` (this is now the normal path).
+- **Always pass `--base main --head develop` explicitly to `gh pr create`.** Before any
+  `gh pr merge`, check `gh pr view <n> --json baseRefName,headRefName`: base `main`, head `develop`,
+  CI green. Real incident on 2026-11-17: a PR created without `--base` merged into the wrong branch
+  on three repositories.
+- External contributors to the public mirrors keep the fork → PR toward `develop` workflow (see
+  their `CONTRIBUTING.md`): they have no write access.
 
 ### Cleanup of merged branches
 
-A `feature/*` / `bugfix/*` / `hotfix/*` branch **merged into `develop` and then into `main`** is
-deleted automatically, remote and local, without asking again. This convention is the user's
+Work branches are local, so the cleanup is local: a `feature/*` / `bugfix/*` / `hotfix/*` branch
+**whose content is in `main`** is deleted without asking again. This convention is the user's
 approval for this exact deletion.
 
-- **Condition**: the commits of the branch are in `origin/develop` **and** in `origin/main`. Check
-  after `git fetch --prune origin` with `git merge-base --is-ancestor origin/<branch> origin/main`
-  (and the same for `origin/develop`). Merged into `develop` only: keep it until it reaches
-  `main`. Not merged: never delete it.
-- **Squash or rebase**: the ancestry test fails even though the PR is merged. Check
-  `gh pr list --state merged --head <branch>`. Without proof that the content is in `main`, keep
-  the branch and say so.
-- **List first, delete after**: show the selected branches, then delete them
-  (`git push origin --delete <branch>`, `git branch -d <branch>`, never `-D`).
+- **Condition**: `git merge-base --is-ancestor <branch> origin/main` after `git fetch --prune origin`.
+  Not merged: never delete it.
+- **List first, delete after**: show the selected branches, then `git branch -d <branch>` (never
+  `-D`). A work branch found on GitHub (left over from the old workflow) and merged into `main` is
+  deleted with `git push origin --delete <branch>`.
 - **Never** `main`, `develop`, the current branch, or a branch of another author.
 - This applies to the three repositories (`claude-config` and its two mirrors). The
   `git-workflow` skill and the release agent apply it after a release.
 
-### Local validation before any Pull Request (mandatory)
+### Local validation before any push of `develop` and any Pull Request (mandatory)
 
 CI should never be the first place a locally-fixable problem is discovered — CI minutes are a
-limited resource, and a PR that fails for a reason a local check would have caught is a PR that
-burns that budget for nothing.
+limited resource, and a push or a PR that fails for a reason a local check would have caught burns
+that budget for nothing. **The `develop` → `main` PR is opened only if the tests are green locally
+on `develop`.**
 
 - **The hook enforces this rule. No bypass exists.** The `pre-tool-use.sh` hook (section 4) refuses
   every `git push` and every PR creation (`gh pr create`, `gh api …/pulls` with POST) until
   `bash ~/.claude/pr-gate.sh` passes **on the current commit**. A new commit makes the proof invalid:
   run it again. No environment variable removes this refusal (`GIT_ALLOW_PROTECTED_PUSH` has no
   effect here). These actions are exempt because they publish no code to test: push of a tag,
-  deletion of a remote branch, `--dry-run`. The agent runs `pr-gate.sh` itself first, whether the
-  user asks for the PR or the agent starts it.
+  deletion of a remote branch, `--dry-run`. The same hook refuses any push of a branch other than
+  `develop`, any push of `develop` from another branch, and any PR opened from a branch other than
+  `develop`. The agent runs `pr-gate.sh` itself first, whether the user asks for the PR or the agent
+  starts it.
 - `pr-gate.sh` reads the checks of the repository in `.claude/pr-checks.json`
   (`{"checks": ["cmd", …]}`; an empty array is valid only with a `reason` field). Otherwise it
   detects `npm test`/`lint`, `composer test`, `pytest`, `dotnet test`. If nothing is declared or
@@ -465,11 +479,10 @@ burns that budget for nothing.
   defects. For a visual change, run the full matrix locally: each themed app × light and dark × 390
   and 1440 px × each screen the change touches. Add the CI checks of the repository that run locally.
   A regression test is valid only if you saw it fail without the fix.
-- **One branch and one pull request for each work item.** Group the corrections. Do not run the
-  full chain (branch → PR → merge → PR to `main`) for each small correction: each PR starts the whole
-  CI again.
-- **Bump a submodule pointer one time**, at the end of the batch. Do not bump it after each PR of
-  the submodule: a bump PR starts as many jobs as any other PR.
+- **One single `develop` → `main` PR for each batch.** Group the work items in `develop`, locally,
+  before you push: each push of `develop` and each PR starts the CI again. No PR for each work item.
+- **Bump a submodule pointer one time**, at the end of the batch. Do not bump it after each
+  integration of the submodule: a bump starts as many jobs as any other push.
 - **If the CI does not start**, read the job annotation (`gh api repos/<repo>/check-runs/<id>/annotations`)
   before you conclude. A blocked billing account is not a defect of the content, but many PRs is what
   uses the budget.
@@ -510,7 +523,8 @@ Added authentication system
 - If a Git command is requested → formulate it following these rules
 - If a forbidden action is attempted → correct it and explain why
 - On any new Git project → offer to install hooks + a Git Workflow README via `/git-workflow`
-- **Never** suggest `git push origin main` or `git push origin develop`
+- **Never** suggest `git push origin main`, or pushing any branch other than `develop`
+- Suggest `git push origin develop` only from `develop`, after local integration and a green `pr-gate.sh`
 
 ## Hygiene for temporary files
 

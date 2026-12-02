@@ -2,7 +2,7 @@
 
 Structural decisions for this ecosystem and the cross-cutting conventions applied to every project.
 
-- **79 ADRs** — 0000 to 0078, one superseded (0032) and one partially superseded (0048 §2, by 0062)
+- **80 ADRs** — 0000 to 0079, one superseded (0032) and two partially superseded (0048 §2 by 0062, 0020 branches/PR by 0079)
 - **Template**: [0000-template.md](0000-template.md) — includes the "when an ADR is justified" rule
 - An ADR is never deleted: an abandoned decision moves to `superseded by` or `deprecated` status
 
@@ -92,13 +92,14 @@ Structural decisions for this ecosystem and the cross-cutting conventions applie
 | [0076](0076-shared-country-md-jurisdiction.md) | `.claude/country.md`, a jurisdiction file shared between `legal-pages`/`compliance-officer`/`dpo-toolkit` | accepted | dpo-toolkit, legal-pages, project-bootstrap-agent |
 | [0077](0077-token-bucket-quota-and-business-model.md) | Token bucket quota and business model (free / freemium / paid) per application | accepted | upfront alignment, sales-offers-agent, laravel-api |
 | [0078](0078-payment-safeguards.md) | Mandatory payment safeguards (confirmation, idempotency, subscriptions, anti-fraud, card testing) | accepted | payments, backend-agent, frontend-agent, laravel-developer, react-developer |
+| [0079](0079-develop-main-workflow.md) | Git workflow: GitHub carries only `develop` and `main`, one `develop` → `main` PR for each batch (replaces 0020 for branches/PR) | accepted | pre-tool-use.sh, git-workflow, ship-chain, all repos |
 
 ## Environment and configuration
 
 | # | Title | Status | Scope |
 | --- | --- | --- | --- |
 | [0017](0017-security-modes-safe-dev-audit.md) | Security modes: safe / dev / audit | accepted | All sessions |
-| [0020](0020-git-workflow-conventional-commits.md) | Global Git workflow and Conventional Commits | accepted | All repos |
+| [0020](0020-git-workflow-conventional-commits.md) | Global Git workflow and Conventional Commits | partially superseded by 0079 (branches and PR) | All repos |
 | [0073](0073-local-validation-before-pr.md) | Mandatory local validation before any PR (complements 0020) | accepted | All repos |
 | [0022](0022-context7-up-to-date-docs.md) | Context7 MCP: systematically up-to-date documentation | accepted | Third-party libraries |
 | [0023](0023-hugging-face-mcp-image-video.md) | Hugging Face MCP: free image/video generation | accepted | Media |
@@ -134,6 +135,6 @@ Some ADRs complement each other and read together:
 - **Upfront work** — 0008 (alignment, before deciding) then 0009 (gates, before implementing)
 - **Monorepo** — 0042 (duplication) + 0043 (test harness)
 - **Secrets & config** — 0002 (secrets) + 0026 (hooks) + 0058 (permissions)
-- **Git workflow** — 0020 (branches, commits) + 0073 (local validation before PR)
+- **Git workflow** — 0020 (Conventional Commits) → 0079 (GitHub carries only develop and main) + 0073 (local validation before push/PR)
 - **Legal compliance** — 0069 (multi-jurisdiction `legal-pages`) → 0070 (bootstrap integration, complements 0056) → 0076 (shared `country.md`, `dpo-toolkit` register/DPIA)
 - **Perceived UX before production** — 0071 (reactivity/confirmation) + 0072 (`ai-visitor-simulation`), both complementary to 0003/0005/0006/0011 without duplicating them
