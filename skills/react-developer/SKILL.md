@@ -42,6 +42,11 @@ Lightweight functional components, logic in hooks and stores. Server state in Ta
 - **When to create a DTO**: every consumed API endpoint, every TanStack mutation, every form submitted to the backend.
 - **Full detail (versioning, advanced mapping, Suspense)** → see the `dto-architect` skill.
 
+## 💳 Payments — skill `payments` mandatory
+
+As soon as a screen starts a payment, manages a subscription, or shows a paywall: **call the Skill tool with `payments`**. React: only the provider public key is in the bundle; the card is typed in Stripe Elements/Checkout, never in a custom field; the client never sends the amount; the button is disabled during submission; the return page shows "payment being verified" and confirms only after the server confirms; the anti-bot token is sent with the request; an unpaid subscription shows a banner with a link to update the payment method, and `upgrade_required` is handled as a state, not as an error. Displayed rights stay backed by a server check.
+⚠️ Fallback: If `payments` is unavailable, apply the five safeguards of ADR 0078 by hand.
+
 ## Optional input (if invoked from `frontend-agent`)
 
 If framework + version + functional description + stack are already provided: skip Phase 1.
