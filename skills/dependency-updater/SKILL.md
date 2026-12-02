@@ -62,6 +62,8 @@ npm install package@latest
 # See changelogs before applying
 ```
 
+**Composer in a container**: `docker run composer:2` on a repository that declares a `path` repository needs `shared/` mounted on `/var/www/shared` (otherwise: "url supplied for the path does not exist"). To update one package, transitive packages included: `composer update <package> --no-install --ignore-platform-reqs`.
+
 ### Phase 3bis — Unused dependencies (weight angle, not staleness)
 
 > Different from the previous phases: a dependency can be perfectly up to date and still serve

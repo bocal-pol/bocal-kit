@@ -66,6 +66,7 @@ NOT YET:
 - `EXPECT:` must be a success-only token — not a copy-paste of the assumed result
 - Prefer portable Node scripts over `grep`/`tail` (missing on stock Windows)
 - An impossible gate → `ABANDON: <id> <non-empty reason>` — never silently remove it
+- **Visual delivery**: before you code, compare each dimension you set (size, margin, height) with its neighbours (field, label). If you did not see the final render, the gate "render verified" is `ABANDON: <id> render not seen — <reason>`. Put it at the top of the report, never in a closing note.
 - **`NOT YET:`** lists what looks like it belongs to the task's scope but deliberately doesn't — a
   guardrail symmetric to `ABANDON:`: that one bounds under-completion (a missing gate that isn't
   waived), `NOT YET:` bounds over-completion (unrequested work an agent would do "to be thorough").
