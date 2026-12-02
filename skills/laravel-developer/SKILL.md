@@ -398,6 +398,11 @@ database/migrations/             ← Structure + indices + constraints
 - [ ] **Secrets**: no secret or private key in the repo; `.env`/`*.key` in `.gitignore`; values via `env()` with no sensitive default.
 - [ ] **Docs**: Swagger protected in prod; no exposure of table structure.
 
+## 💳 Payments — skill `payments` mandatory
+
+As soon as the deliverable collects money (payment provider, subscription, payment webhook, paywall): **call the Skill tool with `payments`** before you write code. Do not declare the deliverable done without its "Definition of done". Ask for the provider; never assume it. Stack points: Webhook outside the `web`/CSRF middleware but with signature verification on the raw body; table `processed_webhook_events` (`UNIQUE(provider, event_id)`) inserted in the same `DB::transaction` as the effect; idempotent jobs (`ShouldBeUnique` or a business key); one `entitlements()` fed by the subscription status; `RateLimiter` as a token bucket on payment routes.
+⚠️ Fallback: If `payments` is unavailable, apply the five safeguards of ADR 0078 by hand.
+
 ## Optional input (if invoked from `backend-agent`)
 
 If framework + version + functional description + stack are already provided: skip Phase 1.

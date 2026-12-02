@@ -65,6 +65,8 @@ Invoke `integration-developer` with source/target systems + appropriate focus.
 **Input**: systems to connect + protocol + volume + reliability constraint
 **Expected output**: resilient connector (circuit breaker + retry) + OpenAPI schema if REST + Camel/Kafka config if applicable + idempotency policy
 
+**Payment**: if the flow connects a payment provider (Stripe, Mollie, PayPal…) or handles a payment webhook, also call the Skill tool with `payments` (server confirmation, idempotency, subscriptions ↔ rights, anti-fraud, card testing). Rule: ADR 0078.
+
 ⚠️ Fallback: if `integration-developer` is unavailable, note it in the report.
 
 ### 3b — Integration Architect (Design)

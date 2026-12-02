@@ -20,6 +20,10 @@ be added or enriched without being a breaking change.
 
 ### Added
 
+- **`payments` skill and "Payments" rule (ADR 0078).** Five safeguards for each development that collects money: real server-side confirmation, idempotency (keys and webhook deduplication), subscriptions synchronized with rights (paid access removed after a failed payment), Stripe Radar, card-testing protection. Ask for the provider; never assume it. Wired into `backend-agent`, `frontend-agent`, `mobile-agent`, `integration-agent`, `laravel-developer`, `dotnet-developer`, `react-developer`, `angular-developer`.
+
+### Added
+
 - **`slop-score` skill: AI-slop score out of 100 for a frontend.** It is read-only. It checks 17 patterns with fixed points, and each pattern needs a file and line as proof. It names the dominant slop flavor and has a before/after mode. `design-agent` (Anti-AI Audit mode) calls it in Phase A2 and A4. `impeccable` lists seven more slop indicators and points to it. Scoring table derived from gabrielle-pch/reslop (MIT).
 
 ### Changed
