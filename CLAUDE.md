@@ -795,6 +795,20 @@ Each application declares its level **during alignment**: **fully free** (can ca
 
 **Definition of "done"**: a restricted function is done only when an automated test proves the server-side refusal for a user without the right, and the readable response when the bucket is empty. The deferred topics (conversion measurement, advertising cap, free trial, multiple accounts) are listed in the ADR.
 
+## Payments — cross-cutting rule for all projects
+
+Each development that collects money (Stripe by default, or Mollie, PayPal, Adyen…) calls the `payments` skill ([`skills/payments`](skills/payments/SKILL.md), [ADR 0078](docs/adr/0078-payment-safeguards.md)) **without a request from the user**: agents `backend-agent`, `frontend-agent`, `mobile-agent`, `integration-agent` and skills `laravel-developer`, `dotnet-developer`, `react-developer`, `angular-developer`. **Never assume the provider**: ask with `AskUserQuestion` at development time.
+
+Five mandatory safeguards:
+
+1. **Real confirmation** — a payment is successful only if the server confirmed it with the provider (signed webhook + object read again, amount/currency/reference compared). The return redirect or a simple notification is not enough.
+2. **Idempotency** — an operation runs only once: deterministic idempotency key on each financial call, webhooks deduplicated by `event.id` (`UNIQUE` constraint, same transaction as the effect), jobs that replay without a double effect.
+3. **Subscriptions** — the provider status controls the rights (one rights function, synchronized by webhooks and reconciliation). If the next payment fails: reminder, explicit grace period, then removal of paid access (data stays readable and exportable, ADR 0077).
+4. **Anti-fraud** — Stripe Radar (or equivalent module), 3D Secure, disputes suspend the rights.
+5. **Card testing** — rate limits (token bucket), anti-bot verified on the server, anomaly monitoring with an alert.
+
+**Definition of "done"**: a payment flow is done only if each safeguard has an automated test in the provider test mode (forged webhook refused, browser return without confirmation has no effect, replayed event = one effect, unpaid = server refusal `upgrade_required`, limit reached = readable 429). A payment without one of the five safeguards = task not done.
+
 ## Upfront Alignment — cross-cutting rule for all projects
 
 Before any non-trivial change, run the `upfront-alignment` discipline to resolve every decision

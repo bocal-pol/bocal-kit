@@ -225,6 +225,8 @@ Before declaring a visual screen or component done, **look at it**: run the app,
 
 **Animation budget**: one highlight animation per screen at a time, unless asked otherwise. Animation serves a state (hover, success, loading) and stays short. Several simultaneous animations read as noise. When unsure about the dose, propose less and let the user ask for more.
 
+**Payment**: each payment, subscription, or paywall screen calls the Skill tool with `payments` (public key only, card entry at the provider, confirmation shown only after server confirmation, anti-bot token, `upgrade_required` handled as a state). Rule: ADR 0078.
+
 For any component touching auth, an AI/payment call, or the admin area: invoke `security-agent`
 in watch mode (`security-agent.md` Phase 0b, reduced scope limited to that step's files) before
 moving to the next step. Skippable for a purely visual change with no network call or sensitive
