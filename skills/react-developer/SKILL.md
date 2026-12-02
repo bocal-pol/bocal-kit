@@ -42,6 +42,10 @@ Lightweight functional components, logic in hooks and stores. Server state in Ta
 - **When to create a DTO**: every consumed API endpoint, every TanStack mutation, every form submitted to the backend.
 - **Full detail (versioning, advanced mapping, Suspense)** → see the `dto-architect` skill.
 
+## 🌐 Modern web — skill `modern-web-guidance`
+
+Before you write HTML, CSS, or client-side JS for a platform capability (modal, popover, table, form, dark mode, view transitions, scroll animation, perceived performance): **call the Skill tool with `modern-web-guidance`**. It searches and reads the up-to-date guide. Adapt it to React and keep the feature (pass a recent HTML attribute with a typed spread instead of removing it, call `showModal()` through a ref on a node that the virtual DOM does not manage, use ids and `anchor-name` values per instance with `useId()`, guard `window` for server rendering). A dependency that duplicates a native primitive needs a justification, or you remove it. The project rules win over a guide (Lucide icons, cookies, accessibility). ⚠️ Fallback: if the skill is unavailable, prefer the native primitives with established support and their fallback, and say so.
+
 ## 💳 Payments — skill `payments` mandatory
 
 As soon as a screen starts a payment, manages a subscription, or shows a paywall: **call the Skill tool with `payments`**. React: only the provider public key is in the bundle; the card is typed in Stripe Elements/Checkout, never in a custom field; the client never sends the amount; the button is disabled during submission; the return page shows "payment being verified" and confirms only after the server confirms; the anti-bot token is sent with the request; an unpaid subscription shows a banner with a link to update the payment method, and `upgrade_required` is handled as a state, not as an error. Displayed rights stay backed by a server check.
