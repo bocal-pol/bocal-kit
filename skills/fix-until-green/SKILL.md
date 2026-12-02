@@ -46,7 +46,7 @@ A budget (tokens, time) imposed by the caller adds to these limits: when it runs
 
 ## Preflight
 
-1. Work branch `feature/*` or `bugfix/*` (never `main` or `develop`); clean tree, or existing changes
+1. Local work branch `feature/*` or `bugfix/*` (never `main`); clean tree, or existing changes
    noted.
 2. **Baseline**: run the suite as is on the unmodified code. Note the list of failures `F0` and the
    number of tests `N0`. `N0 = 0`: stop — no suite, no green.

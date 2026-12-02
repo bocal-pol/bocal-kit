@@ -3,8 +3,9 @@
 #
 # Three guardrails:
 #   1. No Claude/Anthropic co-authorship in a commit message.
-#   2. No direct push to a protected branch (main, master, develop),
-#      nor a force-push.
+#   2. No direct push to main/master, nor a force-push. GitHub carries only
+#      `develop` and `main`: only `develop` is pushed (from develop, checks green),
+#      and the only PR is develop → main (section 4).
 #   3. No bypassing of git hooks (--no-verify, -n on commit, or a
 #      hijacked core.hooksPath).
 #   4. No `git push` and no pull request creation unless the local checks
@@ -78,14 +79,14 @@ fi
 # Exemption: GIT_ALLOW_PROTECTED_PUSH=1, for history-maintenance operations
 # explicitly approved by the user. That's the path to take rather than
 # neutralizing this file.
-PROTECTED='git[[:space:]]+push([^;&|"]*)[[:space:]:]origin[[:space:]]+(-f[[:space:]]+|--force[[:space:]]+)?(main|master|develop)([[:space:]:"\\]|$)'
+PROTECTED='git[[:space:]]+push([^;&|"]*)[[:space:]:]origin[[:space:]]+(-f[[:space:]]+|--force[[:space:]]+)?(main|master)([[:space:]:"\\]|$)'
 FORCE='git[[:space:]]+push([^;&|"]*)(--force([[:space:]]|$)|--force-with-lease|[[:space:]]-f([[:space:]]|$))'
 
 if [ "${GIT_ALLOW_PROTECTED_PUSH:-}" != "1" ]; then
   if printf '%s' "$SCAN" | grep -Eq "$PROTECTED"; then
-    echo "Direct push to a protected branch (main, master, develop) refused." >&2
-    echo "Cause: the repo convention reserves these branches for integration." >&2
-    echo "Fix: create a feature/*, bugfix/*, or hotfix/* branch, then open a Pull Request." >&2
+    echo "Direct push to main refused." >&2
+    echo "Cause: main receives code only through the develop → main Pull Request." >&2
+    echo "Fix: push develop (local checks green), then open the develop → main PR." >&2
     echo "Deliberate maintenance: re-run the command with GIT_ALLOW_PROTECTED_PUSH=1." >&2
     exit 2
   fi
@@ -170,6 +171,42 @@ if [ -n "$GATE_TRIGGER" ]; then
     echo "Command refused ($GATE_TRIGGER): the target repository was not found." >&2
     echo "Cause: the hook cannot verify that the local checks ran." >&2
     echo "Fix: go to the repository (use a separate cd call), then run bash pr-gate.sh." >&2
+    exit 2
+  fi
+  # develop → main workflow: GitHub carries only `develop` and `main`. Work happens locally,
+  # then `develop` is pushed, then one develop → main PR. A push of any other branch, or a PR
+  # opened from a branch other than develop, is refused.
+  GATE_BRANCH=$(git -C "$TARGET" branch --show-current 2>/dev/null)
+  if [ "$GATE_TRIGGER" = "git push" ]; then
+    PUSH_ARGS=$(printf '%s' "$SCAN" | sed -nE 's/.*git([[:space:]]+(-C[[:space:]]+[^[:space:]]+|-c[[:space:]]+[^[:space:]]+))*[[:space:]]+push([^;&|]*).*/\3/p' | head -1)
+    PUSH_REMOTE=""; PUSH_REF=""
+    for tok in $PUSH_ARGS; do
+      case "$tok" in -*) continue ;; esac
+      if [ -z "$PUSH_REMOTE" ]; then PUSH_REMOTE="$tok"; elif [ -z "$PUSH_REF" ]; then PUSH_REF="$tok"; fi
+    done
+    if [ -z "$PUSH_REMOTE" ] || [ "$PUSH_REMOTE" = "origin" ]; then
+      PUSH_DEST="${PUSH_REF#+}"; PUSH_DEST="${PUSH_DEST##*:}"
+      { [ -z "$PUSH_DEST" ] || [ "$PUSH_DEST" = "HEAD" ]; } && PUSH_DEST="$GATE_BRANCH"
+      case "$PUSH_DEST" in
+        main|master) ;;  # refused above (section 2), except for explicit maintenance
+        develop)
+          if [ "$GATE_BRANCH" != "develop" ]; then
+            echo "Push to develop refused: the current branch is '$GATE_BRANCH'." >&2
+            echo "Cause: develop is pushed from develop, after local integration and green checks on this commit." >&2
+            echo "Fix: git checkout develop, integrate the work locally, run bash pr-gate.sh, then push." >&2
+            exit 2
+          fi ;;
+        *)
+          echo "Push of branch '$PUSH_DEST' refused: GitHub carries only develop and main." >&2
+          echo "Cause: a pushed branch starts the CI for nothing; the work is integrated locally into develop." >&2
+          echo "Fix: merge the branch into develop locally, run bash pr-gate.sh, then git push origin develop." >&2
+          exit 2 ;;
+      esac
+    fi
+  elif [ "$GATE_BRANCH" != "develop" ]; then
+    echo "PR creation refused: the current branch is '$GATE_BRANCH'." >&2
+    echo "Cause: the only PR of the workflow is develop → main, opened from develop." >&2
+    echo "Fix: git checkout develop (checks green, develop pushed), then gh pr create --base main --head develop." >&2
     exit 2
   fi
   if [ ! -f "$GATE_GITDIR/claude-pr-gate/$GATE_SHA" ]; then

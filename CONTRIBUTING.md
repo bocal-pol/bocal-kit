@@ -140,8 +140,10 @@ Contribute through a fork:
 
 One branch = one single goal. Prefixes: `feature/*`, `bugfix/*`, `hotfix/*`.
 
-`main` and `develop` on the original repo are protected and only merged into via a reviewed Pull
-Request — never pushed to directly, by anyone, maintainer included.
+`main` on the original repo is protected: it receives code only through a reviewed Pull Request,
+never by a direct push, maintainer included. The maintainer integrates work locally into `develop`,
+pushes `develop` after the local checks pass, and opens one `develop` → `main` PR for each batch
+(ADR 0079). Outside contributors keep the fork workflow above: a PR toward `develop`.
 
 Keeping your fork current before starting new work:
 
