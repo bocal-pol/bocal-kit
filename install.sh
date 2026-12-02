@@ -12,6 +12,7 @@
 #   Phase 4   — Graphify (project mapping)
 #   Phase 4b  — Floorplan (interactive HTML codebase map, Claude Code plugin)
 #   Phase 4c  — Codex (@openai/codex CLI, native — no WSL on Linux/macOS)
+#   Phase 4d  — modern-web-guidance (Google Chrome CLI through npx; Node 22+ check, nothing to install)
 #   Phase 5   — Headroom (token usage reduction)
 #   Phase 5b  — brag (FFmpeg + Hyperframes check for the launch video)
 #   Phase 6   — Final check and summary
@@ -477,6 +478,26 @@ if command_exists node && command_exists npm; then
 else
   write_step WARN 'Node.js/npm missing — Codex skipped.'
   add_result 'Codex' 'skipped' 'Node missing'
+fi
+
+# ---------------------------------------- Phase 4d — modern-web-guidance (§4d)
+echo ''
+echo '--- Phase 4d: modern-web-guidance (Google Chrome CLI, through npx) ---'
+# Nothing to install: the skill runs `npx modern-web-guidance@<pinned version>` on demand, with
+# telemetry off (DISABLE_TELEMETRY=1). The only prerequisite is Node 22 or later.
+if command_exists node; then
+  mwg_node_version=$(node -v 2>/dev/null)
+  mwg_node_major=${mwg_node_version#v}; mwg_node_major=${mwg_node_major%%.*}
+  if [ "${mwg_node_major:-0}" -ge 22 ] 2>/dev/null; then
+    write_step OK "Node $mwg_node_version: modern-web-guidance can run (downloaded on demand, after your consent)."
+    add_result 'modern-web-guidance' 'OK' "Node $mwg_node_version"
+  else
+    write_step WARN "modern-web-guidance needs Node 22 or later (found: $mwg_node_version). The skill falls back to native primitives."
+    add_result 'modern-web-guidance' 'Node 22+ required' 'update Node'
+  fi
+else
+  write_step WARN 'Node.js is missing — modern-web-guidance skipped.'
+  add_result 'modern-web-guidance' 'skipped' 'Node missing'
 fi
 
 # ----------------------------------------------------- Phase 5 — Headroom (§5)

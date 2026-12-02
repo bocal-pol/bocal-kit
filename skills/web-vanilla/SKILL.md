@@ -22,6 +22,7 @@ file.
 ## Principles
 
 - **Zero dependency**: no React, Vue, Angular, jQuery — native ES6 only
+- **Up-to-date platform**: before a modal, a popover, a form, or an animation, call the Skill tool with `modern-web-guidance` (up-to-date guide, fallback included) instead of writing an obsolete pattern
 - **Self-contained**: 1 HTML file (3 max) — works by double-clicking or running locally
 - **Mobile-first responsive**: flexbox / grid, viewport units
 - **WCAG AA**: minimum 4.5:1 contrast, keyboard navigation, ARIA where needed

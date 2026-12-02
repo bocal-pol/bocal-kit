@@ -709,6 +709,8 @@ context files at the root:
 These files are read directly by the `design-agent`, `ux-designer`, `artifact-design` agents before
 any design work. In their absence, agents must create them in Phase 1.
 
+`DESIGN.md` also holds the line **`Browser Support:`** (default "Baseline Widely available, fallback required otherwise"). The `modern-web-guidance` skill ([ADR 0080](docs/adr/0080-modern-web-guidance.md)) reads it. Each web development reads the up-to-date platform guides before it writes HTML, CSS, or client-side JS.
+
 ### Surface taxonomy (Surface mode)
 
 Before any design or UI generation work, classify the surface using one of these 4 modes:

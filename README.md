@@ -173,6 +173,7 @@ Short aliases are accepted in place of the long mode (e.g. `/team-dev -back` = `
 # ─── Development ─────────────────────────────────────────────────────────────
 /team-dev --backend        / -back  [target]        # Backend Laravel 9+ / .NET 10+
 /team-dev --frontend       / -front [target]        # Frontend Angular 21 / React 18
+/team-dev --modern-web [path]                      # Modernize an existing web project (legacy-scan, report before any change)
 /team-dev --mobile         / -mob   [target]        # Mobile Flutter / React Native
 /team-dev --infrastructure / -infra [description]   # Infra Linux / Docker / K8s / network
 /team-dev --design         / -ux    [description]   # UX/UI design & design system
@@ -448,6 +449,7 @@ Thirteen skills from [instagram-agent-skill](https://github.com/Jakeschincariol/
 | `tech-translator` | Technical-jargon-to-management translation — terms, decision sheets, management notes |
 | `mail-writer` | Professional emails — formal/neutral/urgent registers, public-sector context |
 | `task-tracker` | Markdown task management — add/list/complete/report, linked to incident-pattern |
+| `modern-web-guidance` | Up-to-date web guides (Google Chrome) read before writing HTML/CSS/client JS; `legacy-scan` audit on request — pinned CLI, telemetry off |
 | `web-vanilla` | Standalone HTML/CSS/JS web tools — calculators, dashboards, forms — zero dependency |
 
 ### Utilities

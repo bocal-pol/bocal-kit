@@ -18,43 +18,28 @@ be added or enriched without being a breaking change.
 
 ## [Unreleased]
 
+> This section covers all that shipped after 1.5.0. It has no version number yet.
+
 ### Added
 
+- **`modern-web-guidance` skill and `team-dev --modern-web` mode (ADR 0080).** The skill reads the up-to-date web
+  guides of Google Chrome (about 215 guides: HTML, CSS, client-side JS, accessibility, forms, performance, security)
+  **before** you write web code. It replaces obsolete patterns and avoids a dependency that the platform replaces.
+  It wraps the official `modern-web-guidance` CLI (Apache-2.0). The CLI version is **pinned** (`1.0.3`, never
+  `@latest`). **Google telemetry is always off** (`DISABLE_TELEMETRY=1`). Search queries stay generic. The skill
+  asks for consent before the first call (key `cli:modern-web-guidance`). Node 22+ is a prerequisite, checked by
+  `install.ps1` and `install.sh` (phase 4d, `INSTALL.md` §4d). No guide is copied into the repository. Wired into
+  `frontend-agent`, `react-developer`, `angular-developer`, `ux-designer`, `web-vanilla`, and `team-dev` (Phase 0d).
+  `team-dev --modern-web` runs `legacy-scan` in read-only mode and reports before any change. The guide is data:
+  the project rules (Lucide, cookies, WCAG AA) win. The line `Browser Support:` is added to `DESIGN.md`. Credit in
+  `CREDITS.md`.
 - **`payments` skill and "Payments" rule (ADR 0078).** Five safeguards for each development that collects money: real server-side confirmation, idempotency (keys and webhook deduplication), subscriptions synchronized with rights (paid access removed after a failed payment), Stripe Radar, card-testing protection. Ask for the provider; never assume it. Wired into `backend-agent`, `frontend-agent`, `mobile-agent`, `integration-agent`, `laravel-developer`, `dotnet-developer`, `react-developer`, `angular-developer`.
-
-### Added
-
+- **"Green local checks before push and PR" lock.** `pr-gate.sh` runs the checks of the repository
+  (`.claude/pr-checks.json`, otherwise auto-detection) and writes a stamp tied to the SHA of `HEAD`. Section 4 of
+  `pre-tool-use.sh` refuses each `git push` and each PR creation without this stamp. No environment variable lifts
+  the refusal, and the hook refuses a forged stamp. The regression test is `tests/test-pr-gate.sh`.
+- **`install.sh`**: installation for Linux and macOS (same phases as `install.ps1`, native Codex, no WSL).
 - **`slop-score` skill: AI-slop score out of 100 for a frontend.** It is read-only. It checks 17 patterns with fixed points, and each pattern needs a file and line as proof. It names the dominant slop flavor and has a before/after mode. `design-agent` (Anti-AI Audit mode) calls it in Phase A2 and A4. `impeccable` lists seven more slop indicators and points to it. Scoring table derived from gabrielle-pch/reslop (MIT).
-
-### Changed
-
-- **Git workflow: GitHub carries only `develop` and `main` (ADR 0079, replaces the branches/PR part of 0020).** The work is integrated locally into `develop`, which is pushed from `develop` after a green `pr-gate.sh`. One single `develop` → `main` PR for each batch, opened only if the tests are green locally. Work branches stay local. `pre-tool-use.sh` now refuses a push of any other branch, a push of `develop` from another branch, and a PR opened outside `develop`. `settings.json` no longer denies `git push origin develop`. Updated: `CLAUDE.md`, `CONTRIBUTING.md` (the fork workflow for outside contributors is unchanged), `git-workflow` (the `pre-commit` hook is limited to `main`; the GitHub protection of `develop` has no mandatory PR), `ship-chain`, `sync-claude-home`, `worktree-agents`, `fix-until-green`. Reason: one CI run for each batch instead of three or four for each work item.
-
-- **`imagine`: Gemini prompt by default.** The skill now writes a prompt ready to paste into Gemini and generates nothing. HF generation and other targets (Midjourney, Flux, SDXL) need an explicit request.
-- **`threat-intelligence`: scheduled mode.** A new mode for an agent that runs alone at each run: fixed window when no state exists, short report sorted by priority, no backlog write, no question to the user.
-- **Git workflow (`CLAUDE.md`): batched local validation before push.** Run every check locally before the first
-  push (full matrix for a visual change: app × theme × width × screen). Use one branch and one pull request for
-  each work item. Bump a submodule pointer one time, at the end of the batch. Read the annotation of a CI job
-  that does not start.
-- **`ux-designer`: creative layout inspiration phase.** New Phase 3b draws on Vanta.js, ShaderGradient, anime.js,
-  Lenis, Atropos, curtains.js, OGL and particles.js for Persuade and Experience surfaces, with guardrails (contrast,
-  static fallback, performance budget, palette not taken from a preset). Phase 1 asks for the surface mode when
-  `DESIGN.md` does not give it.
-- **Icons: Lucide replaces Solar** (root rules, `frontend-agent`, `backend-agent`, ADR 0007 revised). `solar-icon-set`
-  is under GPL-3.0, and the animated icons copied its drawings. Lucide is under ISC. In React, the animated icons
-  come from the shared icon module under the name `<LucideName>Icon` (141 Animate UI versions, 81 generated). Outside
-  React, the Lucide icon stays static.
-- Icons rule (root rules, `frontend-agent`): in React, import the animated Solar icons from the shared icon
-  module (same names as `solar-icon-set`). Do not write an icon file by hand. Design-system buttons animate
-  their icons already. A helper wraps native links and buttons.
-
-### Fixed
-
-- `INSTALL.md`: `context7` and `sequential-thinking` are registered at user scope (`--scope user`).
-  Without it, they only exist for the folder where the command ran, and are missing in other projects.
-
-### Added
-
 - **`ship-chain` skill** and `team-dev --ship` mode: chained delivery (local check, commit, `develop` PR, merge, `main` PR, then
   both mirrors with translation, RENAME-MAP and `noreply` identity, then branch cleanup). A stop point before each merge; no
   merge to `main` without an explicit request. Wired at the end of `team-dev` (D7, Phase 0c).
@@ -90,13 +75,38 @@ be added or enriched without being a breaking change.
   `sales-offers-agent` and `laravel-api` updated.
 - `sales-offers-agent`: eleven sales policies (value before price, three tiers at most, tax-inclusive
   prices, no dark patterns, reminder before renewal, honest retention, remembered refusal).
-- Solar icons animated in React with the Animate UI mechanism (hover, click), one icon per file in
-  `shared/`. Solar stays the standard.
 - `structure-humanizer` skill (source name `human`): rewrites the structure of a text so that it no
   longer shows AI authorship, based on the StoryScope study. It treats the stated moral, emotion played
   by the body, a story that is too straight, vague allusions, filler settings, entrance portraits and the
   ignored reader. Seven checks, one or two interventions per text. It complements `no-ai-slop`, which
   treats the surface.
+
+### Changed
+
+- **Git workflow: GitHub carries only `develop` and `main` (ADR 0079, replaces the branches/PR part of 0020).** The work is integrated locally into `develop`, which is pushed from `develop` after a green `pr-gate.sh`. One single `develop` → `main` PR for each batch, opened only if the tests are green locally. Work branches stay local. `pre-tool-use.sh` now refuses a push of any other branch, a push of `develop` from another branch, and a PR opened outside `develop`. `settings.json` no longer denies `git push origin develop`. Updated: `CLAUDE.md`, `CONTRIBUTING.md` (the fork workflow for outside contributors is unchanged), `git-workflow` (the `pre-commit` hook is limited to `main`; the GitHub protection of `develop` has no mandatory PR), `ship-chain`, `sync-claude-home`, `worktree-agents`, `fix-until-green`. Reason: one CI run for each batch instead of three or four for each work item.
+- **`imagine`: Gemini prompt by default.** The skill now writes a prompt ready to paste into Gemini and generates nothing. HF generation and other targets (Midjourney, Flux, SDXL) need an explicit request.
+- **`threat-intelligence`: scheduled mode.** A new mode for an agent that runs alone at each run: fixed window when no state exists, short report sorted by priority, no backlog write, no question to the user.
+- **Git workflow (`CLAUDE.md`): batched local validation before push.** Run every check locally before the first
+  push (full matrix for a visual change: app × theme × width × screen). Use one branch and one pull request for
+  each work item. Bump a submodule pointer one time, at the end of the batch. Read the annotation of a CI job
+  that does not start.
+- **`ux-designer`: creative layout inspiration phase.** New Phase 3b draws on Vanta.js, ShaderGradient, anime.js,
+  Lenis, Atropos, curtains.js, OGL and particles.js for Persuade and Experience surfaces, with guardrails (contrast,
+  static fallback, performance budget, palette not taken from a preset). Phase 1 asks for the surface mode when
+  `DESIGN.md` does not give it.
+- **Icons: Lucide replaces Solar** (root rules, `frontend-agent`, `backend-agent`, ADR 0007 revised). `solar-icon-set`
+  is under GPL-3.0, and the animated icons copied its drawings. Lucide is under ISC. In React, the animated icons
+  come from the shared icon module under the name `<LucideName>Icon` (141 Animate UI versions, 81 generated). Outside
+  React, the Lucide icon stays static.
+
+### Fixed
+
+- `INSTALL.md`: `context7` and `sequential-thinking` are registered at user scope (`--scope user`).
+  Without it, they only exist for the folder where the command ran, and are missing in other projects.
+- **`pre-tool-use.sh`, section 2**: the protected-branch and force-push patterns no longer cross `;`, `&&`, and `|`.
+  A `git push origin --delete x && git pull origin develop` is no longer taken for a push to `develop` (false
+  positive of 2026-11-30, covered by `tests/test-pr-gate.sh`).
+- **`areopage` and `gauntlet-council`**: their subagents run with the `opus` model.
 
 ## [1.5.0] - 2026-11-18
 
