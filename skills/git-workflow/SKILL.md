@@ -283,6 +283,8 @@ Show this list, then for each branch run `git branch -d <branch>` (never `-D`). 
 GitHub (left over from the old workflow) and merged into `main` is deleted with
 `git push origin --delete <branch>`.
 
+If `-d` refuses (HEAD is on another branch, remote tracking deleted): prove the merge with `gh pr list --state merged --head <branch>` or by content equality with `origin/main`, show the proof, then ask for explicit approval of `-D` with AskUserQuestion. Do not leave the branch silently. Do not force without approval.
+
 ### Step 7 — GitHub Branch Protection recommendations
 
 Display the settings to configure on GitHub:

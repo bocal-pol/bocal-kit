@@ -40,7 +40,11 @@ An approval for one repository does not apply to the others.
 5. **Push `develop`.** Run `git push origin develop`, from `develop` only. The hook refuses a push of any other branch.
 6. **PR develop to main.** Run `gh pr create --base main --head develop`, from `develop`. Read `gh pr view <n> --json baseRefName,headRefName`: base `main`, head `develop`.
 7. **Merge into main.** Only on an explicit order, after green CI (`statusCheckRollup`) and `mergeable`. Missing CI is reported, not assumed green. A CI failure unrelated to the content is reported before any bypass. Then run `git fetch origin && git merge --ff-only origin/main` on `develop`.
-8. **Cleanup.** After `git fetch --prune`, delete with `-d` a **local** work branch whose content is in `origin/main`. List first, delete after. A work branch found on GitHub (left over) and merged into `main` is deleted with `git push origin --delete`. Never `main`, `develop`, the current branch, or another author's branch.
+8. **Cleanup.** After `git fetch --prune`, delete with `-d` a **local** work branch whose content is in `origin/main`. List first, delete after. A work branch found on GitHub (left over) and merged into `main` is deleted with `git push origin --delete`. Never `main`, `develop`, the current branch, or another author's branch. If `-d` refuses (HEAD is on another branch, remote tracking deleted): prove the merge with `gh pr list --state merged --head <branch>` or by content equality with `origin/main`, show the proof, then ask for explicit approval of `-D` with AskUserQuestion. Do not leave the branch silently. Do not force without approval.
+
+### Bump one submodule pointer only
+
+If the parent repository has other modified pointers that you do not want to include: `git worktree add --no-checkout <dir> develop`. In `<dir>`, run `git read-tree HEAD` and `git update-index --cacheinfo 160000,<sha>,<Submodule>`. Commit, then remove the worktree. Make one bump per batch, at the end of the batch.
 
 ## Public mirrors
 
