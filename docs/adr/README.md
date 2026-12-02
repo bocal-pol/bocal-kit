@@ -2,7 +2,7 @@
 
 Structural decisions for this ecosystem and the cross-cutting conventions applied to every project.
 
-- **80 ADRs** — 0000 to 0079, one superseded (0032) and two partially superseded (0048 §2 by 0062, 0020 branches/PR by 0079)
+- **81 ADRs** — 0000 to 0080, one superseded (0032) and two partially superseded (0048 §2 by 0062, 0020 branches/PR by 0079)
 - **Template**: [0000-template.md](0000-template.md) — includes the "when an ADR is justified" rule
 - An ADR is never deleted: an abandoned decision moves to `superseded by` or `deprecated` status
 
@@ -93,6 +93,7 @@ Structural decisions for this ecosystem and the cross-cutting conventions applie
 | [0077](0077-token-bucket-quota-and-business-model.md) | Token bucket quota and business model (free / freemium / paid) per application | accepted | upfront alignment, sales-offers-agent, laravel-api |
 | [0078](0078-payment-safeguards.md) | Mandatory payment safeguards (confirmation, idempotency, subscriptions, anti-fraud, card testing) | accepted | payments, backend-agent, frontend-agent, laravel-developer, react-developer |
 | [0079](0079-develop-main-workflow.md) | Git workflow: GitHub carries only `develop` and `main`, one `develop` → `main` PR for each batch (replaces 0020 for branches/PR) | accepted | pre-tool-use.sh, git-workflow, ship-chain, all repos |
+| [0080](0080-modern-web-guidance.md) | Up-to-date web guides: `modern-web-guidance` as a wrapper skill, pinned CLI, telemetry off, consent | accepted | modern-web-guidance, frontend-agent, team-dev |
 
 ## Environment and configuration
 

@@ -25,6 +25,10 @@ specifications.
 > **Wireframe convention**: Never ASCII art. Canonical format: named sections + Mermaid
 > (flows/sitemap) + structured tables (states/components/specs).
 
+## Modern web — `modern-web-guidance`
+
+When a UI spec or a micro-interaction relies on a platform capability (modal, popover, anchored positioning, view transition, scroll animation, dark mode, form), call the Skill tool with `modern-web-guidance` **before** you prescribe the solution. The specs must cite the up-to-date native pattern, not a library that the platform replaces. The guides do not replace `DESIGN.md`, `PRODUCT.md`, or the WCAG AA floor.
+
 ## Optional input (if invoked from `design-agent`)
 
 If `ux-researcher` findings, a `product-manager` PRD, scope, and `focus` are provided:

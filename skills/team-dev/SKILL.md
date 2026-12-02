@@ -37,7 +37,7 @@ context).
 /team-dev --pr-review [files]           ← code review / PR
 /team-dev --sprint [goal]               ← sprint planning & backlog
 /team-dev --release [version]           ← changelog & release
-/team-dev --ship [--stop-at develop]    ← chained delivery: develop PR, main PR, mirrors (ship-chain skill)
+/team-dev --ship [--stop-at develop]    ← chained delivery: local integration, push of develop, one develop → main PR, mirrors (ship-chain skill)
 /team-dev --onboarding                  ← project onboarding guide
 /team-dev --project-map [target]        ← interactive HTML codebase map (Floorplan plugin)
 /team-dev --dev-tools [up|down|ps|logs|track|check] ← PostHog/Uptime Kuma dev-only (observability)
@@ -50,7 +50,8 @@ context).
 /team-dev --fix [BUG-XXX,...]           ← cycle: re-test QA → re-validation by the user
 /team-dev --investigate [description]   ← structured 4-phase root-cause analysis (hypotheses → logs → minimal fix)
 /team-dev --documentation [target]      ← complete documentation
-/team-dev --frontend [target]                ← Angular / React development / migration
+/team-dev --frontend [target]                ← Angular / React development / migration (up-to-date web guides read before writing: modern-web-guidance)
+/team-dev --modern-web [path]           ← modernize an existing web project: scan for obsolete patterns (legacy-scan), verified report, then replacement on approval (modern-web-guidance skill)
 /team-dev --seo [target]                ← live SEO (open-seo/DataForSEO) or static artifacts (seo-geo) depending on context
 /team-dev --no-slop [text]              ← anti-AI-slop prose editing/audit (edit or detect)
 /team-dev --adhd                        ← activates action-first response mode for the session
@@ -309,11 +310,9 @@ Skip, and say so in one line in the plan: rename or an obvious isolated fix, a m
 **For bug fixes** (`--fix`, or a dev fixing something): call the Skill tool with `debug` —
 reproduce → minimize → ranked hypotheses → instrument → fix → regression test → cleanup.
 
-**Working branch** (`git-workflow`): before any code, read `git branch --show-current`. If the
-branch is `main`, `master`, or `develop`: call the Skill tool with `git-workflow` to create
-`feature/<slug>` from an up-to-date `develop`, **before** launching the stack agent. No code is
-produced on a protected branch — the `pre-tool-use.sh` hook would block the push, but the work
-would already be in the wrong place.
+**Modern web** (`modern-web-guidance`): before you launch the agent of a mode that writes HTML, CSS, or client-side JS (`--frontend`, `--design`, `--auto`, and `--full` when the target has a web interface), the agent calls the Skill tool with `modern-web-guidance`. It reads the up-to-date guide of each platform capability it touches (modal, popover, form, dark mode, transitions, performance). Skip for a backend, a script, infra, or tooling, and for a fix with no platform capability. The skill asks for consent before its first call (external CLI through `npx`, telemetry off, pinned version). Respect a refusal and use the fallback. **⚠️ Fallback**: if unavailable, use native primitives with established support and a fallback, and announce it in one line.
+
+**Working branch** (`git-workflow`, ADR 0079): before any code, read `git branch --show-current`. If the branch is `main` or `master`: run `git checkout develop && git pull origin develop` **before** you launch the stack agent. An isolated work item can live on a **local** branch `feature/<slug>` (optional, never pushed: GitHub carries only `develop` and `main`). No commit on `main`. The work is integrated locally into `develop`, which is pushed after a green `pr-gate.sh`. Call the Skill tool with `git-workflow` if the git hooks of the project are missing.
 
 **Completion gates** (`unlazy`): before launching the stack agent, call the Skill tool with
 `unlazy` to write `.claude/tmp/GATES-<mode>-<slug>.md` (one observable criterion per deliverable,
@@ -322,7 +321,7 @@ with `CHECK:` and `EXPECT:`). The mode is only declared done once every gate car
 trivial one-line fix.
 
 > **⚠️ Fallback**: if `karpathy-guidelines`, `ponytail`, `upfront-alignment`, `debug`,
-> `git-workflow`, or `unlazy` is unavailable, apply their principles from memory (upfront alignment
+> `git-workflow`, `modern-web-guidance`, or `unlazy` is unavailable, apply their principles from memory (upfront alignment
 > + discipline + decision ladder + guardrails + debug methodology + feature branch + verifiable
 > criteria).
 
@@ -953,7 +952,7 @@ Dispatch: `Agent(subagent_type: "sprint-agent", prompt: "Goal: <value provided>"
 
 Call the Skill tool with `ship-chain` (arguments passed as is). Do not delegate to an agent: the skill holds its own stop points.
 
-**Expected output**: table repository · develop PR · main PR · deleted branches · open points
+**Expected output**: table repository · commit pushed to `develop` · `develop` → `main` PR · deleted local branches · open points
 **⚠️ Fallback**: apply the "Global Git Workflow" of `CLAUDE.md` by hand, with no unrequested merge to `main`
 
 #### `--release [version]`
@@ -1364,6 +1363,15 @@ directly depending on the framework detected in `package.json`
 
 After the agent runs: invoke the `refacto` skill on the produced or modified files.
 **⚠️ Fallback**: if `refacto` is unavailable, display `⚠️ refacto unavailable — manual architecture review required`
+
+#### `--modern-web [path]`
+
+Modernize an existing web project (obsolete HTML/CSS/JS patterns, dependencies that the platform replaces). **Do not delegate to an agent**: call the Skill tool with `modern-web-guidance` in audit mode (`--audit <path>`, default: the root of the current project). The skill follows its 4 steps: read-only scan (`legacy-scan`), check of each result, **report before any change**, then replacement only when the user agrees.
+
+After an accepted replacement: green tests (`fix-until-green`), `refacto` on the changed files, `/security-review` (Phase 0c), then offer `ship-chain`.
+
+**Expected output**: report `web/YYYY-MM-DD_modern-web-audit.md` (verified results, false positives dropped, modernization plan, what the scan does not cover) + changed files if the user agrees
+**⚠️ Fallback**: consent declined, Node older than 22, or offline with no cache: list by hand the most common obsolete patterns (modals built with `div`, `float`, media queries where a container query is enough, date or modal libraries) and say so
 
 ---
 
