@@ -40,6 +40,11 @@ Predictable, lightweight, accessible components. OnPush everywhere. Logic in sto
 - **When to create a DTO**: every endpoint called from the app, every payload sent to the backend.
 - **Full detail (optional Zod, advanced mapping, versioning)** → see the `dto-architect` skill.
 
+## 💳 Payments — skill `payments` mandatory
+
+As soon as a screen starts a payment, manages a subscription, or shows a paywall: **call the Skill tool with `payments`**. Angular: only the provider public key is in the bundle; the card is typed in Stripe Elements/Checkout, never in a custom field; the client never sends the amount; the button is disabled during submission; the return page shows "payment being verified" and confirms only after the server confirms; the anti-bot token is sent with the request; an unpaid subscription shows a banner with a link to update the payment method, and `upgrade_required` is handled as a state, not as an error (a route guard is not enough). Displayed rights stay backed by a server check.
+⚠️ Fallback: If `payments` is unavailable, apply the five safeguards of ADR 0078 by hand.
+
 ## Optional input (if invoked from `frontend-agent`)
 
 If framework + version + functional description + stack are provided: skip Phase 1.
