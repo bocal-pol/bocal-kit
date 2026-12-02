@@ -46,7 +46,7 @@ commit() { g commit -q --allow-empty -m "$1"; }
 declare_checks() { mkdir -p "$REPO/.claude"; printf '%s\n' "$1" > "$REPO/.claude/pr-checks.json"; g add -A; commit "chore: checks"; }
 stamp() { echo "$REPO/.git/claude-pr-gate/$(git -C "$REPO" rev-parse HEAD)"; }
 
-git -C "$REPO" init -q -b feature/x
+git -C "$REPO" init -q -b develop
 commit "init"
 
 echo "pr-gate.sh"
@@ -68,21 +68,21 @@ declare_checks '{"checks": ["true"]}'
 
 echo "pre-tool-use.sh — without a stamp"
 commit "new commit"          # makes the previous stamp invalid
-expect_block "gh pr create without a stamp"                 Bash 'gh pr create --base develop --title "x"'
-expect_block "git push without a stamp"                     Bash 'git push -u origin feature/x'
-expect_block "git push: GIT_ALLOW_PROTECTED_PUSH=1 does not open the gate" Bash 'git push -u origin feature/x' "$REPO" GIT_ALLOW_PROTECTED_PUSH=1
+expect_block "gh pr create without a stamp"                 Bash 'gh pr create --base main --title "x"'
+expect_block "git push without a stamp"                     Bash 'git push -u origin develop'
+expect_block "git push: GIT_ALLOW_PROTECTED_PUSH=1 does not open the gate" Bash 'git push -u origin develop' "$REPO" GIT_ALLOW_PROTECTED_PUSH=1
 expect_block "gh api pulls -X POST without a stamp"         Bash 'gh api repos/o/r/pulls -X POST -f title=x'
 expect_block "gh api pulls -f (implicit POST)"              Bash 'gh api repos/o/r/pulls -f title=x -f head=a'
-expect_block "git -C <repo> push from another folder"       Bash "git -C $REPO push origin feature/x" "$OTHER"
-expect_block "cd <repo> && git push from another folder"    Bash "cd $REPO && git push origin feature/x" "$OTHER"
+expect_block "git -C <repo> push from another folder"       Bash "git -C $REPO push origin develop" "$OTHER"
+expect_block "cd <repo> && git push from another folder"    Bash "cd $REPO && git push origin develop" "$OTHER"
 expect_block "push to a protected branch (section 2)"       Bash 'git push origin main'
-expect_block "folder without a git repository: refused (fail closed)" Bash 'git push origin feature/x' "$OTHER"
+expect_block "folder without a git repository: refused (fail closed)" Bash 'git push origin develop' "$OTHER"
 
 echo "pre-tool-use.sh — legitimate exemptions"
 expect_pass "deletion of a remote branch"                   Bash 'git push origin --delete feature/old'
 expect_pass "push of a tag"                                 Bash 'git push origin v1.2.0'
 expect_pass "push --tags"                                   Bash 'git push --tags'
-expect_pass "push --dry-run"                                Bash 'git push --dry-run origin feature/x'
+expect_pass "push --dry-run"                                Bash 'git push --dry-run origin develop'
 expect_pass "gh api pulls as a read (GET)"                  Bash 'gh api repos/o/r/pulls'
 expect_pass "gh api pulls/<n>/merge is not a creation"      Bash 'gh api repos/o/r/pulls/3/merge -X PUT'
 expect_pass "gh pr view"                                    Bash 'gh pr view 12'
@@ -95,21 +95,42 @@ expect_pass "push --delete ; git pull origin main"                 Bash 'git pus
 expect_pass "push --delete followed by rm -f"                      Bash 'git push origin --delete feature/old && rm -f /tmp/x'
 expect_pass "push --delete followed by ls -n"                      Bash 'git push origin --delete feature/old; ls -n'
 expect_pass "commit then an unrelated command with --force"        Bash 'git commit -m "x" && ls --force'
-expect_block "push --force is still refused"                       Bash 'git push --force origin feature/x'
-expect_block "push -f is still refused"                            Bash 'git push -f origin feature/x'
+expect_block "push --force is still refused"                       Bash 'git push --force origin develop'
+expect_block "push -f is still refused"                            Bash 'git push -f origin develop'
 expect_block "push origin HEAD:main is still refused"              Bash 'git push origin HEAD:main'
 expect_block "push origin main after another command is refused"   Bash 'git status && git push origin main'
 expect_block "commit --no-verify is still refused"                 Bash 'git commit --no-verify -m x'
-expect_block "push --no-verify is still refused"                   Bash 'git push --no-verify origin feature/x'
+expect_block "push --no-verify is still refused"                   Bash 'git push --no-verify origin develop'
 
 echo "pre-tool-use.sh — with a stamp"
 expect_gate_ok "pr-gate.sh on the new HEAD"
-expect_pass "gh pr create with a valid stamp"               Bash 'gh pr create --base develop --title "x"'
-expect_pass "git push with a valid stamp"                   Bash 'git push -u origin feature/x'
-expect_pass "git -C <repo> push with a stamp"               Bash "git -C $REPO push origin feature/x" "$OTHER"
+expect_pass "gh pr create with a valid stamp"               Bash 'gh pr create --base main --title "x"'
+expect_pass "git push with a valid stamp"                   Bash 'git push -u origin develop'
+expect_pass "git -C <repo> push with a stamp"               Bash "git -C $REPO push origin develop" "$OTHER"
+expect_pass "git push origin develop (no -u) with a stamp"  Bash 'git push origin develop'
+expect_pass "bare git push from develop with a stamp"       Bash 'git push'
+
+echo "pre-tool-use.sh — GitHub carries only develop and main"
+expect_block "push of a work branch, even with a stamp"     Bash 'git push -u origin feature/y'
+expect_block "push HEAD:feature/y, even with a stamp"       Bash 'git push origin HEAD:feature/y'
+expect_block "push of a bugfix/* branch, even with a stamp" Bash 'git push origin bugfix/z'
+expect_block "GIT_ALLOW_PROTECTED_PUSH does not allow a work branch" Bash 'git push origin feature/y' "$REPO" GIT_ALLOW_PROTECTED_PUSH=1
+g checkout -q -b feature/y
+commit "work on a local branch"
+expect_gate_ok "pr-gate.sh on the work branch"
+expect_block "bare push from a work branch"                 Bash 'git push'
+expect_block "push develop from a work branch"              Bash 'git push origin develop'
+expect_block "push HEAD:develop from a work branch"         Bash 'git push origin HEAD:develop'
+expect_block "gh pr create from a work branch"              Bash 'gh pr create --base main --title "x"'
+g checkout -q develop
+g merge -q --no-ff -m "chore: integrate" feature/y
+expect_block "after a local merge, the new develop HEAD has no stamp" Bash 'git push origin develop'
+expect_gate_ok "pr-gate.sh on develop after a local merge"
+expect_pass "push develop after a local merge and green checks" Bash 'git push origin develop'
+
 commit "one more commit"
-expect_block "a new commit makes the stamp invalid"         Bash 'git push -u origin feature/x'
-expect_block "gh pr create after a new commit"              Bash 'gh pr create --base develop --title "x"'
+expect_block "a new commit makes the stamp invalid"         Bash 'git push -u origin develop'
+expect_block "gh pr create after a new commit"              Bash 'gh pr create --base main --title "x"'
 
 echo "pre-tool-use.sh — anti-forgery"
 expect_block "echo > stamp"                                 Bash "echo ok > $REPO/.git/claude-pr-gate/$(git -C "$REPO" rev-parse HEAD)"
