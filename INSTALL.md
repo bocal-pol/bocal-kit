@@ -233,6 +233,18 @@ Or `/team-dev --codex status`.
 
 ---
 
+## 4d. modern-web-guidance — Up-to-date web guides (Google Chrome)
+
+The `modern-web-guidance` skill uses it. `frontend-agent`, `react-developer`, `angular-developer`, `ux-designer`, and `team-dev` (modes `--frontend`, `--modern-web`) call that skill before they write HTML, CSS, or client-side JS. **It is optional**: without it, Claude writes with its own knowledge and says so.
+
+**Nothing to install.** The skill runs `npx modern-web-guidance@1.0.3` on demand (pinned version, never `@latest`).
+
+**Prerequisite**: Node.js **22 or later** (the rest of the installation needs Node 18+). Check with `node -v`. The script `install.ps1` (phase 4d) checks the version and changes nothing.
+
+> ⚠️ **Privacy.** By default, the CLI sends statistics to Google (agent name, ids of the guides read, search queries). **The skill always sets `DISABLE_TELEMETRY=1`.** To turn it off for manual runs also: `setx DISABLE_TELEMETRY 1` (Windows) or `export DISABLE_TELEMETRY=1` in the shell profile. The npm package comes from the npm registry. Each project asks for your consent before the first call (the choice is kept in `.claude/mcp-choices.json`, key `cli:modern-web-guidance`).
+
+---
+
 ## 5. Verify the installation
 
 ```bash

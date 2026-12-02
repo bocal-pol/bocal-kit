@@ -210,6 +210,9 @@ Invoke `angular-developer` or `react-developer` depending on the detected framew
 **Input**: framework + version + functional description + stack (Material/Tailwind/NGXS/Zustand…)
 **Expected output**: complete component(s) following conventions + tests
 
+**Modern web**: before you write HTML, CSS, or client-side JS for a platform capability (modal, popover, table, form, dark mode, transitions, scroll animation, performance), call the Skill tool with `modern-web-guidance`. It reads the up-to-date guides (Google Chrome). It replaces obsolete patterns and avoids a needless dependency. If the project targets a restricted runtime or excludes a browser, record the policy `**Browser Support:**` in `DESIGN.md`. Rule: ADR 0080.
+**⚠️ Fallback**: if unavailable, use native primitives with established support and a fallback, and say so.
+
 Before declaring the deliverable done, check the browser-side security checklist:
 
 - [ ] No third-party API key (AI, payment in secret mode, mail) referenced from a component —
