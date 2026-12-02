@@ -26,7 +26,6 @@
     "deny": [
       "Bash(git push origin main*)",
       "Bash(git push origin master*)",
-      "Bash(git push origin develop*)",
       "Bash(git push --force*)",
       "Bash(git push -f *)",
       "Read(**/.credentials.json)"
