@@ -18,7 +18,11 @@ be added or enriched without being a breaking change.
 
 ## [Unreleased]
 
-> This section covers all that shipped after 1.5.0. It has no version number yet.
+## [1.6.0] - 2026-12-02
+
+All that shipped after 1.5.0: three new safeguards (payments, local checks before push, modern web), a Git
+workflow where GitHub carries only `develop` and `main`, and several skills. No breaking change: no
+`team-dev` mode, skill, or agent is removed or renamed.
 
 ### Added
 
