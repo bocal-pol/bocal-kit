@@ -12,6 +12,7 @@
       Phase 4   — Graphify (project mapping)
       Phase 4b  — Floorplan (interactive HTML codebase map, Claude Code plugin)
       Phase 4c  — Codex in WSL (@openai/codex CLI; review/task delegation; login explained)
+      Phase 4d  — modern-web-guidance (Google Chrome CLI through npx; Node 22+ check, nothing to install)
       Phase 5   — Headroom (token usage reduction)
       Phase 5b  — brag (FFmpeg + Hyperframes check for the launch video)
       Phase 6   — Final check and summary
@@ -594,6 +595,20 @@ if (-not $wslExe) {
             Write-CodexLoginHelp
         }
     }
+}
+
+# ---------------------------------------- Phase 4d — modern-web-guidance (§4d)
+Write-Host ''
+Write-Host '--- Phase 4d: modern-web-guidance (Google Chrome CLI, through npx) ---' -ForegroundColor Magenta
+# Nothing to install: the skill runs `npx modern-web-guidance@<pinned version>` on demand, with
+# telemetry off (DISABLE_TELEMETRY=1). The only prerequisite is Node 22 or later.
+$mwgNodeVersion = (& node -v 2>$null)
+if ($mwgNodeVersion -match '^v(\d+)\.' -and [int]$Matches[1] -ge 22) {
+    Write-Step OK "Node ${mwgNodeVersion}: modern-web-guidance can run (downloaded on demand, after your consent)."
+    Add-Result 'modern-web-guidance' 'OK' "Node $mwgNodeVersion"
+} else {
+    Write-Step WARN "modern-web-guidance needs Node 22 or later (found: $mwgNodeVersion). The skill falls back to native primitives."
+    Add-Result 'modern-web-guidance' 'Node 22+ required' 'update Node (winget upgrade OpenJS.NodeJS)'
 }
 
 # ----------------------------------------------------- Phase 5 — Headroom (§5)
