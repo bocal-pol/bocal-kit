@@ -85,6 +85,7 @@ they port each file, and must cross-check against the names already listed here 
 | `ux-details-audit` | `ux-details-audit` | New (UX details audit). Already English, kept as-is |
 | `skill-gap-analyzer` | `skill-gap-analyzer` | New (session gap analysis). Already English, kept as-is |
 | `ship-chain` | `ship-chain` | New (chained delivery). Already English, kept as-is |
+| `submodule-ci` | `submodule-ci` | New (submodule monorepo CI). Already English, kept as-is |
 | `sync-claude-home` | `sync-claude-home` | New (home/work clone sync). Already English, kept as-is |
 | `instagram-*` (13 skills) | `instagram-*` | New (Instagram pack). Already English, kept as-is |
 

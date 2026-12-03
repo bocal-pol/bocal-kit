@@ -44,6 +44,8 @@ An approval for one repository does not apply to the others.
 
 ### Bump one submodule pointer only
 
+Only if `.gitmodules` exists: first list the gitlinks that really changed (`git diff --submodule=short`). Bump only those whose SHA differs from the recorded SHA. Rules and CI: `submodule-ci` skill. Without `.gitmodules`, ignore this section.
+
 If the parent repository has other modified pointers that you do not want to include: `git worktree add --no-checkout <dir> develop`. In `<dir>`, run `git read-tree HEAD` and `git update-index --cacheinfo 160000,<sha>,<Submodule>`. Commit, then remove the worktree. Make one bump per batch, at the end of the batch.
 
 ## Public mirrors

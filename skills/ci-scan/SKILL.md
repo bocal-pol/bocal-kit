@@ -187,7 +187,8 @@ private repo), the entry silently has no effect. Each submodule that has its
 own GitHub repo needs its **own** `dependabot.yml`, at its own root — the
 parent repo's file only actually covers ecosystems present directly in its
 own tree (not through a submodule pointer). Flag this limit explicitly
-rather than implying coverage that doesn't exist.
+rather than implying coverage that doesn't exist. For workflow triggers on a submodule monorepo
+(`paths:`, bumps), see the `submodule-ci` skill. Use it only if `.gitmodules` exists.
 
 ## DAST — OWASP ZAP (baseline, against a deployed target)
 

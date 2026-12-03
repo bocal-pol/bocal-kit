@@ -18,6 +18,10 @@ be added or enriched without being a breaking change.
 
 ## [Unreleased]
 
+### Added
+
+- `submodule-ci` skill: CI rules for monorepos made of git submodules (bump only changed gitlinks, module tests in the module repository, narrow `paths:` filters). Applies only when `.gitmodules` exists.
+
 ## [1.6.0] - 2026-12-02
 
 All that shipped after 1.5.0: three new safeguards (payments, local checks before push, modern web), a Git
