@@ -12,7 +12,7 @@ conflicts: []
 
 # Goldfish Review Loop — sharpening loop
 
-This skill drives the loop between Goldfish (fresh-context reviewers) and Elephant (persistent
+This skill drives the loop between Goldfish (reviewers without conversation history) and Elephant (persistent
 resolver). Shared rules: `~/.claude/skills/goldfish-review/execution-rules.md` (read first:
 isolation, one subagent level, explicit `model`).
 

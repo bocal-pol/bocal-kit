@@ -94,7 +94,7 @@ Structural decisions for this ecosystem and the cross-cutting conventions applie
 | [0078](0078-payment-safeguards.md) | Mandatory payment safeguards (confirmation, idempotency, subscriptions, anti-fraud, card testing) | accepted | payments, backend-agent, frontend-agent, laravel-developer, react-developer |
 | [0079](0079-develop-main-workflow.md) | Git workflow: GitHub carries only `develop` and `main`, one `develop` → `main` PR for each batch (replaces 0020 for branches/PR) | accepted | pre-tool-use.sh, git-workflow, ship-chain, all repos |
 | [0080](0080-modern-web-guidance.md) | Up-to-date web guides: `modern-web-guidance` as a wrapper skill, pinned CLI, telemetry off, consent | accepted | modern-web-guidance, frontend-agent, team-dev |
-| [0081](0081-goldfish-cold-context-review.md) | Cold-context review: `goldfish-*` family, personas as resources, one subagent level | accepted | goldfish-review, goldfish-review-loop, goldfish-resolve, gauntlet-council |
+| [0081](0081-goldfish-cold-context-review.md) | Goldfish review: `goldfish-*` family, personas as resources, one subagent level | accepted | goldfish-review, goldfish-review-loop, goldfish-resolve, gauntlet-council |
 
 ## Environment and configuration
 
