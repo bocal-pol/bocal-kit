@@ -13,9 +13,14 @@
       Phase 4b  — Floorplan (interactive HTML codebase map, Claude Code plugin)
       Phase 4c  — Codex in WSL (@openai/codex CLI; review/task delegation; login explained)
       Phase 4d  — modern-web-guidance (Google Chrome CLI through npx; Node 22+ check, nothing to install)
+      Phase 4e  - agent-desktop (desktop app driving CLI; installed only with -WithAgentDesktop)
       Phase 5   — Headroom (token usage reduction)
       Phase 5b  — brag (FFmpeg + Hyperframes check for the launch video)
       Phase 6   — Final check and summary
+
+.PARAMETER WithAgentDesktop
+    Also install agent-desktop (Apache-2.0 CLI that drives desktop applications, pinned version).
+    Opt-in: without this parameter, nothing is installed. The MCP server is never enabled.
 
 .PARAMETER ForceClone
     If ~/.claude exists but is not the bocal-kit repo, back it up to
@@ -29,7 +34,8 @@
 
 [CmdletBinding()]
 param(
-    [switch]$ForceClone
+    [switch]$ForceClone,
+    [switch]$WithAgentDesktop
 )
 
 $ErrorActionPreference = 'Continue'
@@ -609,6 +615,40 @@ if ($mwgNodeVersion -match '^v(\d+)\.' -and [int]$Matches[1] -ge 22) {
 } else {
     Write-Step WARN "modern-web-guidance needs Node 22 or later (found: $mwgNodeVersion). The skill falls back to native primitives."
     Add-Result 'modern-web-guidance' 'Node 22+ required' 'update Node (winget upgrade OpenJS.NodeJS)'
+}
+
+# ------------------------------------------- Phase 4e - agent-desktop (4e, opt-in)
+Write-Host ''
+Write-Host '--- Phase 4e: agent-desktop (desktop application driving) ---' -ForegroundColor Magenta
+# Pinned version, never @latest. The npm postinstall (checksum check, executable link) is allowed for
+# this one package, by the command line, without a change to the npm config.
+# The MCP server (agent-desktop mcp) is never enabled here.
+$adVersion = '1.4.0'
+if (-not $WithAgentDesktop) {
+    Write-Step SKIP 'agent-desktop not requested (run again with -WithAgentDesktop to install it).'
+    Add-Result 'agent-desktop' 'skipped' 'opt-in: -WithAgentDesktop'
+} else {
+    $adNpm = Get-NativeCommand 'npm'
+    if (-not $adNpm) {
+        Write-Step FAIL 'npm unavailable: cannot install agent-desktop.'
+        Add-Result 'agent-desktop' 'failed' 'npm missing'
+    } else {
+        $adInstalled = (& $adNpm ls -g agent-desktop --depth=0 2>$null) -match "agent-desktop@$([regex]::Escape($adVersion))"
+        if ($adInstalled) {
+            Write-Step SKIP "agent-desktop $adVersion already installed."
+            Add-Result 'agent-desktop' 'already present' $adVersion
+        } else {
+            Write-Step INSTALL "Installing agent-desktop@$adVersion (npm global)..."
+            & $adNpm install -g --allow-scripts=agent-desktop "agent-desktop@$adVersion"
+            if ($LASTEXITCODE -eq 0) {
+                Write-Step OK "agent-desktop $adVersion installed. Windows can block the unsigned binary (SmartScreen, antivirus)."
+                Add-Result 'agent-desktop' 'installed' $adVersion
+            } else {
+                Write-Step FAIL 'npm install agent-desktop failed.'
+                Add-Result 'agent-desktop' 'failed' "npm install exit $LASTEXITCODE"
+            }
+        }
+    }
 }
 
 # ----------------------------------------------------- Phase 5 — Headroom (§5)
