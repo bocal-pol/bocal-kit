@@ -175,7 +175,7 @@ Procedure:
    ```bash
    bash ~/.claude/skills/goodnight/scripts/goodnight.sh supervise \
      --prompt-file .goodnight/NIGHT-PROMPT.md --hours 8 --max-tokens 3000000 --max-turns 150 \
-     -- --permission-mode acceptEdits --allowedTools "Bash(git *)" "Bash(npm test)"
+     -- --permission-mode acceptEdits --allowedTools "Bash(git *),Bash(npm test)"
    ```
 
    Everything after `--` goes to `claude`. `--dangerously-skip-permissions` is refused. Plan the
