@@ -263,6 +263,22 @@ npm install -g --allow-scripts=agent-desktop agent-desktop@1.4.0
 
 ---
 
+## 4f. SkillSpector — Security scanner for skills, agents, and MCP servers (Apache-2.0)
+
+The `skillspector` skill (and `cerbere-agent`) use it before any import of a third-party skill, agent, or MCP server. It inspects the instruction text and the manifest. It never inspects application code. `install.ps1` (phase 4f) installs it with no option: the tool is local and needs no API key.
+
+```powershell
+winget install astral-sh.uv        # if uv is missing
+uv tool install --python 3.12 git+https://github.com/bocal-pol/SkillSpector.git@bb991c5cf18655fd8c39b72e648f916aa4622534
+```
+
+- **Pinned version**: commit `bb991c5` of the `bocal-pol/SkillSpector` fork (a clone of `NVIDIA/skillspector`), never the moving branch. To update, change the commit in `install.ps1` and here, after you read the upstream diff.
+- **Python 3.12 or later**: `uv` downloads it when needed. Without `uv`, see the troubleshooting section of `skills/skillspector/SKILL.md`.
+- **`--no-llm` mode** (71 static patterns): no external request. The semantic analysis needs `SKILLSPECTOR_PROVIDER` and an API key, which this script does not set up.
+- Check: `skillspector --help`. The choice stays in `.claude/mcp-choices.json`, key `cli:skillspector`.
+
+---
+
 ## 5. Verify the installation
 
 ```bash
