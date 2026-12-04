@@ -245,6 +245,24 @@ The `modern-web-guidance` skill uses it. `frontend-agent`, `react-developer`, `a
 
 ---
 
+## 4e. agent-desktop — Desktop application driving (Apache-2.0)
+
+The `desktop-ui` skill uses it (explicit invocation). **It is optional**: without it, nothing changes. The CLI reads the accessibility tree of the OS (Windows UI Automation, macOS, Linux AT-SPI) and acts on native, Electron, and Chromium apps, with no screenshot. It complements Playwright (browsers).
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -WithAgentDesktop
+# or by hand, pinned version:
+npm install -g --allow-scripts=agent-desktop agent-desktop@1.4.0
+```
+
+- **Pinned version 1.4.0**, never `@latest`. The native binary ships inside the npm package with its SHA-256 sums. The `postinstall` script checks them and links the executable (it downloads from GitHub only if the binary is missing). `--allow-scripts=agent-desktop` allows it for this one package.
+- **Windows**: the binary is not signed. SmartScreen, the antivirus, or Smart App Control can block it. Check with `agent-desktop status` (permissions, supported surfaces).
+- **Security**: the tool can click, type, read notifications, and close apps. Snapshots expose private content. The skill requires headless mode and the user's agreement for anything outside that frame.
+- **MCP server** (`agent-desktop mcp`): **not enabled**. To enable it, get the user's agreement (MCP consent, `.claude/mcp-choices.json`).
+- The upstream sub-skill `jev-desktop` is not used: it needs an external API key.
+
+---
+
 ## 5. Verify the installation
 
 ```bash

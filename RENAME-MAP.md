@@ -88,6 +88,9 @@ they port each file, and must cross-check against the names already listed here 
 | `submodule-ci` | `submodule-ci` | New (submodule monorepo CI). Already English, kept as-is |
 | `sync-claude-home` | `sync-claude-home` | New (home/work clone sync). Already English, kept as-is |
 | `instagram-*` (13 skills) | `instagram-*` | New (Instagram pack). Already English, kept as-is |
+| `desktop-ui` | `desktop-ui` | New (desktop app driving, opt-in install). Functional name kept |
+| `delegation-haiku` | `delegation-haiku` | New (Haiku delegation guide). Functional name kept |
+| `goldfish-*` (8 skills: `bootstrap`, `brainstorm`, `draft`, `lite`, `resolve`, `review`, `review-loop`, `drift-report`) | `goldfish-*` | New (cold-context review, ADR 0081). Functional name kept |
 
 _Remaining skills (already clear in English, e.g. `laravel-developer`, `react-developer`,
 `code-review`) keep their name unchanged — only translated if their content was in French. This

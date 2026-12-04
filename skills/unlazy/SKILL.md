@@ -133,6 +133,22 @@ Immediately before reporting "done":
   into the proven gates or flag it as scope drift
 - Never compose a "done" report while a required gate is unproven
 
+## Receipt and handoff
+
+Idea taken from the ruflo project (MIT), rewritten here, with nothing imported. When the work passes to
+another agent or another session, or ends, leave a short **receipt** (in `.claude/tmp/`, never at the
+repository root):
+
+- what was asked and what was done, with the proof of each gate (command, decisive output);
+- what remains, as `NOT YET:` or `ABANDON:` with the reason;
+- **the state of the means of action used**, on three separate levels: *registered* (the tool or agent
+  is declared), *reachable* (it answers now), *authorized* (the user agreed to this use). A registered
+  means is neither reachable nor authorized until you verify it;
+- the exact command that lets the next agent verify again.
+
+The agent that receives the handoff verifies the gates by command before it relies on them. A receipt is
+not proof.
+
 ---
 
 ## Honest gate rules

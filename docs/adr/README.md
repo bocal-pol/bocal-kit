@@ -2,7 +2,7 @@
 
 Structural decisions for this ecosystem and the cross-cutting conventions applied to every project.
 
-- **81 ADRs** — 0000 to 0080, one superseded (0032) and two partially superseded (0048 §2 by 0062, 0020 branches/PR by 0079)
+- **82 ADRs** — 0000 to 0081, one superseded (0032) and two partially superseded (0048 §2 by 0062, 0020 branches/PR by 0079)
 - **Template**: [0000-template.md](0000-template.md) — includes the "when an ADR is justified" rule
 - An ADR is never deleted: an abandoned decision moves to `superseded by` or `deprecated` status
 
@@ -94,6 +94,7 @@ Structural decisions for this ecosystem and the cross-cutting conventions applie
 | [0078](0078-payment-safeguards.md) | Mandatory payment safeguards (confirmation, idempotency, subscriptions, anti-fraud, card testing) | accepted | payments, backend-agent, frontend-agent, laravel-developer, react-developer |
 | [0079](0079-develop-main-workflow.md) | Git workflow: GitHub carries only `develop` and `main`, one `develop` → `main` PR for each batch (replaces 0020 for branches/PR) | accepted | pre-tool-use.sh, git-workflow, ship-chain, all repos |
 | [0080](0080-modern-web-guidance.md) | Up-to-date web guides: `modern-web-guidance` as a wrapper skill, pinned CLI, telemetry off, consent | accepted | modern-web-guidance, frontend-agent, team-dev |
+| [0081](0081-goldfish-cold-context-review.md) | Cold-context review: `goldfish-*` family, personas as resources, one subagent level | accepted | goldfish-review, goldfish-review-loop, goldfish-resolve, gauntlet-council |
 
 ## Environment and configuration
 
@@ -129,6 +130,7 @@ Structural decisions for this ecosystem and the cross-cutting conventions applie
 
 Some ADRs complement each other and read together:
 
+- **Cold review** — 0081 (`goldfish-*`, context isolation) complements 0014 (hierarchy) and 0046 (one subagent level)
 - **Orchestration** — 0014 (hierarchy) → 0015 (router) → 0047 (instruction isolation) → 0075 (worktree file isolation) → 0052 (IT/procurement exception)
 - **Session cost** — 0016 (tiering) + 0019 (compaction) + 0046 (subagents & MCP) + 0053 (MCP fleet)
 - **Skills** — 0021 (frontmatter) + 0050 (SKILL.md body)
