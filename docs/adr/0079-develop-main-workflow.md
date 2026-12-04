@@ -23,7 +23,7 @@ quota ran out (incident of 2026-11-26).
    locally on `develop`. Merge it when the CI is green. `main` never receives a direct push.
 4. **The `pre-tool-use.sh` hook enforces this.** It refuses a push of any branch other than
    `develop`, a push of `develop` from another branch, a PR opened from a branch other than
-   `develop`, and a push of `main`. No environment variable opens these gates.
+   `develop`, and a push of `main`. No environment variable opens these gates, except `GIT_ALLOW_PROTECTED_PUSH=1` (history maintenance), which lifts only the refusal to push `main` and the refusal of force-push. The `pr-gate` stamp has no exemption.
 5. After the merge, `develop` catches up with `main` by a local fast-forward
    (`git merge --ff-only origin/main`).
 6. External contributors to the public mirrors keep the fork → PR toward `develop` workflow. They
