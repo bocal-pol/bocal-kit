@@ -47,5 +47,5 @@ A folder of documents (design docs or READMEs). If it is missing, ask for it in 
 - Rigor: an object, field, or file named in the document and absent from the code is a reportable gap.
 - A part of the logic that no document or README references is also a reportable gap.
 - Check coverage twice before you conclude "No drift detected".
-- Verify each Critical or High finding (for example a security control declared but absent from the
+- Verify each serious drift (for example a security control declared but absent from the
   code) with a direct command before you report it as confirmed.

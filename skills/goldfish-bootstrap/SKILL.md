@@ -96,7 +96,7 @@ otherwise `<test-command>`.
 4. **Final verification (critical)**: reread **every** contract that was created or changed. Each
    entry cites a verified `[file:symbol]` (or `None`). The Markdown is valid. The test targets are
    valid. Each relative link points to an existing file (remove or fix it otherwise). Re-verify
-   each Critical or High claim with grep or a direct read.
+   each claim about security or critical behavior with grep or a direct read.
 5. **Drift review (optional)**: one-question gate. If yes, **call the Skill tool with
    `goldfish-drift-report`** on the changed contracts (missing coverage and doc-to-code
    hallucinations).
