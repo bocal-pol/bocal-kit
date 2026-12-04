@@ -147,6 +147,12 @@ An ADR can fit in **1 to 3 sentences** (context, decision, why). The sections be
 - **Rejected alternatives**: and why — if the rejection is worth recording
 ```
 
+**ADR lifecycle** (idea taken from the ruflo project, MIT): an ADR is not written once and forgotten.
+- *Review*: at creation, read the decision against the real code, not against the intent.
+- *Verification*: later, check each control that an ADR declares against the code (grep or test). A
+  control declared with no executable proof is a hypothesis, not a protection.
+- *Tracking*: the ADR cites the ADRs it depends on. A replaced ADR becomes `superseded by`, never deleted.
+
 ### Phase 5 — Output
 
 Return:
@@ -162,6 +168,8 @@ identified one (an edge-case test, an audit command); cite the `CONTEXT.md` term
 reference rather than rephrasing it; quantify any measurable target identified in Phase 1 (perf,
 threshold, deadline). An alignment summary made only of vague intent isn't ready to be delegated,
 even if every decision branch of the interview is resolved.
+
+If the result is a design document meant for review: **Next step** may be `goldfish-review` (fresh-context reviewers). It is proposed, never started automatically.
 
 ## Fallback
 

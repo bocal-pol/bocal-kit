@@ -90,6 +90,8 @@ If a constraint isn't covered, add a visible `⚠️ NOT COVERED` in `plan.md`.
 - **Orchestrated** (from architecture-agent): return the Markdown content without writing —
   persistence handled by the orchestrator
 
+**Next step** may be `goldfish-review` on `plan.md` (fresh-context reviewers). It is proposed to the user, never started automatically.
+
 ### Phase 5 — Report
 
 Display:
