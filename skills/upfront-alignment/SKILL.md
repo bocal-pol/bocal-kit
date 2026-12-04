@@ -163,6 +163,8 @@ reference rather than rephrasing it; quantify any measurable target identified i
 threshold, deadline). An alignment summary made only of vague intent isn't ready to be delegated,
 even if every decision branch of the interview is resolved.
 
+If the result is a design document meant for review: **Next step** may be `goldfish-review` (fresh-context reviewers). It is proposed, never started automatically.
+
 ## Fallback
 
 If the skill is unavailable: run the interview from memory (intent → scope → edge cases → alternatives → unknowns) and record at least the key vocabulary in `CONTEXT.md`.
