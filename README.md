@@ -361,7 +361,7 @@ To create your own: `/po-creator`, which adds the agent and its registry entry.
 | `ux-details-audit` | Small UX defect hunt on the real rendering: text on edges, touch targets, orphans, cut icons, overflows |
 | `skill-gap-analyzer` | Analysis of past sessions: missing skills, skills to change, Notion report |
 | `ship-chain` | Chained delivery: develop PR, main PR, mirrors, branch cleanup (`team-dev --ship`) |
-| `goldfish-review` | Review of a design doc by fresh-context reviewers in 5 steps (`goldfish-*` family: brainstorm, draft, review-loop, resolve, lite, drift-report, bootstrap — derived from the Elephant-Goldfish Model, Apache-2.0) |
+| `goldfish-review` | Review of a design doc by reviewers without conversation history in 5 steps (`goldfish-*` family: brainstorm, draft, review-loop, resolve, lite, drift-report, bootstrap — derived from the Elephant-Goldfish Model, Apache-2.0) |
 | `desktop-ui` | Drive desktop apps (native, Electron, Chromium) through the accessibility tree with `agent-desktop` (explicit invocation, opt-in install) |
 | `delegation-haiku` | Decide whether a research or mechanical task goes to a Haiku subagent, and how to delegate and check it |
 | `sync-claude-home` | Reconcile `~/.claude` and the working clone through a branch and a PR |
