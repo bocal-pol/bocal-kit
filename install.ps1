@@ -14,6 +14,7 @@
       Phase 4c  — Codex in WSL (@openai/codex CLI; review/task delegation; login explained)
       Phase 4d  — modern-web-guidance (Google Chrome CLI through npx; Node 22+ check, nothing to install)
       Phase 4e  - agent-desktop (desktop app driving CLI; installed only with -WithAgentDesktop)
+      Phase 4f  - SkillSpector (security scanner for skills/agents/MCP; via uv, pinned version)
       Phase 5   — Headroom (token usage reduction)
       Phase 5b  — brag (FFmpeg + Hyperframes check for the launch video)
       Phase 6   — Final check and summary
@@ -647,6 +648,35 @@ if (-not $WithAgentDesktop) {
                 Write-Step FAIL 'npm install agent-desktop failed.'
                 Add-Result 'agent-desktop' 'failed' "npm install exit $LASTEXITCODE"
             }
+        }
+    }
+}
+
+# ---------------------------------------------- Phase 4f - SkillSpector (4f)
+Write-Host ''
+Write-Host '--- Phase 4f: SkillSpector (scanner for skills, agents and MCP servers) ---' -ForegroundColor Magenta
+# Python CLI (NVIDIA/skillspector, Apache-2.0, through the bocal-pol fork) installed with uv at a pinned
+# commit, never on the moving branch. uv fetches Python 3.12 or later. The --no-llm mode is enough:
+# no API key is set up here.
+$ssCommit = 'bb991c5cf18655fd8c39b72e648f916aa4622534'
+$ssUv = Get-NativeCommand 'uv'
+if (-not $ssUv) {
+    Write-Step WARN 'uv is missing: SkillSpector not installed (winget install astral-sh.uv, then run again).'
+    Add-Result 'SkillSpector' 'uv required' 'winget install astral-sh.uv'
+} else {
+    $ssInstalled = (& $ssUv tool list 2>$null) -match '^skillspector(\s|$)'
+    if ($ssInstalled) {
+        Write-Step SKIP 'SkillSpector already installed.'
+        Add-Result 'SkillSpector' 'already present' 'uv tool list'
+    } else {
+        Write-Step INSTALL "Installing SkillSpector (uv tool, commit $($ssCommit.Substring(0,7)))..."
+        & $ssUv tool install --python 3.12 "git+https://github.com/bocal-pol/SkillSpector.git@$ssCommit"
+        if ($LASTEXITCODE -eq 0) {
+            Write-Step OK 'SkillSpector installed (--no-llm mode, no API key).'
+            Add-Result 'SkillSpector' 'installed' $ssCommit.Substring(0,7)
+        } else {
+            Write-Step FAIL 'uv tool install skillspector failed.'
+            Add-Result 'SkillSpector' 'failed' "uv exit $LASTEXITCODE"
         }
     }
 }
