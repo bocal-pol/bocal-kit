@@ -33,7 +33,7 @@ diagrams from the code. Three constraints apply:
    override. It classifies the loops that the framework imposes (Filament, Eloquent, Entity Framework)
    apart. It supports a baseline. It writes a **SARIF file that archify imports** and a diagram
    candidate that `archify finalize` renders. It also works without archify.
-5. **Wiring**: mode `team-dev --cycles`; `--audit` Phase A.5 (`RISK_MAP`); `--full` B6 (baseline) and
+5. **Wiring**: mode `team-dev --cycles`; `--audit` Phase A.5 (`RISK_MAP`); `--full` B5.5 (baseline) and
    C3.5 (a new cycle is a P1); `architecture-agent` Phase 2b (real map before the target).
 
 ## Alternatives rejected

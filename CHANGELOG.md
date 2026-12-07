@@ -28,7 +28,7 @@ be added or enriched without being a breaking change.
   HTML diagrams. `code-cycles` covers PHP and C#, which archify does not analyze. It is a dependency-free Node
   script (Tarjan, fan-in/fan-out, Laravel and .NET layer rules, Filament/Eloquent/EF convention loops kept
   apart, baseline) with a SARIF output that archify can import. Wired into `--audit` (Phase A.5, `RISK_MAP`),
-  `--full` (B6 baseline, C3.5 "no new cycle"), and `architecture-agent` (Phase 2b, real map of the code).
+  `--full` (B5.5 baseline, C3.5 "no new cycle"), and `architecture-agent` (Phase 2b, real map of the code).
 
 ## [1.6.0] - 2026-12-02
 

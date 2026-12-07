@@ -654,6 +654,7 @@ file; each step moves through `running` → `done` / `failed` / `skipped` in tha
 | B4.5 | Eco-design | `green-it` | If `green-it` selected in A0 | ⚠️ Skip |
 | B4.6 | Ethical AI | `ethical-ai` | If `ethical-ai` selected in A0 | ⚠️ Skip |
 | B5 | Development | `backend-agent` · `frontend-agent` · `mobile-agent` (depending on the stack) | Always | ⚠️ Skip |
+| B5.5 | Cycle baseline | `code-cycles` | If PHP or C# is present | ⚠️ Skip + note |
 | B6 | Infrastructure | `infrastructure-agent` | Always | ⚠️ Skip |
 | B7 | Data | `data-agent` | Always | ⚠️ Skip |
 
@@ -680,10 +681,10 @@ Invoke `octalysis-dnd`, passing it the product context from `product-agent`.
 After B5 (or if B5 is skipped): apply the `refacto` hook on the produced files, then
 `/security-review` (Phase 0c).
 
-**B6 — Cycle baseline** (PHP or C# present): call the Skill tool with `code-cycles` on each backend
+**B5.5 — Cycle baseline** (PHP or C# present): call the Skill tool with `code-cycles` on each backend
 service built, with `--write-baseline .claude/code-cycles-baseline.json`. The cycles that exist at the
 end of the build are reported once (P2, not blocking). Only **new** cycles block Phase C. Write the
-`B6` line in the state file.
+`B5.5` line in the state file.
 **⚠️ Fallback**: Node absent → skip and log it in the state file. Step C3.5 is then skipped.
 
 ---
@@ -727,7 +728,7 @@ WHILE (P0/P1 bugs OR P0/P1 GDPR violations OR P0/P1 security findings):
        → Re-verify each P0/P1 with a direct command before dispatch
          (an agent finding that hasn't been re-verified stays "not confirmed")
 
-  C3.5 — No new cycle (code-cycles, if the B6 baseline exists)
+  C3.5 — No new cycle (code-cycles, if the B5.5 baseline exists)
        → Call the Skill tool with `code-cycles`: `--baseline .claude/code-cycles-baseline.json --fail-on-new`
        → Exit code 1 = a **new** namespace cycle or layer violation → P1 "architecture" item
          (`file:line` of the evidence), dispatched in C4 like the other items
