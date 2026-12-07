@@ -13,6 +13,7 @@
 #   Phase 4b  — Floorplan (interactive HTML codebase map, Claude Code plugin)
 #   Phase 4c  — Codex (@openai/codex CLI, native — no WSL on Linux/macOS)
 #   Phase 4d  — modern-web-guidance (Google Chrome CLI through npx; Node 22+ check, nothing to install)
+#   Phase 4g  — archify (pinned clone in ~/.claude/vendor; code map, cycles, diagrams)
 #   Phase 5   — Headroom (token usage reduction)
 #   Phase 5b  — brag (FFmpeg + Hyperframes check for the launch video)
 #   Phase 6   — Final check and summary
@@ -498,6 +499,57 @@ if command_exists node; then
 else
   write_step WARN 'Node.js is missing — modern-web-guidance skipped.'
   add_result 'modern-web-guidance' 'skipped' 'Node missing'
+fi
+
+# --------------------------------------------- Phase 4g — archify (§4g)
+echo ''
+echo '--- Phase 4g: archify (code map, cycles, diagrams) ---'
+# Third-party package (about 25 MB) cloned at the pinned commit into ~/.claude/vendor (gitignored), never
+# copied into the repository. The `code-cycles` skill (PHP/C#) does not depend on it: only the HTML
+# rendering of its diagrams uses it.
+# To raise the version: change ARCHIFY_COMMIT here, in install.ps1, in skills/archify/SKILL.md, and in ADR 0082.
+ARCHIFY_REPO='https://github.com/bocal-pol/archify'
+ARCHIFY_COMMIT='fb0725dfe2e5d9d43155c09e78d1cc6f4ab2ac0f'
+ARCHIFY_DIR="$HOME/.claude/vendor/archify"
+if ! command_exists git || ! command_exists node; then
+  write_step WARN 'git or Node.js is missing: archify skipped (code-cycles stays usable with Node).'
+  add_result 'archify' 'skipped' 'git or Node missing'
+else
+  archify_node=$(node -v 2>/dev/null); archify_major=${archify_node#v}; archify_major=${archify_major%%.*}
+  if ! [ "${archify_major:-0}" -ge 18 ] 2>/dev/null; then
+    write_step WARN "archify needs Node 18 or later (found: $archify_node)."
+    add_result 'archify' 'Node 18+ required' 'update Node'
+  else
+    current=''
+    [[ -d "$ARCHIFY_DIR/.git" ]] && current=$(git -C "$ARCHIFY_DIR" rev-parse HEAD 2>/dev/null)
+    if [[ "$current" == "$ARCHIFY_COMMIT" ]]; then
+      write_step SKIP "archify already at the pinned commit (${ARCHIFY_COMMIT:0:7})."
+      add_result 'archify' 'already present'
+    else
+      ok=0
+      if [[ ! -d "$ARCHIFY_DIR/.git" ]]; then
+        write_step INSTALL 'Partial clone of archify (archify/ folder only)...'
+        mkdir -p "$(dirname "$ARCHIFY_DIR")"
+        git clone --filter=blob:none --sparse --no-checkout "$ARCHIFY_REPO" "$ARCHIFY_DIR" \
+          && git -C "$ARCHIFY_DIR" sparse-checkout set archify && ok=1
+      else
+        write_step INSTALL "Moving archify to the pinned commit (${ARCHIFY_COMMIT:0:7})..."
+        git -C "$ARCHIFY_DIR" fetch --filter=blob:none origin && ok=1
+      fi
+      if [[ $ok -eq 1 ]] && git -C "$ARCHIFY_DIR" -c advice.detachedHead=false checkout -q "$ARCHIFY_COMMIT"; then
+        add_result 'archify' 'installed' "${ARCHIFY_COMMIT:0:7}"
+      else
+        write_step FAIL 'Clone or checkout of archify failed (network or GitHub access).'
+        add_result 'archify' 'failed' 'git clone/checkout'
+      fi
+    fi
+    if [[ -f "$ARCHIFY_DIR/archify/bin/archify.mjs" ]]; then
+      # Network off: no call to the archify.si update manifest.
+      ARCHIFY_UPDATE_CHECK_DISABLED=1 ARCHIFY_UPDATE_NOTICE_DISABLED=1 \
+        node "$ARCHIFY_DIR/archify/bin/archify.mjs" doctor | tail -1 \
+        || write_step WARN 'archify doctor reports a problem.'
+    fi
+  fi
 fi
 
 # ----------------------------------------------------- Phase 5 — Headroom (§5)

@@ -21,6 +21,14 @@ be added or enriched without being a breaking change.
 ### Added
 
 - `submodule-ci` skill: CI rules for monorepos made of git submodules (bump only changed gitlinks, module tests in the module repository, narrow `paths:` filters). Applies only when `.gitmodules` exists.
+- **`archify` and `code-cycles` skills, `team-dev --cycles` mode (ADR 0082).** They find the central nodes and
+  the loops (dependency cycles) of the code. `archify` wraps the archify package (Apache-2.0, fork
+  `bocal-pol/archify`). Phase 4g of `install.ps1` / `install.sh` clones it at a **pinned commit** into
+  `~/.claude/vendor`. The network is off and consent applies (`cli:archify`). It analyzes TypeScript and makes
+  HTML diagrams. `code-cycles` covers PHP and C#, which archify does not analyze. It is a dependency-free Node
+  script (Tarjan, fan-in/fan-out, Laravel and .NET layer rules, Filament/Eloquent/EF convention loops kept
+  apart, baseline) with a SARIF output that archify can import. Wired into `--audit` (Phase A.5, `RISK_MAP`),
+  `--full` (B5.5 baseline, C3.5 "no new cycle"), and `architecture-agent` (Phase 2b, real map of the code).
 
 ## [1.6.0] - 2026-12-02
 
