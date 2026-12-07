@@ -60,7 +60,9 @@ The script never writes to the code. Excluded: `vendor/`, `node_modules/`, `bin/
 ## What the script reads
 
 - **PHP**: `namespace`, `use` (grouped, aliases), qualified names (`\App\X`), short names of the same
-  namespace. Comments and strings are ignored. `#[...]` attributes are kept.
+  namespace. Comments and strings are ignored. `#[...]` attributes are kept. A `use` counts only when
+  the code uses the imported name. An import kept for a docblock (`{@see X}`) or an unused import
+  makes no edge. The evidence line is the line of use, not the import line.
 - **C#**: `namespace` (block and file-scoped), `using` (aliases, `static`, `global`), qualified names,
   merged partial types. Also the graph of the `ProjectReference` entries in the `.csproj` files.
 
@@ -85,7 +87,8 @@ ARCHIFY_UPDATE_CHECK_DISABLED=1 ARCHIFY_UPDATE_NOTICE_DISABLED=1 \
 ## Convention loops (framework)
 
 The framework imposes some loops. They are not debt. A Filament resource and its pages reference each
-other. Two Eloquent models are linked by `hasMany` / `belongsTo`. Two Entity Framework entities have
+other. Two Eloquent models are linked by `hasMany` / `belongsTo`. A model and its observer
+(`#[ObservedBy]`) or its factory (`HasFactory`) reference each other. Two Entity Framework entities have
 navigation properties. The report lists these loops apart. They do not count as cycles and they do not
 trigger `--fail-on-new`. `"conventions": false` in the config puts them back.
 

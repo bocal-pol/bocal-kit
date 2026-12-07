@@ -179,4 +179,27 @@ test('conventionOf separates framework loops from design debt', async () => {
   assert.equal(conventionOf(['App\\Models\\Game', 'App\\Models\\Table'], 'php'), 'eloquent-relations');
   assert.equal(conventionOf(['App\\Models\\Order', 'App\\Services\\PriceService'], 'php'), null);
   assert.equal(conventionOf(['Shop.Entities.Order', 'Shop.Entities.Line'], 'cs'), 'ef-navigation');
+  assert.equal(conventionOf(['App\\Modules\\Recruitment\\Models\\Job', 'App\\Modules\\Recruitment\\Observers\\JobObserver'], 'php'), 'laravel-model-wiring');
+  assert.equal(conventionOf(['App\\Modules\\Wizard\\Models', 'Database\\Factories\\Modules\\Wizard'], 'php'), 'laravel-model-wiring');
+  assert.equal(conventionOf(['App\\Modules\\Recruitment\\Models', 'App\\Modules\\Recruitment\\Observers', 'Database\\Factories'], 'php'), 'laravel-model-wiring');
+  assert.equal(conventionOf(['App\\Models', 'App\\Services'], 'php'), null);
+});
+
+test('phpReferences counts an import only when the code uses it (not for a docblock {@see})', () => {
+  const src = [
+    '<?php',
+    'namespace App\\Support;',
+    'use App\\Database\\Seeder;',
+    'use App\\Services\\Theme;',
+    '/** Kept in sync with {@see Seeder}. */',
+    'final class Registry',
+    '{',
+    '    public function style() { return Theme::DEFAULT; }',
+    '}',
+  ].join('\n');
+  const p = parsePhp(src);
+  const known = new Set(['App\\Database\\Seeder', 'App\\Services\\Theme']);
+  const refs = phpReferences(p, known);
+  assert.deepEqual(refs.map(r => r.to), ['App\\Services\\Theme']);
+  assert.equal(refs[0].line, 8, 'the evidence line is the use in code, not the import line');
 });

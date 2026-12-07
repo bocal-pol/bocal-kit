@@ -165,8 +165,11 @@ export function parsePhp(src) {
 export function phpReferences(parsed, known) {
   const refs = new Map();
   const add = (fqn, line) => { if (known.has(fqn) && !refs.has(fqn)) refs.set(fqn, line); };
-  for (const [, imp] of parsed.imports) add(imp.fqn, imp.line);
-  const { code, namespace, imports, lineAt } = parsed;
+  const { namespace, imports, lineAt } = parsed;
+  // An import counts only when its name is used in the code: blank the top-level `use` statements,
+  // so an import kept only for a docblock `{@see X}` (or an unused import) creates no edge.
+  const headEnd = parsed.types.length ? parsed.types[0].at : parsed.code.length;
+  const code = parsed.code.slice(0, headEnd).replace(/\buse\s+(?!function\b|const\b)[^;]+;/g, s => s.replace(/[^\n]/g, ' ')) + parsed.code.slice(headEnd);
   // Fully qualified or qualified names: \A\B\C, A\B\C, Alias\Sub\C
   for (const m of code.matchAll(/(\\?[A-Za-z_][A-Za-z0-9_]*(?:\\[A-Za-z_][A-Za-z0-9_]*)+)/g)) {
     const raw = m[1];
@@ -481,6 +484,12 @@ export const CONVENTIONS = [
     id: 'eloquent-relations', lang: 'php',
     label: 'Eloquent relations between models (hasMany / belongsTo)',
     test: members => members.every(x => /\\Models\\[A-Za-z0-9_]+$/.test(x)),
+  },
+  {
+    id: 'laravel-model-wiring', lang: 'php',
+    label: 'Laravel model ↔ observer / factory (#[ObservedBy], HasFactory / newFactory())',
+    test: members => members.every(x => /\\(?:Models|Observers)(?:\\|$)|^Database\\Factories(?:\\|$)/.test(x))
+      && members.some(x => /\\Observers(?:\\|$)|^Database\\Factories(?:\\|$)/.test(x)),
   },
   {
     id: 'ef-navigation', lang: 'cs',
