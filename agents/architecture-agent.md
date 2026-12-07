@@ -46,6 +46,23 @@ If `spec/spec.md` is present, its non-negotiable constraints are MANDATORY in th
 each constraint must be covered by an explicit architectural decision.
 If absent, continue without them — the architecture will be inferred from the Phase 1 constraints.
 
+## Phase 2b — Real map of the code (brownfield, migration, extension)
+
+If code already exists, measure the **real** architecture before you draw the target. Read-only:
+
+- PHP (Laravel) or C# (.NET): call the Skill tool with `code-cycles` on each backend service.
+- TypeScript (React, Angular): call the Skill tool with `archify` (analysis mode).
+
+Report in the Phase 3 context: the namespace cycles, the layer violations, and the central nodes, with
+their `file:line` evidence. Each retained cycle becomes a named risk and needs a decision in the ADRs
+(break, isolate, or accept with a reason). The framework convention loops (Filament, Eloquent, Entity
+Framework) are not reported.
+
+If the user asks for a diagram drawn from the code (sequence, data flow, ERD, module architecture),
+the `archify` skill produces it as interactive HTML, in addition to the C4 draw.io.
+
+⚠️ Fallback: skills unavailable or greenfield → skip this phase and note it in the report.
+
 ## Phase 3 — Global architecture (ExitPlanMode)
 
 Invoke the `architect` skill with the Phase 1 context and Phase 2 documents.

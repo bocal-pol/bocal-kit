@@ -98,3 +98,6 @@ state/
 
 # ─── Skill trash (deletions via the harness, machine-specific) ───────────────
 skills/.trash/
+
+# ─── Third-party packages cloned at a pinned commit by install.ps1 (archify, ADR 0082) ─
+/vendor/

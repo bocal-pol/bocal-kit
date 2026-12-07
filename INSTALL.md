@@ -277,6 +277,35 @@ uv tool install --python 3.12 git+https://github.com/bocal-pol/SkillSpector.git@
 - **`--no-llm` mode** (71 static patterns): no external request. The semantic analysis needs `SKILLSPECTOR_PROVIDER` and an API key, which this script does not set up.
 - Check: `skillspector --help`. The choice stays in `.claude/mcp-choices.json`, key `cli:skillspector`.
 
+## 4g. archify — Central nodes, loops, and diagrams from the code
+
+The `archify` skill uses it (and the HTML rendering of the `code-cycles` diagrams). `team-dev` (`--cycles`,
+`--audit`, `--full`) and `architecture-agent` call it. **Optional**: without it, `code-cycles` still
+analyzes PHP and C# (Markdown report + Mermaid). Only the TypeScript analysis and the HTML rendering are
+missing.
+
+**Installation**: `install.ps1` / `install.sh` (phase 4g) make a partial clone of
+[`bocal-pol/archify`](https://github.com/bocal-pol/archify) into `~/.claude/vendor/archify` (gitignored,
+about 25 MB) at the pinned commit `fb0725dfe2e5d9d43155c09e78d1cc6f4ab2ac0f`. Then they run
+`archify doctor`. You can run the script again without risk (idempotent). By hand:
+
+```bash
+git clone --filter=blob:none --sparse --no-checkout https://github.com/bocal-pol/archify ~/.claude/vendor/archify
+git -C ~/.claude/vendor/archify sparse-checkout set archify
+git -C ~/.claude/vendor/archify checkout -q fb0725dfe2e5d9d43155c09e78d1cc6f4ab2ac0f
+ARCHIFY_UPDATE_CHECK_DISABLED=1 node ~/.claude/vendor/archify/archify/bin/archify.mjs doctor
+```
+
+**Prerequisites**: Git and Node.js **18 or later**. No `npm install`: the dependencies are bundled.
+
+> ⚠️ **Network.** By default, archify queries an update manifest on archify.si. **The skills always set
+> `ARCHIFY_UPDATE_CHECK_DISABLED=1` and `ARCHIFY_UPDATE_NOTICE_DISABLED=1`.** Analysis and rendering are
+> local. The browser check uses Chrome/Chromium on the local loopback. Each project asks for your consent
+> before the first call (key `cli:archify` in `.claude/mcp-choices.json`).
+
+**Version upgrade**: read the fork diff, review the network surface, then change the commit in
+`skills/archify/SKILL.md`, in both install scripts, and in ADR 0082.
+
 ---
 
 ## 5. Verify the installation

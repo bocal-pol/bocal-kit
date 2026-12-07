@@ -15,6 +15,7 @@
       Phase 4d  — modern-web-guidance (Google Chrome CLI through npx; Node 22+ check, nothing to install)
       Phase 4e  - agent-desktop (desktop app driving CLI; installed only with -WithAgentDesktop)
       Phase 4f  - SkillSpector (security scanner for skills/agents/MCP; via uv, pinned version)
+      Phase 4g  - archify (pinned clone in ~/.claude/vendor; code map, cycles, diagrams)
       Phase 5   — Headroom (token usage reduction)
       Phase 5b  — brag (FFmpeg + Hyperframes check for the launch video)
       Phase 6   — Final check and summary
@@ -678,6 +679,58 @@ if (-not $ssUv) {
             Write-Step FAIL 'uv tool install skillspector failed.'
             Add-Result 'SkillSpector' 'failed' "uv exit $LASTEXITCODE"
         }
+    }
+}
+
+# --------------------------------------------- Phase 4g - archify (4g)
+Write-Host ''
+Write-Host '--- Phase 4g: archify (code map, cycles, diagrams) ---' -ForegroundColor Magenta
+# Third-party package (about 25 MB) cloned at the pinned commit into ~/.claude/vendor (gitignored), never
+# copied into the repository. The `code-cycles` skill (PHP/C#) does not depend on it: only the HTML
+# rendering of its diagrams uses it.
+# To raise the version: change $archifyCommit here, in install.sh, in skills/archify/SKILL.md, and in ADR 0082.
+$archifyRepo   = 'https://github.com/bocal-pol/archify'
+$archifyCommit = 'fb0725dfe2e5d9d43155c09e78d1cc6f4ab2ac0f'
+$archifyDir    = Join-Path $env:USERPROFILE '.claude\vendor\archify'
+$gitExe  = Get-NativeCommand 'git'
+$nodeExe = Get-NativeCommand 'node'
+$archifyNode = (& node -v 2>$null)
+if (-not $gitExe -or -not $nodeExe) {
+    Write-Step WARN 'git or Node.js is missing: archify skipped (code-cycles stays usable with Node).'
+    Add-Result 'archify' 'skipped' 'git or Node missing'
+} elseif (-not ($archifyNode -match '^v(\d+)\.' -and [int]$Matches[1] -ge 18)) {
+    Write-Step WARN "archify needs Node 18 or later (found: $archifyNode)."
+    Add-Result 'archify' 'Node 18+ required' 'update Node (winget upgrade OpenJS.NodeJS)'
+} else {
+    $current = $null
+    if (Test-Path (Join-Path $archifyDir '.git')) { $current = (& $gitExe -C $archifyDir rev-parse HEAD 2>$null) }
+    if ($current -eq $archifyCommit) {
+        Write-Step SKIP "archify already at the pinned commit ($($archifyCommit.Substring(0, 7)))."
+        Add-Result 'archify' 'already present'
+    } else {
+        if (-not (Test-Path (Join-Path $archifyDir '.git'))) {
+            Write-Step INSTALL 'Partial clone of archify (archify/ folder only)...'
+            New-Item -ItemType Directory -Force -Path (Split-Path $archifyDir) | Out-Null
+            & $gitExe clone --filter=blob:none --sparse --no-checkout $archifyRepo $archifyDir
+            if ($LASTEXITCODE -eq 0) { & $gitExe -C $archifyDir sparse-checkout set archify }
+        } else {
+            Write-Step INSTALL "Moving archify to the pinned commit ($($archifyCommit.Substring(0, 7)))..."
+            & $gitExe -C $archifyDir fetch --filter=blob:none origin
+        }
+        if ($LASTEXITCODE -eq 0) { & $gitExe -C $archifyDir -c advice.detachedHead=false checkout -q $archifyCommit }
+        if ($LASTEXITCODE -eq 0) {
+            Add-Result 'archify' 'installed' $archifyCommit.Substring(0, 7)
+        } else {
+            Write-Step FAIL 'Clone or checkout of archify failed (network or GitHub access).'
+            Add-Result 'archify' 'failed' 'git clone/checkout'
+        }
+    }
+    $archifyCli = Join-Path $archifyDir 'archify\bin\archify.mjs'
+    if (Test-Path $archifyCli) {
+        # Network off: no call to the archify.si update manifest.
+        $env:ARCHIFY_UPDATE_CHECK_DISABLED = '1'; $env:ARCHIFY_UPDATE_NOTICE_DISABLED = '1'
+        & $nodeExe $archifyCli doctor | Select-Object -Last 1
+        if ($LASTEXITCODE -ne 0) { Write-Step WARN 'archify doctor reports a problem (see above).' }
     }
 }
 
