@@ -453,6 +453,8 @@ Thirteen skills from [instagram-agent-skill](https://github.com/Jakeschincariol/
 | `mail-writer` | Professional emails — formal/neutral/urgent registers, public-sector context |
 | `task-tracker` | Markdown task management — add/list/complete/report, linked to incident-pattern |
 | `modern-web-guidance` | Up-to-date web guides (Google Chrome) read before writing HTML/CSS/client JS; `legacy-scan` audit on request — pinned CLI, telemetry off |
+| `archify` | Central nodes and loops of TypeScript code, interactive HTML diagrams drawn from the code (archify, pinned commit, network off) |
+| `code-cycles` | Dependency cycles, central nodes, and layer violations in PHP and C# — dependency-free Node, SARIF importable in archify |
 | `web-vanilla` | Standalone HTML/CSS/JS web tools — calculators, dashboards, forms — zero dependency |
 
 ### Utilities
