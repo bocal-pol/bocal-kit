@@ -70,6 +70,7 @@ discipline + genre + workflow skill(s) to read (see "Two levels of granularity" 
 |-----------|----------------------|
 | `lead-gameplay-programmer` | Movement, combat, inventory, state machine, input, pooling |
 | `technical-artist` | Shader (.gdshader/.hlsl), particles, visual optimization, LOD |
+| `technical-artist` (Phase 3bis, 3f) | End of development, game playable but visually unsatisfying, polish before release |
 | `game-designer` | Game Feel, balancing, progression, coyote time, input buffer, UX |
 | `physics-engineer` | Ballistic trajectories, guided projectiles, quaternions, IK |
 
@@ -134,6 +135,24 @@ Call the Skill tool with `game-dev-router` with:
 Then call the Skill tool with each skill `game-dev-router` returned, in the order it gives
 (engine fundamentals → discipline → genre → workflow). Don't pre-load any skill outside this
 list "to be safe."
+
+#### 3f — Final visual polish pass (end of development)
+
+If the game is playable but the context signals a global visual problem at the end of
+development ("not happy with the look", "looks amateur", "polish before release", "lacks
+depth") — never at the very start of a project:
+
+Invoke the `technical-artist` skill (Phase 3bis) with:
+- **Input**: detected engine (or call `game-dev-router` first if unknown — Phase 3e), what has
+  already been built (materials, lights, post-process already in place), the visual problem as
+  the user phrased it
+- **Expected output**: the relevant subset of the twelve techniques (procedural noise, normal
+  mapping, roughness map, ambient occlusion, soft directional shadow, subsurface scattering,
+  planar reflection, water caustics, fresnel rim light, volumetric fog, emissive bloom, ACES
+  filmic tone mapping), each with its entry point for the detected engine
+- **⚠️ Fallback**: if `technical-artist` is unavailable, propose directly the highest-impact
+  techniques for the stated problem (lighting/soft shadows and ACES tone mapping first — high
+  visual gain, low implementation cost) with their engine entry point
 
 ### Phase 4 — Consolidated Studio report
 

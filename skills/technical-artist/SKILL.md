@@ -242,6 +242,41 @@ Shader "Studio/WaterSurface"
 }
 ```
 
+### Phase 3bis — Final visual polish pass (end of development)
+
+Invoke **at the end of development**, when the game is playable but visually unsatisfying
+("looks amateur", "lacks depth", explicit request for polish before release) — never at the
+start of a project, where gameplay comes first. Twelve techniques covering most of the
+"free vs AAA" visual gap, each with its per-engine entry point. Pick the ones that answer the
+real problem (grep the project: materials, lights, post-process already in place) rather than
+applying all of them by default — each has a GPU cost.
+
+**Recommended application order** (base to surface): materials (normal/roughness/AO) ->
+lighting (soft shadows, SSS) -> reflections and special surfaces (planar, caustics) ->
+atmosphere (volumetric fog) -> post-process (bloom, tone mapping) -> procedural noise spread
+wherever organic variation is missing.
+
+| Technique | Concept | Godot 4 | Unity (URP/HDRP) | Unreal Engine | Three.js |
+|---|---|---|---|---|---|
+| **Procedural noise** | Noise (Perlin/Simplex/Worley) generated in-shader rather than as a texture, for any organic variation (water, clouds, terrain) | `NoiseTexture2D` resource, or an inline simplex GLSL function in the fragment stage (see `shader-programming`) | Shader Graph "Simple Noise"/"Gradient Noise" node, or HLSL `cnoise` | Material Expression "Noise" | `glsl-noise` lib injected via `onBeforeCompile`, or a custom `ShaderMaterial` |
+| **Normal mapping** | Tangent-space texture simulating relief without extra geometry | `NORMAL_MAP` + `normal_texture` on `StandardMaterial3D` | `_BumpMap` (Lit shader), or "Normal From Texture"/"Normal Unpack" node | "Normal" pin of the Material, BC5-compressed texture | `MeshStandardMaterial.normalMap` + `normalScale` |
+| **Roughness map** | Per-texel control of specular reflection spread | `ROUGHNESS` + `roughness_texture` | Smoothness channel (alpha) of the metallic-smoothness map | "Roughness" channel, often packed as ORM (R=AO G=Rough B=Metal) | `roughnessMap` on `MeshStandardMaterial`/`MeshPhysicalMaterial` |
+| **Ambient occlusion** | Darkens crevices to simulate occluded ambient light | Global SSAO (`Environment > SSAO`, Forward+) or an AO map on the material | SSAO as a Volume override (URP/HDRP), or an AO map (ORM channel) | SSAO on by default (Post Process Volume), AO map on the material | `aoMap` + `aoMapIntensity`, or an SSAO post-process pass (`pmndrs/postprocessing`) |
+| **Soft directional shadow** | Softened (penumbra) cast shadow instead of a hard edge | `DirectionalLight3D.shadow_blur`, PCSS under Vulkan | "Soft Shadows" + cascade settings (URP/HDRP) | Virtual Shadow Maps, or "Source Angle" on the Directional Light | `renderer.shadowMap.type = PCFSoftShadowMap` + `light.shadow.radius` |
+| **Subsurface scattering** | Light partially passing through matter (skin, wax, leaf) | No full native SSS — simulate with a custom shader (wrap lighting + transmission term) | HDRP: native Diffusion Profile. URP: needs a custom shader | Native "Subsurface" shading model + "Subsurface Color" | `MeshPhysicalMaterial.transmission` + `thickness` (approximation) |
+| **Planar reflection** | Flat mirror reflection via a duplicated camera (wet floor, calm water) | `ReflectionProbe` (box), or SSR via `SCREEN_TEXTURE` as an approximation | "Planar Reflection" Renderer Feature (URP), Planar Reflection Probe (HDRP) | Planar Reflection component — expensive, keep the count low | `Reflector` / `ReflectorForSSRPass` (`three/examples/jsm`) |
+| **Water caustics** | Dancing light patterns cast by water refraction | Animated caustics texture, UV-projected onto the floor (additive shader) | Shader Graph: scrolled caustics texture projected underwater | Panoramic caustics texture projected via UV/World Position Offset | Animated texture multiplied onto submerged objects (custom shader) |
+| **Fresnel rim light** | Edge light that intensifies at a grazing view angle | Full GLSL formula in `shader-programming` — reuse it as-is | "Fresnel Effect" node (Shader Graph) | Material Expression "Fresnel" | `dot(normal, viewDir)` in `onBeforeCompile` or a custom shader |
+| **Volumetric fog** | Fog with depth and light scattering (god rays) | `FogVolume` + Environment fog (Forward+ required) | HDRP: "Local Volumetric Fog". URP: 2D fog only (approximation) | Exponential Height Fog + Volumetric Fog, Light Shafts on the Directional Light | Basic `FogExp2`; real volumetrics need a custom raymarching post-process |
+| **Emissive bloom** | Light halo on areas above the luminance threshold | `Environment > Glow` + `EMISSION` material | Bloom (Volume override) + HDR emissive color | Post Process Bloom + Material "Emissive Color" | `UnrealBloomPass` (postprocessing) on `emissive`/`emissiveIntensity` |
+| **ACES filmic tone mapping** | HDR-to-LDR compression that avoids highlight clipping, "cinema" look | `Environment > Tonemap = ACES` (or AgX, often preferred from 4.3+) | Tonemapping (Volume) mode "ACES" | Default ACES Tone Curve (Filmic), adjustable via Color Grading | `renderer.toneMapping = THREE.ACESFilmicToneMapping` |
+
+**Check before delivering**: each added technique has a measurable GPU cost — re-run the engine
+profiler (Phase 6) with every technique active at once, not one at a time; call
+`performance-optimization` if the frame budget overflows. Per-engine shader syntax details stay
+in `godot-shaders`, `threejs-materials-lighting`, `unreal-niagara`; cross-engine math (fresnel,
+dissolve) stays in `shader-programming`.
+
 ### Phase 4 — Optimized particles — Godot 4
 
 ```gdscript
