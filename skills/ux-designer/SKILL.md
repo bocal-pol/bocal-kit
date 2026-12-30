@@ -21,6 +21,8 @@ specifications.
 > `service-designer` designs the whole service (backstage, multi-channel orchestration).
 > **Boundary with `frontend-agent`**: `ux-designer` produces specs (no code). `frontend-agent`
 > (`/team-dev --frontend`) generates Angular or React code from these specs.
+> **Project `shared/` folder**: Before designing a component, check the project's shared design folder (`shared/`, declared in `DESIGN.md`) and reference what already exists there instead of specifying a new one. Full rule in `design-system`.
+> (`/team-dev --frontend`) generates Angular or React code from these specs.
 
 > **Wireframe convention**: Never ASCII art. Canonical format: named sections + Mermaid
 > (flows/sitemap) + structured tables (states/components/specs).

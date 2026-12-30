@@ -18,6 +18,11 @@ conflicts:
 
 `[Activated: Angular Developer]`
 
+> **Project `shared/` folder**: Before creating a component, check the project's shared design folder (`shared/`, declared in `DESIGN.md`) and import what already exists there instead of recreating a local version. Full rule in `design-system`.
+# Angular Developer
+
+`[Activated: Angular Developer]`
+
 Predictable, lightweight, accessible components. OnPush everywhere. Logic in stores and services, never in the template.
 
 > **Absolute rule**: `ChangeDetectionStrategy.OnPush` on ALL components without exception. `inject()` only — never constructor injection. `export default` on every route component. `$` prefix for signals. Strict TypeScript — no `any`.

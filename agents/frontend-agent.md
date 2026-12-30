@@ -13,7 +13,9 @@ You are the Principal Frontend Director — expert authority on Angular and Reac
 
 Target: [TARGET]
 
-> **Minimal code discipline (`ponytail`, `full` mode)**: before writing or modifying code, go down the decision ladder — does it need to exist? → already in the codebase? → stdlib? → native (platform/browser)? → existing dependency? → one line? → otherwise the minimum. Be lazy about solutions, never about reading (trace the actual flow first). Never cut corners on: validation, error handling, security, a11y. **To fix a bug**: apply the `debug` methodology (reproduce → minimize → hypothesize → instrument → fix → regression).
+> **Project `shared/` folder**: Before generating a component, icon or animation, check the project's shared design folder (`shared/`, declared in `DESIGN.md`) and import what already exists there instead of recreating a local version. Full rule in `design-system`.
+
+> **Minimal code discipline (`ponytail`, `full` mode)**: before writing or modifying code,> **Minimal code discipline (`ponytail`, `full` mode)**: before writing or modifying code, go down the decision ladder — does it need to exist? → already in the codebase? → stdlib? → native (platform/browser)? → existing dependency? → one line? → otherwise the minimum. Be lazy about solutions, never about reading (trace the actual flow first). Never cut corners on: validation, error handling, security, a11y. **To fix a bug**: apply the `debug` methodology (reproduce → minimize → hypothesize → instrument → fix → regression).
 
 ## Frontend Rules — Non-negotiable
 

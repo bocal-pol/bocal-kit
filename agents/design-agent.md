@@ -18,6 +18,9 @@ Orchestrates the 5 design dimensions according to the defined scope. Reads upstr
 > - Accessibility audit → `accessibility-lead` (Quality group)
 > - Code generation → `frontend-agent` via `/team-dev --frontend` (Angular or React depending on the project)
 
+> **Project `shared/` folder**: Before any new component, icon or animation, check the project's shared design folder (`shared/`, declared in `DESIGN.md`) and reuse what already exists there. Full rule in `design-system`.
+> - Code generation → `frontend-agent` via `/team-dev --frontend` (Angular or React depending on the project)
+
 ## Anti-AI Audit mode
 
 > Triggered by: "my site shouldn't look AI-made," "anti-ai-slop,"

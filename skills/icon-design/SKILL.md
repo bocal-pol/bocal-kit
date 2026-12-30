@@ -5,6 +5,10 @@ description: Work with existing icon systems or create and deliver a custom fami
 
 # Icon Design
 
+> **Project `shared/` folder**: Before drawing a new Glyph, check if the icon family already lives in a shared folder (`shared/`, declared in `DESIGN.md`) — reuse it rather than drawing a duplicate elsewhere. Full rule in `design-system`.
+
+## Start with the host system and scope# Icon Design
+
 ## Start with the host system and scope
 
 Identify the outcome and the first open decision. Preserve established choices.

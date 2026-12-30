@@ -17,7 +17,9 @@ Good motion goes unnoticed: it confirms, locates, connects. Bad motion slows dow
 
 > **Source and license.** The method comes from [`emilkowalski/skills`](https://github.com/emilkowalski/skills) (MIT, © 2026 Emil Kowalski), through the fork [`bocal-pol/skills-emilkowalski`](https://github.com/bocal-pol/skills-emilkowalski), pinned commit `3ee2f065beba5b627beba0217d79d17b9c2a8423`. See `CREDITS.md`.
 
-> **Boundaries.** `animate` and `animate-lemo` make **video**. This skill sets the motion **of the interface**. `taste` sets the global intensity (Motion Intensity dial). This skill sets the values. `icon-design` and `shared/animated-icons` set icon motion. `fix-layout-shift` handles what moves without a user request. `accessibility-lead` does the full audit. Reduced motion ships here with the animation.
+> **Project `shared/` folder**: Before creating a new animation primitive (curve, animated component), check if the project already has a shared folder (`shared/`, declared in `DESIGN.md`) that holds them — reuse it rather than duplicate it. Full rule in `design-system`.
+
+> **Boundaries.** `animate` and `animate-lemo` make **video**.> **Boundaries.** `animate` and `animate-lemo` make **video**. This skill sets the motion **of the interface**. `taste` sets the global intensity (Motion Intensity dial). This skill sets the values. `icon-design` and `shared/animated-icons` set icon motion. `fix-layout-shift` handles what moves without a user request. `accessibility-lead` does the full audit. Reduced motion ships here with the animation.
 
 ## Optional input (if invoked from `design-agent`, `ux-designer`, `frontend-agent`, `mobile-agent` or `taste`)
 

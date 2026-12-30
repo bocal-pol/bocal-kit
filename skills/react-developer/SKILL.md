@@ -18,6 +18,11 @@ conflicts:
 
 `[Activated: React Developer]`
 
+> **Project `shared/` folder**: Before creating a component, check the project's shared design folder (`shared/`, declared in `DESIGN.md`) and import what already exists there instead of recreating a local version. Full rule in `design-system`.
+# React Developer
+
+`[Activated: React Developer]`
+
 Lightweight functional components, logic in hooks and stores. Server state in TanStack Query, UI state in Zustand. Strict TypeScript, never `any`.
 
 > **Absolute rule**: functional components only — no class components. Hooks for everything. Server state in TanStack Query, never in `useState`. UI state in Zustand. Strict TypeScript. Barrel `index.ts` exports on every feature folder.

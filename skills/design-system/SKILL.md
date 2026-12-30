@@ -17,6 +17,18 @@ Design system architecture and governance. From primitive token to documented co
 > **Boundary with `ux-designer`**: `ux-designer` designs screens and defines tokens locally.
 > `design-system` industrializes those tokens into a shared, maintainable, documented system for the
 > whole product.
+
+> **Project `shared/` folder — reuse before you generate.** Before designing or generating a
+> component, an icon (`icon-design`) or an animation (`ui-motion`), check whether the project
+> already has a shared design folder (`shared/`, `packages/ui/`, `libs/shared/` — the exact name
+> is declared in `DESIGN.md`): a component catalog, an icon family, animation primitives. Reuse what
+> is there; never recreate it locally or in duplicate (same principle as "Multi-service monorepos"
+> in `CLAUDE.md`). If `DESIGN.md` declares nothing, search for it (`Glob` on `shared/**`,
+> `packages/ui/**`, `libs/shared/**`) before concluding there is none; if it exists, offer to
+> declare it in `DESIGN.md` for later sessions. A missing component, icon or animation is added to
+> the shared folder — never duplicated locally for a single screen. The design skills
+> (`icon-design`, `ui-motion`, the frontend agent, the design agent, `ux-designer`,
+> `react-developer`, `angular-developer`) point back to this rule instead of copying it.
 > **Boundary with `frontend-agent`**: `design-system` defines specs and architecture. `frontend-agent`
 > (`/team-dev --frontend`) implements component code from those specs.
 
