@@ -738,6 +738,10 @@ A palette is derived from **one primary color** with the golden ratio: secondary
 
 The footer is designed like the rest of the site: archetype derived from the surface mode, content taken from the real sitemap, project tokens and voice, integrated legal strip, careful rendering at 390 px. A copyright alone on a grey strip is not a finished footer. Single source: skill [`footer-design`](skills/footer-design/SKILL.md), called by `ux-designer`, `taste`, `design-agent`, `frontend-agent` and `team-dev`.
 
+### Golden proportions
+
+The geometry of a page follows the golden ratio and the Fibonacci sequence: spacing, radius and gutters in Fibonacci terms, type in ratio √φ, line height φ, containers 610 / 987 / 1597 px, columns 8 / 5 / 3, text-media split 61.8 / 38.2, section heights 61.8 / 100 / 161.8 svh. On a landing page (Persuade, Experience), the **golden spiral** composes the hero: large square for the media or the title, main CTA at the eye of the spiral, portrait rectangle on mobile. Single source: skill [`golden-layout`](skills/golden-layout/SKILL.md), called by `design-agent`, `ux-designer`, `design-system`, `taste`, `frontend-agent`, `scroll-pages` and `team-dev`. Colors stay with `golden-palette`; `antialgorithm` varies the start side and the content, never the ratios. Operate and Read keep the hard rules without the spiral.
+
 ### Creative choices, scroll pages and short video
 
 Three skills run **inside `team-dev`, at the right sub-agent, before the default choice is fixed**:

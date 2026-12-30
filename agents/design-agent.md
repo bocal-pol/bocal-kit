@@ -310,6 +310,8 @@ Invoke the `21st-cli-use` skill with:
 1. **Open creative choice** (visual style, composition, page idea, name, hook): call the Skill tool with `antialgorithm` (`visual` for the look, `idea` for the concept, `text` for hooks). Pass `DESIGN.md`, `PRODUCT.md`, the Surface-mode and the decisions already made (palette, icons, tone): they win over the skill. Record the choice and its reason in one sentence in `DESIGN.md`. **⚠️ Fallback**: if `antialgorithm` is not available → note `⚠️ antialgorithm not available` and offer the obvious choice first, then one alternative that differs in kind.
 2. **Persuade or Experience surface** (landing, showcase, product page, portfolio, launch): call the Skill tool with `scroll-pages` to set the **scroll moment**, pick the pattern and write the stage-by-stage layout spec (lengths, beats, two media cuts, reduced motion). `frontend-agent` writes the code and runs the checkpoint capture in Phase 6. Skip for Operate and Read. **⚠️ Fallback**: if `scroll-pages` is not available → note `⚠️ scroll-pages not available` and specify a classic page of sections.
 
+**Golden proportions** (`golden-layout`): before the wireframes, call the Skill tool with `golden-layout` with the Surface-mode and the reference width: spacing and radius in Fibonacci terms, type in ratio √φ, containers, columns, 61.8 / 38.2 split, section heights. **Persuade or Experience surface**: the skill also gives the **golden spiral** of the key screen (hero) and the eye position, where the main CTA goes. `antialgorithm` picks the start side and the content of the large square; the proportions stay golden. **⚠️ Fallback**: if unavailable → `⚠️ golden-layout unavailable — apply the proportions from the skill table, spiral not verified`.
+
 #### 4b — UX Designer (always if wireframes/UI/interaction checked)
 
 Invoke the `ux-designer` skill with:
@@ -331,6 +333,8 @@ Invoke the `ux-writer` skill with:
 #### 4d — Design System (if "Design System" checked or multi-screen redesign)
 
 **Palette**: before the tokens, call the Skill tool with `golden-palette` with the primary color from `DESIGN.md` (or the one given). It derives all layout colors with the golden ratio and checks the contrast. **⚠️ Fallback**: if the skill is unavailable → `⚠️ golden-palette unavailable — palette to check by hand`.
+
+**Proportions**: spacing, radius, type and grid tokens come from `golden-layout` (`css` or `tailwind` output), not from a generic multiple-of-4 or multiple-of-8 scale.
 
 Invoke the `design-system` skill with:
 - **Input**: mockups from `ux-designer` + DS maturity + frontend stack if known

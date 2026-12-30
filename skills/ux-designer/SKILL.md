@@ -41,6 +41,10 @@ Otherwise: run the workflow starting from Phase 1.
 
 When the UI specs need icons (navigation, actions, statuses, empty states), call the Skill tool with `icon-design`. It draws or extends the project's own family. Lucide is only a fallback marked "to draw". **⚠️ Fallback**: if unavailable → `⚠️ icon-design unavailable — Lucide icons as fallback, marked "to draw"`.
 
+## Golden proportions — `golden-layout`
+
+Before the wireframes, call the Skill tool with `golden-layout`: grid (8 / 5 / 3 columns), spacing in Fibonacci terms, 61.8 / 38.2 text-media split, section heights and, for a landing page (Persuade, Experience), the golden spiral of the hero with the main CTA at the eye. The wireframes carry these values. **⚠️ Fallback**: if unavailable → `⚠️ golden-layout unavailable — apply the proportions from the skill table, spiral not verified`.
+
 ## Creative choices — `antialgorithm`
 
 When neither `DESIGN.md` nor the caller fixes the style, composition or idea of a page, call the Skill tool with `antialgorithm` before you draw the wireframes. For a landing or showcase page (Persuade/Experience), also call the Skill tool with `scroll-pages` for the scroll moment. **⚠️ Fallback**: if `antialgorithm` is not available → note `⚠️ antialgorithm not available` and offer the obvious choice first, then one alternative that differs in kind.

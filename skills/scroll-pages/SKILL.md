@@ -45,6 +45,7 @@ Before the code, check what is decided elsewhere (do not reinvent it):
 | Subject | Source |
 | --- | --- |
 | Palette, typography, tokens | `DESIGN.md` + `golden-palette` (the background color is the theme color, not the "ink black" of another project) |
+| Proportions, grid, hero spiral | `golden-layout`: spacing in Fibonacci terms, type in ratio √φ, section heights 61.8 / 100 / 161.8 svh, golden spiral of the key screen |
 | Icons | own family (`icon-design`), Lucide as fallback |
 | Footer | `footer-design`: the page does not end on a lone copyright |
 | Web platform | `modern-web-guidance` before writing CSS or client JS |

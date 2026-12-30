@@ -89,6 +89,8 @@ Industry-specific anti-patterns to avoid:
 - E-commerce: never a dark background on product pages (hurts conversion)
 - Beauty services: never pure corporate blue — too cold for the sector
 
+**Proportions**: call the Skill tool with `golden-layout` for the spacing, radius, type, container and grid tokens (Fibonacci sequence, ratio √φ). Store them in the primitive and semantic tokens. **⚠️ Fallback**: if unavailable → `⚠️ golden-layout unavailable — apply the proportions from the skill table, spiral not verified`.
+
 ### Phase 2 — Token architecture (3 levels)
 
 **Icons**: define the icon tokens (sizes, stroke weight, grid) by calling the Skill tool with `icon-design`. It draws the project's own family and keeps its Registry. Lucide is only a fallback marked "to draw". **⚠️ Fallback**: if unavailable → `⚠️ icon-design unavailable — Lucide icons as fallback, marked "to draw"`.

@@ -360,6 +360,7 @@ To create your own: `/po-creator`, which adds the agent and its registry entry.
 | `ux-designer` | Mermaid wireframes, user flows, UI token specs, micro-interactions, a11y |
 | `ux-details-audit` | Small UX defect hunt on the real rendering: text on edges, touch targets, orphans, cut icons, overflows |
 | `golden-palette` | Full palette derived from one primary color with the golden ratio: golden angle, neutrals on a φ scale, light and dark, contrast checked by script |
+| `golden-layout` | Page proportions with the golden ratio and Fibonacci: spacing, type in ratio √φ, 8 / 5 / 3 grid, 61.8 / 38.2 split, golden spiral of the hero |
 | `icon-design` | The project's own icon family: choose Concepts, draw SVG, Calibration specimen, script audit; Lucide as fallback |
 | `antialgorithm` | Stops the average first creative choice: forces other axes, history of past picks, deliberate moves |
 | `scroll-pages` | Scroll pages for Persuade and Experience surfaces: moment, spec, eight patterns, capture at checkpoints |

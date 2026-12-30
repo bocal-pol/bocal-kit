@@ -25,6 +25,7 @@ If the caller passes a seed or a subject that is already decided (`--keep`), sta
 
 `CLAUDE.md`, `DESIGN.md`, `PRODUCT.md`, the brand voice, the ADRs and the user's memory **always** override this skill, not only for the language. When a rule fixes the form, the words, the palette or the content of a piece, follow it. Use this skill only for what stays open. Typical cases in this repository:
 
+- **Proportions**: the `golden-layout` rules (spacing in Fibonacci terms, type in ratio √φ, golden split) are decided. The creative choice covers the **start side of the spiral, its direction and the content of the large square**, never the ratios.
 - **Palette**: if `DESIGN.md` fixes the primary color or requires the `golden-palette` derivation, the color is decided. The creative choice then covers the **primary** color when it is open. It never covers the nine other hues.
 - **Icons**: the project's own family (`icon-design`) is decided. The creative choice covers the Concepts not yet drawn.
 - **Error messages, legal notices, standardized microcopy**: the structure is fixed (3 elements, ASD-STE100 in English). No fantasy in these texts.
