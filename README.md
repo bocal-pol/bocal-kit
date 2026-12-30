@@ -386,6 +386,7 @@ To create your own: `/po-creator`, which adds the agent and its registry entry.
 | `icon-design` | The project's own icon family: choose Concepts, draw SVG, Calibration specimen, script audit; Lucide as fallback |
 | `antialgorithm` | Stops the average first creative choice: forces other axes, history of past picks, deliberate moves |
 | `scroll-pages` | Scroll pages for Persuade and Experience surfaces: moment, spec, eight patterns, capture at checkpoints |
+| `hero-conversion` | Audits and rewrites a hero for conversion: 5-second test, 4 mandatory elements (headline, button, proof, image), never invented social proof |
 | `short-video-studio` | Short vertical video: script, sound, captions, review at 8.5; routes to `animate` or the 3D story engine |
 | `footer-design` | Polished footer that fits the site: archetype by surface mode, content from the sitemap, project tokens and voice, integrated legal strip |
 | `skill-gap-analyzer` | Analysis of past sessions: missing skills, skills to change, Notion report |

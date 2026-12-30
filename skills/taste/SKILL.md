@@ -26,6 +26,7 @@ If the dials and target style are provided (from `DESIGN.md`), skip Phase 1 and 
 Phase 2.
 
 > **Creative choices**: picking the style among the 50 is an open choice. If the user named none, call the Skill tool with `antialgorithm` before you keep the most common style. For a scrolling page (Persuade/Experience), set the *Motion Intensity* dial with `scroll-pages` (one loop, reduced motion respected).
+> **Hero converts**: on a landing page or a home page, the chosen style must never erase the hero's 5-second test — call the Skill tool with `hero-conversion` to check that the headline, button, proof and image stay legible once the style is applied.
 
 > **Motion**: the Motion Intensity dial sets the global intensity. The values (curves, durations, springs, interruption, reduced motion) come from `ui-motion`. Call the Skill tool with `ui-motion` before you tune the animations. **⚠️ Fallback**: if unavailable → `⚠️ ui-motion unavailable — motion values to check by hand`.
 

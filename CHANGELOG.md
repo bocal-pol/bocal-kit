@@ -20,6 +20,12 @@ be added or enriched without being a breaking change.
 
 ### Added
 
+- **`hero-conversion` skill.** Audits and rewrites a hero (headline, button, proof, image) against
+  the 5-second test, for any landing page or surface with an entry hero. Non-negotiable honesty
+  rules (no invented social proof, never a percentage of extra sales promised). Wired into
+  `design-agent` (Phase 4b-0, after `scroll-pages`/`golden-layout`), `frontend-agent` (before the
+  hero ships), `taste` and `team-dev` (`--iris`/`--frontend`/`--auto`/`--full` step B3). Method
+  adapted from a community skill supplied by the user.
 - **ADR 0086 "Direct manipulation" + cross-project rule.** Three new patterns required where
   applicable: autosave by default for non-critical data (no "Save" button, SaveMe criticality
   decides), mandatory skeleton (never a generic spinner) for any content with a known shape, and
