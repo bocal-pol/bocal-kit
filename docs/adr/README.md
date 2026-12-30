@@ -2,7 +2,7 @@
 
 Structural decisions for this ecosystem and the cross-cutting conventions applied to every project.
 
-- **83 ADRs** — 0000 to 0082, one superseded (0032) and two partially superseded (0048 §2 by 0062, 0020 branches/PR by 0079)
+- **84 ADRs** — 0000 to 0083, one superseded (0032) and three partially superseded (0048 §2 by 0062, 0020 branches/PR by 0079, 0070 by 0083)
 - **Template**: [0000-template.md](0000-template.md) — includes the "when an ADR is justified" rule
 - An ADR is never deleted: an abandoned decision moves to `superseded by` or `deprecated` status
 
@@ -96,6 +96,7 @@ Structural decisions for this ecosystem and the cross-cutting conventions applie
 | [0080](0080-modern-web-guidance.md) | Up-to-date web guides: `modern-web-guidance` as a wrapper skill, pinned CLI, telemetry off, consent | accepted | modern-web-guidance, frontend-agent, team-dev |
 | [0081](0081-goldfish-cold-context-review.md) | Goldfish review: `goldfish-*` family, personas as resources, one subagent level | accepted | goldfish-review, goldfish-review-loop, goldfish-resolve, gauntlet-council |
 | [0082](0082-archify-and-code-cycles.md) | Nodes and loops of the code: `archify` as a wrapper around a pinned clone outside the repository, in-house `code-cycles` for PHP and C# | accepted | archify, code-cycles, team-dev, architecture-agent |
+| [0083](0083-baseline-for-projects-with-user-accounts.md) | Mandatory baseline for projects with user accounts: privacy policy, data deletion, cancellation, breach plan, accessibility, hashing (partially supersedes 0070) | accepted | All projects with accounts |
 
 ## Environment and configuration
 
@@ -140,5 +141,5 @@ Some ADRs complement each other and read together:
 - **Monorepo** — 0042 (duplication) + 0043 (test harness)
 - **Secrets & config** — 0002 (secrets) + 0026 (hooks) + 0058 (permissions)
 - **Git workflow** — 0020 (Conventional Commits) → 0079 (GitHub carries only develop and main) + 0073 (local validation before push/PR)
-- **Legal compliance** — 0069 (multi-jurisdiction `legal-pages`) → 0070 (bootstrap integration, complements 0056) → 0076 (shared `country.md`, `dpo-toolkit` register/DPIA)
+- **Legal compliance** — 0069 (multi-jurisdiction `legal-pages`) → 0070 (bootstrap integration, complements 0056) → 0076 (shared `country.md`, `dpo-toolkit` register/DPIA) → 0083 (mandatory baseline for projects with accounts)
 - **Perceived UX before production** — 0071 (reactivity/confirmation) + 0072 (`ai-visitor-simulation`), both complementary to 0003/0005/0006/0011 without duplicating them

@@ -717,6 +717,11 @@ WHILE (P0/P1 bugs OR P0/P1 GDPR violations OR P0/P1 security findings):
          legal-notice.md, terms.md/sales-terms.md. If absent at the end of C2 on a project with
          public exposure, log them as a P1 item in the GDPR tracker rather than closing the loop.
 
+       → Mandatory baseline: if the project has user accounts, check the six items of the section
+         "Mandatory baseline — projects with user accounts" of CLAUDE.md (privacy policy, data deletion,
+         cancellation, breach response plan, hashing) and invoke accessibility-lead on the touched
+         screens. A missing item = P1 in the tracker, never "done".
+
   C3 — Security (security-agent)
        → Agent(subagent_type: "security-agent", prompt: target + cumulative context)
          (includes the declared-vs-implemented matrix, the SSO S1–S10

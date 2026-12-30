@@ -26,6 +26,10 @@ If the target architecture is provided (output of the `architect` skill):
 
 Otherwise: run the full workflow starting from Phase 1.
 
+## Mandatory baseline — passwords
+
+Rule: section "Mandatory baseline — projects with user accounts" of `CLAUDE.md` ([ADR 0083](../../docs/adr/0083-baseline-for-projects-with-user-accounts.md)). A password stored in clear text, as `md5`/`sha1`, or reversibly encrypted is a **Critical** finding. Required: Argon2id or bcrypt through the framework hasher, never logged or returned by the API, absent from seeders and emails. Proof: a column test plus grep.
+
 ## Workflow
 
 ### Phase 1 — Context gathering

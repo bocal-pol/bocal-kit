@@ -820,15 +820,33 @@ Each application declares its level **during alignment**: **fully free** (can ca
 
 Each development that collects money (Stripe by default, or Mollie, PayPal, Adyen…) calls the `payments` skill ([`skills/payments`](skills/payments/SKILL.md), [ADR 0078](docs/adr/0078-payment-safeguards.md)) **without a request from the user**: agents `backend-agent`, `frontend-agent`, `mobile-agent`, `integration-agent` and skills `laravel-developer`, `dotnet-developer`, `react-developer`, `angular-developer`. **Never assume the provider**: ask with `AskUserQuestion` at development time.
 
-Five mandatory safeguards:
+Six mandatory safeguards:
 
 1. **Real confirmation** — a payment is successful only if the server confirmed it with the provider (signed webhook + object read again, amount/currency/reference compared). The return redirect or a simple notification is not enough.
 2. **Idempotency** — an operation runs only once: deterministic idempotency key on each financial call, webhooks deduplicated by `event.id` (`UNIQUE` constraint, same transaction as the effect), jobs that replay without a double effect.
 3. **Subscriptions** — the provider status controls the rights (one rights function, synchronized by webhooks and reconciliation). If the next payment fails: reminder, explicit grace period, then removal of paid access (data stays readable and exportable, ADR 0077).
 4. **Anti-fraud** — Stripe Radar (or equivalent module), 3D Secure, disputes suspend the rights.
 5. **Card testing** — rate limits (token bucket), anti-bot verified on the server, anomaly monitoring with an alert.
+6. **Cancellation and refund path** — online cancellation and order cancellation confirmed on the server by the provider status; data stays readable and exportable afterward.
 
-**Definition of "done"**: a payment flow is done only if each safeguard has an automated test in the provider test mode (forged webhook refused, browser return without confirmation has no effect, replayed event = one effect, unpaid = server refusal `upgrade_required`, limit reached = readable 429). A payment without one of the five safeguards = task not done.
+**Definition of "done"**: a payment flow is done only if each safeguard has an automated test in the provider test mode (forged webhook refused, browser return without confirmation has no effect, replayed event = one effect, unpaid = server refusal `upgrade_required`, limit reached = readable 429). A payment without one of the six safeguards = task not done.
+
+## Mandatory baseline — projects with user accounts
+
+Every project that registers users produces the six items below, **whatever happens** ([ADR 0083](docs/adr/0083-baseline-for-projects-with-user-accounts.md)). Skills and agents link to this section by its title. Do not copy the table elsewhere.
+
+| # | Requirement | Deliverable | Proof of "done" |
+| --- | --- | --- | --- |
+| 1 | Privacy policy | `legal/privacy-policy.md`, published and linked from the footer and the signup (`legal-pages`) | page reachable without login |
+| 2 | Deletion of own data | "My data" screen: delete the account and export; purge and anonymization of linked tables | automated test: after deletion, the personal data is gone |
+| 3 | Cancellation | online subscription cancellation (as easy as signup) and order cancellation before execution, if payments exist | automated server-side test (`payments` safeguard 6) |
+| 4 | Breach response plan | `legal/breach-response-plan.md`: detection, containment, authority notification within 72 h, information of persons, register | document present, contacts and roles filled in |
+| 5 | Accessibility | WCAG 2.1 AA on the touched screens | `accessibility-lead` audit reported |
+| 6 | Passwords | Argon2id or bcrypt through the framework hasher; never in clear text, never reversible, never logged | test: the column does not hold the typed password; no `md5`/`sha1`/reversible encryption |
+
+**Reduced baseline** (internal tool without accounts, pure API, MVP under two weeks): the privacy policy if personal data is processed, and hashing if passwords exist. An item that does not apply (for example cancellation without payments) is declared in the report. It is not omitted silently.
+
+**Definition of "done"**: a project with accounts that lacks one of the six items = task not done.
 
 ## Upfront Alignment — cross-cutting rule for all projects
 

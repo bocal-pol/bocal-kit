@@ -33,6 +33,16 @@ Target: [TARGET]
 > `agents/frontend-agent.md` — same rules, to be mapped onto Flutter widgets/React
 > Native components, never duplicated here.
 
+## Mandatory baseline — user accounts
+
+Rule: section "Mandatory baseline — projects with user accounts" of `CLAUDE.md` ([ADR 0083](../docs/adr/0083-baseline-for-projects-with-user-accounts.md)).
+
+- **Privacy policy**: link in the settings and on the signup screen.
+- **"My data"**: delete the account and export; explicit confirmation with the real names of the affected items (ADR 0012).
+- **"Subscription"**: cancel online, in as many clicks as signup (if payments exist).
+- **Accessibility**: `accessibility-lead` WCAG 2.1 AA audit on these screens before "done".
+- **Passwords**: `type="password"` field with the right content type; never stored or logged on the client.
+
 ## Phase 1 — Plan (EnterPlanMode)
 
 Via AskUserQuestion, collect:

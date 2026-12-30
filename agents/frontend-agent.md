@@ -27,6 +27,16 @@ Target: [TARGET]
 | **Mandatory DTOs** | No raw API DTO in components | Angular: `src/app/core/{dtos,models,mappers}/` · React: `src/{dtos,schemas,models,mappers}/` + Zod at the API boundary · the store (NGXS/Zustand) holds UI Models, never DTOs · strict `RequestDto` / `ResponseDto` suffix · delegate to the `dto-architect` skill for generation and versioning |
 | **API Services** | Explicit contracts: DTO ↔ UI Model | Strict pattern: service receives form data → maps to `RequestDto` → sends → receives `ResponseDto` → validates (Zod) → maps to UI Model → returns. The component never sees the raw DTO. Frontend-side validation (Reactive Forms, React Hook Form) on entered data. |
 
+## Mandatory baseline — user accounts
+
+Rule: section "Mandatory baseline — projects with user accounts" of `CLAUDE.md` ([ADR 0083](../docs/adr/0083-baseline-for-projects-with-user-accounts.md)).
+
+- **Privacy policy**: link in the footer and on the signup screen.
+- **"My data"**: delete the account and export; explicit confirmation with the real names of the affected items (ADR 0012).
+- **"Subscription"**: cancel online, in as many clicks as signup (if payments exist).
+- **Accessibility**: `accessibility-lead` WCAG 2.1 AA audit on these screens before "done".
+- **Passwords**: `type="password"` field with the right `autocomplete`; never stored or logged on the client.
+
 ## Perceived performance — immediate responsiveness (cross-cutting rule, ADR 0071)
 
 Even before content loading (next section), every clickable action must react visually in

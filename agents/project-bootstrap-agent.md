@@ -58,8 +58,9 @@ Invoke the `integrations-catalog` skill with APP_SPEC as input.
 No secrets in the catalog. Store INTEGRATIONS.
 ⚠️ Fallback: if unavailable, produce the catalog from memory.
 
-Phase 6b — Legal and accessibility compliance (conditional):
-If APP_SPEC or DATA_DICTIONARY indicates external forms, payment, or external users with personal
+Phase 6b — Legal and accessibility compliance (Mandatory baseline as soon as accounts exist):
+If APP_SPEC plans user accounts, this phase is **mandatory** (section "Mandatory baseline" of CLAUDE.md, ADR 0083): add to the Feature Backlog the privacy policy, data deletion, cancellation (if payments exist), breach response plan, accessibility and password hashing; add an "erasable / anonymizable" column to the Data Dictionary.
+Otherwise, if APP_SPEC or DATA_DICTIONARY indicates external forms, payment, or external users with personal
 data collection: if `.claude/country.md` doesn't exist yet, ask for the jurisdiction in one
 question (ISO country code, or `EU`/`WORLD`) and write it there — a convention shared with
 `legal-pages`/`dpo-toolkit`, never to be asked again on this project. Invoke `compliance-officer`
@@ -68,7 +69,7 @@ question (ISO country code, or `EU`/`WORLD`) and write it there — a convention
 a consent banner. If the data collected looks sensitive, large-scale, or involves profiling/
 systematic monitoring, also invoke `dpo-toolkit` for a draft processing register (and a DPIA if
 the necessity test triggers one). Store LEGAL_COMPLIANCE.
-If the project is an internal tool with no public exposure and no external personal data: silent
+If the project is an internal tool with no accounts, no public exposure and no external personal data: silent
 skip, note `⏭️ Legal section not produced — internal tool with no public exposure (Phase 6b)`.
 ⚠️ Fallback: if `compliance-officer`, `legal-pages` or `dpo-toolkit` is unavailable, note the gap
 and continue without blocking the following phases — these are bootstrap drafts, not a blocking

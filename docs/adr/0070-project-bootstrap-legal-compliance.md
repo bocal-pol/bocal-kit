@@ -1,6 +1,6 @@
 # ADR 0070 — Conditional legal-compliance phase in project-bootstrap-agent
 
-- **Status**: accepted
+- **Status**: accepted — partially superseded by [ADR 0083](0083-baseline-for-projects-with-user-accounts.md) (mandatory once user accounts exist)
 - **Date**: 2026-10-30
 
 ## Context

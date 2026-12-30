@@ -14,7 +14,7 @@ these defects.
 
 ## Decision
 
-1. One skill, `payments`, carries the five safeguards: real server-side confirmation; idempotency
+1. One skill, `payments`, carries the safeguards (six since ADR 0083, including cancellation and refund path): real server-side confirmation; idempotency
    (deterministic idempotency keys, webhooks deduplicated by `event.id`); subscriptions whose status
    controls the rights, with removal of paid access after a failed payment; fraud detection (Stripe
    Radar or equivalent); card-testing protection (token-bucket limits, anti-bot verified on the
@@ -28,7 +28,7 @@ these defects.
 
 ## Consequences
 
-- A payment delivered without one of the five safeguards is not done.
+- A payment delivered without one of the safeguards is not done.
 - Cost: more tests (forged webhook, replay, concurrency, unpaid) and one event deduplication table
   per project.
 - Out of scope, to name at alignment: VAT and legal invoicing, SEPA, marketplace.

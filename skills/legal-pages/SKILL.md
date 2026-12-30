@@ -85,6 +85,8 @@ If not supplied as input nor in `.claude/country.md`, ask via **AskUserQuestion*
 
 #### Simplified case — showcase site with no form or tracker
 
+**This case never applies to a project with user accounts** (Mandatory baseline: the privacy policy is always produced).
+
 If the project is a pure showcase site: no form (contact, signup), no user account, no
 third-party script (analytics, pixel, chat), no sale — Phase 2 grep comes back empty and Phase 1
 confirms it — then:
@@ -362,6 +364,45 @@ from `skills/laravel-developer/SKILL.md` and `agents/backend-agent.md`:
 documents as static Markdown files — to be published through the detected stack's own content
 mechanism (CMS, static route, etc.), without forcing Filament outside its context.
 
+#### 3h — Mandatory baseline: data breach response plan
+
+Rule: section "Mandatory baseline — projects with user accounts" of `CLAUDE.md` ([ADR 0083](../../docs/adr/0083-baseline-for-projects-with-user-accounts.md)).
+
+For every project with user accounts, write `legal/breach-response-plan.md`:
+
+```markdown
+# Data breach response plan — [Project]
+
+## Roles and contacts
+Response lead, DPO (Phase 1), technical contact, legal contact, supervisory authority (see `references/juridictions.md`).
+
+## 1. Detection and qualification
+Alert sources, first assessment: data involved, number of persons, cause. Note the time of awareness.
+
+## 2. Containment
+Revoke access and tokens, isolate the system, rotate secrets, keep the logs.
+
+## 3. Risk assessment
+Risk to the rights and freedoms of persons: none / risk / high risk.
+
+## 4. Notify the authority — within 72 h (GDPR Art. 33)
+Content: nature, categories and number of persons, consequences, measures taken, contact.
+
+## 5. Inform the persons — without undue delay if high risk (GDPR Art. 34)
+Message template, delivery channel.
+
+## 6. Breach register
+Record every breach, even if not notified (Art. 33(5)) — template supplied by `dpo-toolkit`.
+
+## 7. After the incident
+Root-cause analysis, fixes, update of this plan.
+```
+
+#### 3i — Mandatory baseline: cancellation and deletion in the documents
+
+- Terms of Use / Terms of Sale: a **Cancellation** section is mandatory — online cancellation, as easy as signup, effect at term end or immediate, cancellation of an order before execution.
+- Privacy policy: link to the "My data" screen (account deletion and export), purge delay.
+
 ### Phase 4 — Technical hand-off
 
 Produce a summary of implementation obligations to pass to `frontend-agent` /
@@ -423,10 +464,11 @@ delivery isn't done until
 5. every form collecting a non-essential field shows an explicit, **never pre-checked** consent
    checkbox and the corresponding Art. 13 notice (Phase 2bis),
 6. no collected field lacks a declared purpose (minimization flagged otherwise),
-7. the banner and consent forms have been audited by `accessibility-lead` (or the gap is
+7. (Mandatory baseline) `legal/breach-response-plan.md` is produced, the privacy policy is published, and the cancellation and deletion flows are described,
+8. the banner and consent forms have been audited by `accessibility-lead` (or the gap is
    explicitly flagged if the skill was unavailable).
 
-A project that produces this skill's documents but hasn't checked these 7 points on the
+A project that produces this skill's documents but hasn't checked these 8 points on the
 frontend side isn't "done" — the final report must say so explicitly rather than reporting success.
 
 ## Skip memory

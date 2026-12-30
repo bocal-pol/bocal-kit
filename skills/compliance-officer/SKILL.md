@@ -96,9 +96,9 @@ Check for each processing activity:
 | R-01 | Legal basis | Documented in code / privacy policy | ✓/✗ |
 | R-02 | Minimization | Fields actually collected (migrations/forms) compared against the necessity column of `intake/data-dictionary.md` if present; otherwise note the gap as `not verifiable — data-dictionary absent` rather than assuming compliance | ✓/✗ |
 | R-03 | Retention period | Retention policy + automated deletion (`DELETE` / dated soft-delete) | ✓/✗ |
-| R-04 | Data subject rights | GDPR export endpoint + deletion + rectification | ✓/✗ |
+| R-04 | Data subject rights | Mandatory baseline: "My data" screen (self-service account deletion + export) and server endpoint, purge/anonymization of linked tables, automated test; rectification | ✓/✗ |
 | R-05 | Encryption | PII encrypted at rest and in transit (TLS 1.2+) | ✓/✗ |
-| R-06 | Breach | Breach notification procedure < 72h documented | ✓/✗ |
+| R-06 | Breach | Mandatory baseline: `legal/breach-response-plan.md` present (roles, authority notification < 72 h, information of persons, register) — absence = P1 violation | ✓/✗ |
 | R-07 | DPO | Designated DPO contact if applicable (> 250 employees or large-scale processing) | ✓/✗ |
 | R-08 | ROPA | Record of Processing Activities present and up to date | ✓/✗ |
 
@@ -110,7 +110,7 @@ to draft this content here.
 Targeted grep per pillar:
 - R-03: search `retention`, `ttl`, `expir`, `delete`, `purge`, `archive`
 - R-04: search `gdpr`, `export`, `delete.*user`, `right.*access`, `erase`
-- R-05: search `encrypt`, `aes`, `bcrypt`, `argon`, `tls`, `ssl`, `https`
+- R-05: search `encrypt`, `aes`, `bcrypt`, `argon`, `tls`, `ssl`, `https`; a password stored in clear text, `md5`, `sha1` or reversibly encrypted = P0 violation (Mandatory baseline)
 - R-06: search `breach`, `incident`, `notify`, `72h`, `dpa`
 
 ### Phase R4 — Infraction tracker generation

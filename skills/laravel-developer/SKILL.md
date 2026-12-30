@@ -403,6 +403,15 @@ database/migrations/             ← Structure + indices + constraints
 As soon as the deliverable collects money (payment provider, subscription, payment webhook, paywall): **call the Skill tool with `payments`** before you write code. Do not declare the deliverable done without its "Definition of done". Ask for the provider; never assume it. Stack points: Webhook outside the `web`/CSRF middleware but with signature verification on the raw body; table `processed_webhook_events` (`UNIQUE(provider, event_id)`) inserted in the same `DB::transaction` as the effect; idempotent jobs (`ShouldBeUnique` or a business key); one `entitlements()` fed by the subscription status; `RateLimiter` as a token bucket on payment routes.
 ⚠️ Fallback: If `payments` is unavailable, apply the five safeguards of ADR 0078 by hand.
 
+## Mandatory baseline — user accounts
+
+Rule: section "Mandatory baseline — projects with user accounts" of `CLAUDE.md` ([ADR 0083](../../docs/adr/0083-baseline-for-projects-with-user-accounts.md)).
+
+- **Passwords**: framework hasher (Argon2id or bcrypt); never in clear text, never `md5`/`sha1`/reversible encryption, never logged, absent from seeders and emails. Test: the column does not hold the typed password.
+- **Deletion**: a server action that deletes the account (immediate access removal, scheduled purge or anonymization of linked tables, cascade shown per ADR 0012) and exports the data; automated test.
+- **Cancellation**: subscription cancellation and order cancellation on the server (`payments` skill, safeguard 6); automated test.
+- **Breach**: `legal/breach-response-plan.md` present (`legal-pages`).
+
 ## Optional input (if invoked from `backend-agent`)
 
 If framework + version + functional description + stack are already provided: skip Phase 1.

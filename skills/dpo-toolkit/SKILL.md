@@ -169,6 +169,12 @@ If the same type of processing activity or country divergence recurs across seve
 the same project, note it in `<project>/.claude/life-knowledge.md` — never without explicit
 confirmation.
 
+## Mandatory baseline — breach register
+
+Rule: section "Mandatory baseline — projects with user accounts" of `CLAUDE.md` ([ADR 0083](../../docs/adr/0083-baseline-for-projects-with-user-accounts.md)).
+
+On request from `legal-pages` (breach response plan) or `compliance-officer` (R-06), produce `legal/breach-register.md`: one row per breach — date of awareness, nature, data and persons involved, consequences, measures, authority notification (yes/no and why), notification of persons. The register is empty at bootstrap, but it exists.
+
 ## Scope — what this skill does not do
 
 - Does not redo the general GDPR compliance audit (8 pillars, legal bases, retention periods):

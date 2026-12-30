@@ -11,9 +11,9 @@ dependencies:
 conflicts: []
 ---
 
-# Payments — The five safeguards of a payment
+# Payments — The six safeguards of a payment
 
-Each function that collects money applies the five safeguards below, **without exception and without
+Each function that collects money applies the six safeguards below, **without exception and without
 a request from the user**. A payment delivered without one of them is not done.
 Base rule: [ADR 0078](../../docs/adr/0078-payment-safeguards.md). The business model (free /
 freemium / paid, quota) stays decided by `upfront-alignment` and
@@ -129,6 +129,15 @@ Card testing is the mass testing of stolen card numbers on a payment form.
   data. Alert a human, not only a log.
 - Return a **generic** answer to client failures (no detail that helps the attacker tell a wrong CVC
   from a non-existent card). Use the 3-element message of the "Error messages" rule.
+
+## Safeguard 6 — Cancellation and refund path (Mandatory baseline)
+
+Rule: section "Mandatory baseline — projects with user accounts" of `CLAUDE.md` ([ADR 0083](../../docs/adr/0083-baseline-for-projects-with-user-accounts.md)).
+
+- **Online cancellation**: the user cancels the subscription from the account, in as many clicks as signup, with no call or email. Effect at term end (default) or immediate with proration, as the Terms of Sale say.
+- **Order cancellation** before execution: the order moves to "cancelled" on the server, and the refund goes to the provider with an idempotency key.
+- The provider status stays the source of truth: cancellation applies through a confirmed webhook, not through the click alone (safeguards 1 and 3). Data stays readable and exportable after cancellation.
+- **Automated test**: cancel, then server refusal `upgrade_required` after term end; cancelling an executed order = readable refusal.
 
 ## Secrets and configuration
 
