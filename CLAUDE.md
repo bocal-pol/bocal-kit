@@ -742,6 +742,14 @@ The footer is designed like the rest of the site: archetype derived from the sur
 
 The geometry of a page follows the golden ratio and the Fibonacci sequence: spacing, radius and gutters in Fibonacci terms, type in ratio √φ, line height φ, containers 610 / 987 / 1597 px, columns 8 / 5 / 3, text-media split 61.8 / 38.2, section heights 61.8 / 100 / 161.8 svh. On a landing page (Persuade, Experience), the **golden spiral** composes the hero: large square for the media or the title, main CTA at the eye of the spiral, portrait rectangle on mobile. Single source: skill [`golden-layout`](skills/golden-layout/SKILL.md), called by `design-agent`, `ux-designer`, `design-system`, `taste`, `frontend-agent`, `scroll-pages` and `team-dev`. Colors stay with `golden-palette`; `antialgorithm` varies the start side and the content, never the ratios. Operate and Read keep the hard rules without the spiral.
 
+### Interface motion and layout shift
+
+An interface animation starts with the question "must it animate?": nothing above 100 times a day, nothing on a keyboard action. Otherwise it has a named purpose, uses `transform` and `opacity`, strong curves (`cubic-bezier(0.23, 1, 0.32, 1)`), stays under 300 ms and can be interrupted. `prefers-reduced-motion` and hover gating ship with the animation. Single source: skill [`ui-motion`](skills/ui-motion/SKILL.md) (build, review, choreograph, gestures), called by `design-agent`, `ux-designer`, `frontend-agent`, `mobile-agent`, `taste` and `team-dev`. Content that moves when the user did not ask for it (CLS) is handled with [`fix-layout-shift`](skills/fix-layout-shift/SKILL.md) before a screen is declared done. Recipes and catalogs are read in a local clone outside the repository.
+
+### Apple target
+
+For an iOS, iPadOS or macOS target (native, Flutter or React Native on iOS), or when an Apple style is requested, skill [`apple-design`](skills/apple-design/SKILL.md) reviews, improves or builds against the Human Interface Guidelines: five lenses, severity with page citation, specialized modes (Liquid Glass, Apple Pay, dark mode, onboarding). Called by `design-agent`, `ux-designer`, `frontend-agent`, `mobile-agent`, `taste` and `team-dev`. Arbitration: the Apple accessibility floors win. The brand color and the geometry of a web page stay with `golden-palette` and `golden-layout`. The own icon family stays the reference outside a native target. The text of the Apple pages is not under the MIT license: it is read in a local clone outside the repository and is never copied here or into the public mirrors.
+
 ### Creative choices, scroll pages and short video
 
 Three skills run **inside `team-dev`, at the right sub-agent, before the default choice is fixed**:

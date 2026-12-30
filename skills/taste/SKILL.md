@@ -27,6 +27,10 @@ Phase 2.
 
 > **Creative choices**: picking the style among the 50 is an open choice. If the user named none, call the Skill tool with `antialgorithm` before you keep the most common style. For a scrolling page (Persuade/Experience), set the *Motion Intensity* dial with `scroll-pages` (one loop, reduced motion respected).
 
+> **Motion**: the Motion Intensity dial sets the global intensity. The values (curves, durations, springs, interruption, reduced motion) come from `ui-motion`. Call the Skill tool with `ui-motion` before you tune the animations. **⚠️ Fallback**: if unavailable → `⚠️ ui-motion unavailable — motion values to check by hand`.
+
+> **Apple target**: an "Apple", "iOS" or "Liquid Glass" style is not one of the 50 to pick lightly. Call the Skill tool with `apple-design` for the platform conventions and the rule "glass only on the functional layer". **⚠️ Fallback**: if unavailable → `⚠️ apple-design unavailable — platform conventions to check by hand`.
+
 > **Proportions**: the chosen style sets the dials. The page proportions (spacing in Fibonacci terms, type in ratio √φ, golden split, hero spiral on a landing page) come from `golden-layout`. Call the Skill tool with `golden-layout` before you set the density. **⚠️ Fallback**: if unavailable → `⚠️ golden-layout unavailable — apply the proportions from the skill table, spiral not verified`.
 
 ## The 3 dials

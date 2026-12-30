@@ -43,6 +43,8 @@ experiments).
 | [mankidev/antialgorithm](https://github.com/bocal-pol/antialgorithm) | `antialgorithm` | Stops the average first choice on open creative decisions (MIT, mankidev). Scripts ported to Node |
 | [scrolltide/ai-studio-skill](https://github.com/bocal-pol/ai-studio-skill) | `scroll-pages` | Scroll page method, house defaults, eight patterns and capture script (MIT parts only). The proprietary build library is not included |
 | [Fahni/shorts-studio-skills](https://github.com/bocal-pol/shorts-studio-skills) | `short-video-studio` | Short vertical video method and `cartoon-3d-short` formulas (MIT, Fahni; after Mr omi). Engine cloned at a pinned commit outside the repository |
+| [dickwu/apple-design-skill](https://github.com/bocal-pol/apple-design-skill) | `apple-design` | Review method with lenses, modes, reference values (MIT, © 2026 Peilin Wu). The Apple page text is excluded (non-free license): local clone outside the repository |
+| [emilkowalski/skills](https://github.com/bocal-pol/skills-emilkowalski) | `ui-motion`, `fix-layout-shift` | Motion decision sequence, review rules, choreography, gestures and layout shift hunt (MIT, © 2026 Emil Kowalski). Recipes and catalogs in a local clone outside the repository |
 
 ## Note on `public-apis`
 

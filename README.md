@@ -361,6 +361,9 @@ To create your own: `/po-creator`, which adds the agent and its registry entry.
 | `ux-details-audit` | Small UX defect hunt on the real rendering: text on edges, touch targets, orphans, cut icons, overflows |
 | `golden-palette` | Full palette derived from one primary color with the golden ratio: golden angle, neutrals on a φ scale, light and dark, contrast checked by script |
 | `golden-layout` | Page proportions with the golden ratio and Fibonacci: spacing, type in ratio √φ, 8 / 5 / 3 grid, 61.8 / 38.2 split, golden spiral of the hero |
+| `apple-design` | Reviews, improves and builds interfaces against the Apple Human Interface Guidelines, translated for Flutter, React Native, Tauri and Electron |
+| `ui-motion` | Interface motion: decides if an element must animate, then sets curve, duration, spring, interruption and reduced motion; reviews, choreographs, gestures |
+| `fix-layout-shift` | Finds and fixes layout shifts, with a before and after video proof |
 | `icon-design` | The project's own icon family: choose Concepts, draw SVG, Calibration specimen, script audit; Lucide as fallback |
 | `antialgorithm` | Stops the average first creative choice: forces other axes, history of past picks, deliberate moves |
 | `scroll-pages` | Scroll pages for Persuade and Experience surfaces: moment, spec, eight patterns, capture at checkpoints |

@@ -321,6 +321,28 @@ Details and rules: `skills/short-video-studio/references/upstream-engine.md`.
 
 ---
 
+## 4i. apple-design-skill — Human Interface Guidelines pages (optional)
+
+The `apple-design` skill uses it. **The install scripts do not install it.** The skill works without it (method and the values of `references/tokens.md`), but its citations are then not checked against the page text. The clone holds the text of the Apple pages (**not free**: keep it on your machine, never copy it into this repository or into a public mirror) and MIT guides (Liquid Glass, code audit, cross-platform translation). Clone it with your consent, at first use. The skill reads its content and never runs it:
+
+```bash
+git clone --filter=blob:none https://github.com/bocal-pol/apple-design-skill ~/.claude/vendor/apple-design-skill
+git -C ~/.claude/vendor/apple-design-skill -c advice.detachedHead=false checkout -q 1a49b2289d23e34be196334786c8d176827586a5
+```
+
+---
+
+## 4j. skills-emilkowalski — Motion recipes and catalogs (optional, MIT)
+
+The `ui-motion` and `fix-layout-shift` skills use it. **The install scripts do not install it.** The skills work without it (the decision sequence and the values are in their `SKILL.md`), but the recipes (menu, modal, toast), the six ways to review motion and the catalog of shift causes are then not read. Clone it with your consent, at first use. The skills read its content and never run it:
+
+```bash
+git clone --filter=blob:none https://github.com/bocal-pol/skills-emilkowalski ~/.claude/vendor/skills-emilkowalski
+git -C ~/.claude/vendor/skills-emilkowalski -c advice.detachedHead=false checkout -q 3ee2f065beba5b627beba0217d79d17b9c2a8423
+```
+
+---
+
 ## 5. Verify the installation
 
 ```bash

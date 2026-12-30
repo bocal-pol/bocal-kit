@@ -74,6 +74,10 @@ ExitPlanMode before any execution.
 
 ## Phase 3 — Conditional dispatch
 
+**Apple target** (`apple-design`): for any mobile app that targets iOS (Flutter and React Native included), call the Skill tool with `apple-design` before you code the screens and for the review: tab bar, sheets, safe areas, Dynamic Type, 44 pt targets, Liquid Glass only on the functional layer. On a native target, the system type scale wins over any imposed scale. **⚠️ Fallback**: if unavailable → `⚠️ apple-design unavailable — platform conventions to check by hand`.
+
+**Motion** (`ui-motion`): before you add or change an animation, a transition, a hover or press state, or a gesture (menu, modal, drawer, toast, button), call the Skill tool with `ui-motion`. In React Native the same decision sequence applies (Reanimated, Gesture Handler). The gesture tracks the finger and stays interruptible. **⚠️ Fallback**: if unavailable → `⚠️ ui-motion unavailable — motion values to check by hand`.
+
 ### 3a — Build (--build)
 
 Invoke `flutter-developer` or `react-native-developer` depending on the detected framework.

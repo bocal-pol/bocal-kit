@@ -26,6 +26,8 @@ Check the **real rendering** of an interface and report the defects that an exac
 
 If the URL (or the dev server), the screens to cover and the surface mode are passed: skip Phase 1 and start at Phase 2. If only `ux-designer` specs are passed: static mode. Otherwise: run from Phase 1.
 
+> **Layout shift.** Content that moves when the user did nothing (font, image, data arriving) is measured and fixed with `fix-layout-shift`: call the Skill tool with `fix-layout-shift` when the audit finds one. **⚠️ Fallback**: if unavailable → `⚠️ fix-layout-shift unavailable — layout shifts not measured`.
+
 ## Workflow
 
 ### Phase 1 — Target and mode

@@ -41,6 +41,14 @@ Otherwise: run the workflow starting from Phase 1.
 
 When the UI specs need icons (navigation, actions, statuses, empty states), call the Skill tool with `icon-design`. It draws or extends the project's own family. Lucide is only a fallback marked "to draw". **⚠️ Fallback**: if unavailable → `⚠️ icon-design unavailable — Lucide icons as fallback, marked "to draw"`.
 
+## Motion — `ui-motion`
+
+Before you add or change an animation, a transition, a hover or press state, or a gesture (menu, modal, drawer, toast, button), call the Skill tool with `ui-motion` to decide if the element must animate and to set the values. **⚠️ Fallback**: if unavailable → `⚠️ ui-motion unavailable — motion values to check by hand`.
+
+## Apple target — `apple-design`
+
+When the target is iOS, iPadOS or macOS, or the user asks for an Apple style, call the Skill tool with `apple-design` before you place the wireframes, for navigation, system components and accessibility floors. **⚠️ Fallback**: if unavailable → `⚠️ apple-design unavailable — platform conventions to check by hand`.
+
 ## Golden proportions — `golden-layout`
 
 Before the wireframes, call the Skill tool with `golden-layout`: grid (8 / 5 / 3 columns), spacing in Fibonacci terms, 61.8 / 38.2 text-media split, section heights and, for a landing page (Persuade, Experience), the golden spiral of the hero with the main CTA at the eye. The wireframes carry these values. **⚠️ Fallback**: if unavailable → `⚠️ golden-layout unavailable — apply the proportions from the skill table, spiral not verified`.
