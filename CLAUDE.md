@@ -1161,6 +1161,7 @@ a screen, a form, a navigation, or a user action.
 | **Hick's Law** | [0068](docs/adr/0068-hicks-law-action-hierarchy.md) | One single primary action per screen, visually dominant; advanced options hidden by default; never two buttons of equal weight side by side |
 | **Legal pages & consent** | [0069](docs/adr/0069-legal-pages-multi-jurisdiction-eu.md) · [0070](docs/adr/0070-project-bootstrap-legal-compliance-section.md) | Privacy/Terms/Cookies/Refund published and editable (Filament if Laravel) from bootstrap; any form collecting non-essential data shows explicit, non-pre-checked consent; only necessary data is collected; the consent banner and forms meet WCAG 2.1 AA |
 | **Perceived performance** | [0071](docs/adr/0071-perceived-performance-responsiveness-confirmation.md) | A click reacts visually in under 100 ms; any long task (known as a % or not) shows its progress; an important successful step is explicitly confirmed; an error message explains without ever over-disclosing (technical or sensitive detail) |
+| **Direct manipulation** | [0086](docs/adr/0086-direct-manipulation-autosave-skeleton-inline-edit.md) | Autosave by default unless financial/legal criticality (stays explicit SaveMe); mandatory skeleton, never a generic spinner, for any content with a known shape; inline editing on direct click in data tables, unless complex cross-validation |
 
 These rules **don't apply** to internal tools with no interface, to APIs, or to validation MVPs
 under two weeks old.

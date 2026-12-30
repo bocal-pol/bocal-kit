@@ -553,8 +553,9 @@ processing with no associated UI.
    server response; the button disables immediately to prevent a double submission. Never leave a
    clickable button with no visual feedback during the network wait.
 2. **Loading state for any content fetch** — refer directly to the "UI state components" rule
-   (`agents/frontend-agent.md`): skeleton, spinner, or progress bar depending on context. Not
-   restated here.
+   (`agents/frontend-agent.md`, ADR 0003, refined by **ADR 0086** below): mandatory skeleton if
+   the content has a known shape, spinner/progress bar reserved for an action with no content
+   shape. Not restated here.
 3. **Progress for long tasks, even with no known `%`** — a task offloaded to a job/queue (see the
    "Resilience under load" rule) shows an indeterminate indicator **and** a step label ("Step 2/4:
    generating the PDF…") or a status poll. Never total silence between triggering and finishing a
@@ -593,3 +594,65 @@ processing with no associated UI.
 ### Exclusions
 
 Interface-less APIs, purely server-side batch processing with no associated UI.
+
+## Direct manipulation — Autosave, skeleton over a spinner, inline editing (cross-cutting rule for all projects with an interface)
+
+Source: [ADR 0086](docs/adr/0086-direct-manipulation-autosave-skeleton-inline-edit.md). Three
+patterns, each **"if applicable"**: a sign-up form (before authentication), a search with no
+persisted state, or a read-only table are out of scope.
+
+### Trigger
+
+Any savable form or setting, any asynchronously loaded content, any editable data table.
+
+### 1. Autosave — never a "Save" button for non-critical data
+
+- Any **low** criticality per the SaveMe table (ADR 0011 — no immediate financial or legal
+  consequence) saves automatically: 500 ms to 1-2 s debounce, discreet indicator ("Saved" /
+  "Saving..." / timestamp), non-blocking.
+- Any **high** criticality (payment, official submission, external send) keeps an explicit
+  button — consistent with SaveMe's switch to Modal.
+
+### 2. Mandatory skeleton, never a generic spinner, for any content with a known shape
+
+- List, card, table, detail view: skeleton mirroring the final content's silhouette (same
+  proportions, approximate row count).
+- One-off action with no associated content shape (submission, upload, button): spinner or
+  progress bar, as before.
+- A poorly sized skeleton causes a visual jolt on real load: check with
+  [`fix-layout-shift`](skills/fix-layout-shift/SKILL.md) before shipping.
+
+### 3. Inline editing in data tables, spreadsheet-style
+
+- Data already visible in a cell: edit on direct click on the cell (double-click if a single
+  click already triggers another action), never an "Edit" button opening a modal.
+- Spreadsheet-style keyboard navigation: arrows, Tab, Enter confirms and moves down a row, Escape
+  cancels; validation on blur or Enter.
+- Immediate undo (SaveMe toast) if the edit turns out wrong.
+- A modal remains preferable for a multi-field linked edit with complex cross-validation — the
+  choice is justified in the wireframe, not the default.
+
+### Obligations by agent
+
+- **frontend-agent / mobile-agent**: before shipping a form or setting, check its criticality
+  (SaveMe table) and apply autosave by default if it's low. Before shipping a Loading state, apply
+  the skeleton once the content has a known shape — a generic spinner instead is a finding to fix,
+  not an acceptable variant.
+- **react-developer / angular-developer / flutter-developer / react-native-developer**: inline
+  editing in a data table follows the keyboard navigation described above; a keyboard test
+  (focus, Tab, Escape) is systematic before shipping.
+- **ux-designer / design-agent**: every data table in a wireframe annotates whether it's inline
+  or modal editing, with justification if modal.
+
+### Checklist before marking "done"
+
+- [ ] Every low-criticality form/setting saves automatically, with a discreet indicator
+- [ ] No content with a known shape (list, card, table, detail view) shows a generic spinner on load
+- [ ] A frequently-edited data table is edited on direct cell click, not via a modal
+- [ ] Keyboard navigation (arrows, Tab, Enter, Escape) works in editable cells
+- [ ] The skeleton causes no layout shift on real load
+
+### Exclusions
+
+Sign-up form before authentication, search or filter with no persisted state, read-only table,
+interface-less API.

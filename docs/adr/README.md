@@ -2,7 +2,7 @@
 
 Structural decisions for this ecosystem and the cross-cutting conventions applied to every project.
 
-- **86 ADRs** — 0000 to 0085, one superseded (0032) and three partially superseded (0048 §2 by 0062, 0020 branches/PR by 0079, 0070 by 0083)
+- **87 ADRs** — 0000 to 0086, one superseded (0032) and three partially superseded (0048 §2 by 0062, 0020 branches/PR by 0079, 0070 by 0083)
 - **Template**: [0000-template.md](0000-template.md) — includes the "when an ADR is justified" rule
 - An ADR is never deleted: an abandoned decision moves to `superseded by` or `deprecated` status
 
@@ -99,6 +99,7 @@ Structural decisions for this ecosystem and the cross-cutting conventions applie
 | [0083](0083-baseline-for-projects-with-user-accounts.md) | Mandatory baseline for projects with user accounts: privacy policy, data deletion, cancellation, breach plan, accessibility, hashing (partially supersedes 0070) | accepted | All projects with accounts |
 | [0084](0084-own-icon-family.md) | Own icon family drawn with `icon-design`, Lucide as fallback, migration plan for animated icons (partially supersedes 0007) | accepted | All projects |
 | [0085](0085-mandatory-authentication.md) | Mandatory authentication requirements: confirmed email, leaked-password check, 12 characters with composition, CAPTCHA, automatic sign-out, restricted API keys, fraud detection (completes 0083 and 0078) | accepted | Projects with accounts |
+| [0086](0086-direct-manipulation-autosave-skeleton-inline-edit.md) | Direct manipulation: autosave by default (unless SaveMe criticality), mandatory skeleton over a generic spinner for any content with a known shape, inline editing in data tables | accepted | All projects with an interface |
 
 ## Environment and configuration
 
