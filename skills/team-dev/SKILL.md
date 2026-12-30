@@ -308,6 +308,8 @@ modules), not just the lines.
 
 Skip, and say so in one line in the plan: rename or an obvious isolated fix, a mechanical change with no ambiguity (dependency bump, typo), alignment already done in this session for this task. When in doubt between "fix" and "feature", align: an unneeded alignment costs one question, a missing one costs a rework. `--full` calls `upfront-alignment` in B1: do not double it.
 
+**Long investigation of shipped software** (analysis of an executable, an APK, an Electron app, a network capture; an audit larger than one context window): call the Skill tool with `evidence-trail` — brief, plan, hypotheses, findings with evidence and handoff written in `.claude/tmp/`. Only in an authorized frame. **⚠️ Fallback**: if `evidence-trail` is unavailable, keep these five sections in the reply.
+
 **For bug fixes** (`--fix`, or a dev fixing something): call the Skill tool with `debug` —
 reproduce → minimize → ranked hypotheses → instrument → fix → regression test → cleanup.
 

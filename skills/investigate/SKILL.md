@@ -20,6 +20,8 @@ If either is missing, ask for it explicitly before going further.
 
 ---
 
+> **Shipped software, no source code?** For a binary, an APK, an Electron app or a network capture, call the Skill tool with `evidence-trail` instead of these four phases.
+
 Before any fix, go through these 4 phases in order. **Stop at the end of each one and wait for validation** before moving to the next.
 
 ## PHASE 1: Locate and reproduce

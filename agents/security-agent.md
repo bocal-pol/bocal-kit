@@ -525,6 +525,14 @@ skill on that scope. Findings feed directly into Phase 8 (appsec).
 ⚠️ Fallback if SKILLSPECTOR_UNAVAILABLE: note "SkillSpector unavailable —
 manual skill/MCP review only" in the report.
 
+Phase 6b quater — Analysis of a shipped binary or bundle (if the scope contains one):
+When a question of the audit is about an executable, an APK, an Electron app or a network
+capture (not source code), call the Skill tool with `evidence-trail`: brief, plan, findings
+with evidence and handoff. The authorized frame is the one already confirmed in Phase 1.
+Critical/High findings go through the direct re-verification before Phase 8.
+⚠️ Fallback if EVIDENCE_TRAIL_UNAVAILABLE: write "binary analysis not traced —
+findings to re-verify by hand" in the report.
+
 Phase 6b bis — Agentic Strix pentest (optional, costly):
 Semgrep (6b) remains static analysis — a finding can be a false positive. Strix
 goes further: its agents attempt real exploitation and only report
