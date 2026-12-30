@@ -37,6 +37,16 @@ Invoke the `brand-brief` skill with PROJECT_CONTEXT. Store BRAND_BRIEF.
 Never generate an image automatically (propose, wait for validation).
 ⚠️ Fallback: if unavailable, produce the Brand Brief from memory.
 
+Phase 3b — Logo (mandatory baseline if no logo exists yet):
+Check first for an already existing logo (project design folder, `logo.svg`, `docs/logo*`,
+`DESIGN.md`). If one exists, skip straight to Phase 4 without rebuilding it. Otherwise, invoke the
+`logo-design` skill with BRAND_BRIEF as input, in fast track (brief already known, no new
+questions): 3 concepts, black SVG construction, testing, then the full kit directly if nobody is
+available to validate the checkpoint — flagged in that case as not validated. Store LOGO (path to
+the final SVG and exported variants).
+⚠️ Fallback: if unavailable, note `⚠️ logo-design not available — logo not produced` and continue
+without blocking the following phases.
+
 Phase 4 — Data Dictionary:
 Invoke the `data-dictionary` skill with APP_SPEC as input (entities follow from the scope).
 Systematic PII flagging. Store DATA_DICTIONARY.
@@ -87,6 +97,7 @@ Write to the `intake/` folder at the root of the current project:
 
 - intake/app-spec.md         ← APP_SPEC
 - intake/brand-brief.md      ← BRAND_BRIEF
+- intake/logo/               ← LOGO (if produced in Phase 3b)
 - intake/data-dictionary.md  ← DATA_DICTIONARY
 - intake/feature-backlog.md  ← FEATURE_BACKLOG
 - intake/integrations.md     ← INTEGRATIONS

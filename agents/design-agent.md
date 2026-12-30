@@ -356,6 +356,8 @@ Invoke the `design-system` skill with:
 
 **⚠️ Fallback**: if Claude Design is unavailable → previews stay local, publication to be relaunched via `/design-sync` later.
 
+**Logo**: if the project has **no existing logo** (check first `design/`, `logo.svg`, `docs/logo*`, `DESIGN.md`), call the Skill tool with `logo-design` before the palette tokens, in fast track from the already-known `BRAND_BRIEF`/`DESIGN.md`: 3 concepts, black SVG construction, testing, full kit directly if nobody is available to validate the checkpoint (flagged in that case as not validated). An existing logo is never rebuilt without an explicit request. **⚠️ Fallback**: if unavailable → `⚠️ logo-design unavailable — logo not produced`.
+
 **Icons**: after the tokens, call the Skill tool with `icon-design` to list the Concepts needed (navigation, actions, statuses, empty states, footer) and to draw or extend the project icon family (Registry, Calibration specimen, audit). The project's own family is the reference. Lucide is only a fallback marked "to draw". **⚠️ Fallback**: if unavailable → `⚠️ icon-design unavailable — Lucide icons as fallback, marked "to draw"`.
 
 #### 4e — Service Designer (if "Service design" checked or multi-channel)

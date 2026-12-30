@@ -367,6 +367,27 @@ To raise the version: change the commit above, in `install.ps1` and `install.sh`
 
 ---
 
+## 4l. logo-design-skill — Logo design (optional, MIT)
+
+Used by the `logo-design` skill. **Not installed by the scripts**: the skill works without it for
+principles and red flags (text in its `SKILL.md`), but its Python scripts for SVG audit, test
+sheet, presentation board and export, as well as its library of 1400+ reference logos (study only,
+never traced — the clone's `TRADEMARKS.md`), are then unavailable. Unlike `apple-design-skill`/
+`skills-emilkowalski` (content read only), its scripts are **meant to be run** as part of the
+design process: get the agreement (`AskUserQuestion`, key `cli:logo-design-skill` in
+`.claude/mcp-choices.json`) before the very first run, not just before cloning. To clone with your
+agreement, on first use:
+
+```bash
+git clone --filter=blob:none https://github.com/bocal-pol/logo-design-skill ~/.claude/vendor/logo-design-skill
+git -C ~/.claude/vendor/logo-design-skill -c advice.detachedHead=false checkout -q 9e92d677c1c4b971c13f492d62d81a3de7d27442
+```
+
+PNG rendering: `python skills/logo-design/scripts/render_png.py --which` (from the clone's root)
+reports the available backends (Chrome headless is enough).
+
+---
+
 ## 5. Verify the installation
 
 ```bash

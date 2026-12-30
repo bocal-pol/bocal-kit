@@ -20,6 +20,16 @@ be added or enriched without being a breaking change.
 
 ### Added
 
+- **`logo-design` skill.** Professional logo design in 7 phases (discovery → brief, research &
+  strategy, 8-12 one-sentence concepts narrowed to 3, black-first SVG construction, test-and-refine
+  loop, mandatory checkpoint before the full kit, full kit). Method adapted from
+  `kaankiziltug/logo-design-skill` (MIT, fork `bocal-pol/logo-design-skill`, pinned commit
+  `9e92d677c1c4b971c13f492d62d81a3de7d27442`, `INSTALL.md` § 4l): Python scripts for SVG audit, test
+  sheet, presentation board and export run from the clone; library of 1400+ real brand logos,
+  study only, never reused. Wired in fast track, with no interactive checkpoint when no human is
+  available (flagged as not validated) in `project-bootstrap-agent` (Phase 3b, conditional on no
+  existing logo), `design-agent` (Phase 4d, before the palette tokens) and `team-dev`
+  (`--socle`/`--iris`/`--auto`/`--full`).
 - **`ui-motion`: additional tactile pattern catalog.** Seven patterns not already covered by the
   clone's `RECIPES.md` (scrambling text, SVG draw-on-mount, physical-depth button, detent knob,
   magnetic drop zone, pointer/scroll-reactive gradient, resizing button), each built with the
