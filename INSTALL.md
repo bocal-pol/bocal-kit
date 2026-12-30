@@ -343,6 +343,30 @@ git -C ~/.claude/vendor/skills-emilkowalski -c advice.detachedHead=false checkou
 
 ---
 
+## 4k. TokenEconomizer — Token cost control (Claude Code plugin, MIT)
+
+Plugin **installed by the scripts** (phase 4k): pinned clone into `~/.claude/vendor/TokenEconomizer`,
+then `claude plugin marketplace add`/`claude plugin install`. Once active (on the next Claude Code
+session), it acts automatically on **every** session of **every** project — no CLAUDE.md wiring
+needed: micro-skills (repo facts learned after three confirmed sessions, dropped on contradiction),
+pruning of unused tools (reversible via its own command), an anti-loop guard (redirection, never a
+forced stop of a turn). Its model calls (the fact proposer, the anti-loop judge) go through the
+current Claude session — no separate API key, no credential managed by the plugin. Its learnings
+stay local in `~/.tokeneconomizer`. Verify with `claude plugin list`; its first recommended setup
+(`/tokeneconomizer:status`, then once per machine `/tokeneconomizer:toolprune refresh-catalog`) is
+done manually in a Claude Code session, not by this script:
+
+```bash
+git clone https://github.com/bocal-pol/TokenEconomizer ~/.claude/vendor/TokenEconomizer
+git -C ~/.claude/vendor/TokenEconomizer -c advice.detachedHead=false checkout -q 7cdeb264383e9600445b1d86a6d5a4304a540ead
+claude plugin marketplace add ~/.claude/vendor/TokenEconomizer
+claude plugin install tokeneconomizer@tokeneconomizer
+```
+
+To raise the version: change the commit above, in `install.ps1` and `install.sh` (phase 4k).
+
+---
+
 ## 5. Verify the installation
 
 ```bash

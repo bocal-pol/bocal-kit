@@ -326,6 +326,19 @@ Use the **MCP server** `sequential-thinking` (not a skill: there is no
 `skills/sequential-thinking/`) for any complex multi-step reasoning — architecture decisions,
 difficult debugging, sprint planning, complexity estimation.
 
+## TokenEconomizer — Token cost control (Claude Code plugin)
+
+Third-party plugin (fork `bocal-pol/TokenEconomizer`, MIT) installed via `install.ps1`/`install.sh`
+(phase 4k, `INSTALL.md` §4k) — check it is present with `claude plugin list`. It acts
+**automatically on every session of every project once active**: no CLAUDE.md wiring, no skill or
+agent invocation needed. Three mechanisms: micro-skills (repo facts learned after three sessions
+that confirm each other, dropped as soon as a session contradicts), pruning of unused tools
+(reversible via its own command), an anti-loop guard (redirects a turn stuck on the same failure,
+never forces a stop — stopping stays a human decision). Its model calls go through the current
+Claude session, no separate API key; its learnings stay local in `~/.tokeneconomizer`. Raising the
+version: change the pinned commit at the same places as for `archify` (`install.ps1`, `install.sh`,
+`INSTALL.md` §4k).
+
 ## MCP and plugin consent — propose, remember, never re-ask a refusal
 
 A **component** is an MCP server (`mcp__<server>__*`), a Claude Code plugin
