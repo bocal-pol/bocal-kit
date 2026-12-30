@@ -46,6 +46,7 @@ experiments).
 | [dickwu/apple-design-skill](https://github.com/bocal-pol/apple-design-skill) | `apple-design` | Review method with lenses, modes, reference values (MIT, © 2026 Peilin Wu). The Apple page text is excluded (non-free license): local clone outside the repository |
 | [emilkowalski/skills](https://github.com/bocal-pol/skills-emilkowalski) | `ui-motion`, `fix-layout-shift` | Motion decision sequence, review rules, choreography, gestures and layout shift hunt (MIT, © 2026 Emil Kowalski). Recipes and catalogs in a local clone outside the repository |
 | [storytold/craft-anything](https://github.com/storytold/craft-anything) | `evidence-trail` | Evidence-based investigation method and durable working memory (MIT OR Apache-2.0). Only the method is used. The engine and the MCP server are not included |
+| [qybaihe/bla](https://github.com/qybaihe/bla) | `bla` | Anti-reverse-engineering hardening CLI `bla-agents` (MIT). Called through `npx`, pinned version; no vendored clone, the npm package is downloaded on call |
 
 ## Note on `public-apis`
 

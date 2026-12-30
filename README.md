@@ -365,6 +365,7 @@ To create your own: `/po-creator`, which adds the agent and its registry entry.
 | `ui-motion` | Interface motion: decides if an element must animate, then sets curve, duration, spring, interruption and reduced motion; reviews, choreographs, gestures |
 | `fix-layout-shift` | Finds and fixes layout shifts, with a before and after video proof |
 | `evidence-trail` | Evidence-based investigation of a binary, an APK or a shipped app, with working memory that outlives the context |
+| `bla` | Hardens a proprietary build artifact against copying and reverse engineering before shipping |
 | `icon-design` | The project's own icon family: choose Concepts, draw SVG, Calibration specimen, script audit; Lucide as fallback |
 | `antialgorithm` | Stops the average first creative choice: forces other axes, history of past picks, deliberate moves |
 | `scroll-pages` | Scroll pages for Persuade and Experience surfaces: moment, spec, eight patterns, capture at checkpoints |
