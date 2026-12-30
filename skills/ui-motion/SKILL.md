@@ -203,6 +203,29 @@ Details in `skills/gestures/` of the clone. Principles:
 - Test on a real device.
 - An action by gesture always has a keyboard or button equivalent (accessibility).
 
+## External inspiration catalog — tactile patterns
+
+> **What's reused, what isn't.** The name and idea of each pattern below are inspired by the
+> public demos at [dqnamo.com/lab](https://dqnamo.com/lab) (commercial studio, no open license
+> granted). **No code is vendored or copied**: the curve, duration and build technique below come
+> from this skill's own tables (§3-5), not from the site. Patterns already covered by the clone's
+> `RECIPES.md` (hold to confirm, stagger, drag to close, accordion...) are not repeated here.
+
+| Pattern | Trigger | What moves | How to build it |
+|---|---|---|---|
+| **Text that scrambles then resolves** | Content change (new value, regenerate) | Characters show random symbols, then resolve one by one into the final text | Programmatic control (WAAPI or a light JS timer, §3): each tick, replace a fraction of the remaining graphemes with a random character from a small symbol alphabet, until fully revealed. No easing curve (stepwise, linear); total duration in the "occasional" band (§5), never above 1.5 s. **Mandatory**: keep the real value in a visually-hidden `aria-live="polite"` region so a screen reader never reads the scramble; under `prefers-reduced-motion`, show the final value at once (§7). |
+| **SVG draw-on-mount (signature, logo)** | Mount, or a "replay" action | A stroke draws itself from nothing to the full path | Standard SVG technique (not specific to any source): `pathLength={1}` on the `<path>`, then `stroke-dasharray: 1; stroke-dashoffset: 1` animated to `0` (CSS animation, §3). Entrance curve (§5, `--ease-out`, or a curve from the "marketing, explanatory" band if the stroke is long). Under `prefers-reduced-motion`, show the full stroke with no delay. |
+| **Physical-depth button** | Press | A "face" floats above a base; on click, the face sinks into the base with a tightening shadow | Two-layer composition (face + base), `transform: translateY()` on the face only (§4, never on the base). Duration "button-press feedback" (100-160 ms, §5), `ease-out`. Distinct from the clone's "button" recipe (hover/focus): this pattern adds the depth illusion on click. |
+| **Detent knob (stepped rotary)** | Drag rotation | Rotation follows the finger continuously, then snaps to the nearest notch on release | Rotation value driven by the gesture (§Gestures above), release settles with a **spring** (§5) toward the nearest notch angle — never a linear transition, which would stop abruptly. |
+| **Magnetic drop zone** | Hover during drag-and-drop (`dragover`) | The drop target shifts slightly toward the approaching pointer, returns to center if the drag leaves or ends | Small `transform: translate()` offset (a few pixels, never more than the gesture's own size), `ease-out` or a light spring, "hover" band (§5). Return to the neutral state on `dragleave` or `drop`. |
+| **Pointer- or scroll-reactive gradient** | Pointer move or scroll position | A background gradient shifts angle or position following the pointer/scroll | Coordinates read in JS, written to CSS custom properties (`--mx`, `--my`), read by a gradient `background`; throttle updates to one per frame (`requestAnimationFrame`), never per raw event. Under `prefers-reduced-motion`, freeze on a neutral position (§7). |
+| **Button that resizes with its label** | The button's text changes | The button's width animates to the new width alongside the text | Never animate raw `width` (forbidden, §4): measure before/after (FLIP technique) and animate a `transform: scaleX()`/`translate()`, or use `grid-template-columns` where the layout allows it (same exception as the accordion, §4). |
+
+**Patterns from the site not reused here** because they are compositions, not isolated motion
+techniques (a fanned playing-card hand, a multi-stage contactless-payment sequence, a printed
+receipt on payment success): build these as **choreography** (section above) from the ingredients
+already given, rather than as a standalone pattern.
+
 ## Arbitration with our permanent rules
 
 | Subject | Who wins |

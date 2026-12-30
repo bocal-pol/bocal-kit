@@ -20,6 +20,11 @@ be added or enriched without being a breaking change.
 
 ### Added
 
+- **`ui-motion`: additional tactile pattern catalog.** Seven patterns not already covered by the
+  clone's `RECIPES.md` (scrambling text, SVG draw-on-mount, physical-depth button, detent knob,
+  magnetic drop zone, pointer/scroll-reactive gradient, resizing button), each built with the
+  skill's existing tables (tool, properties, curve, duration), never with reused code. Named
+  inspiration: dqnamo.com/lab (commercial studio, no license granted — no code vendored from it).
 - **`hero-conversion` skill.** Audits and rewrites a hero (headline, button, proof, image) against
   the 5-second test, for any landing page or surface with an entry hero. Non-negotiable honesty
   rules (no invented social proof, never a percentage of extra sales promised). Wired into
