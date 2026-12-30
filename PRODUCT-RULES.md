@@ -481,6 +481,8 @@ Every application with external forms, payment, or external users collecting per
 publishes and keeps its legal documents up to date, collects only necessary data, obtains explicit
 consent when required, and meets WCAG accessibility — by default, not as a pre-launch afterthought.
 
+> **Project with user accounts**: this rule is only one part of the mandatory baseline (privacy policy, deletion of personal data, cancellation, data-breach response plan, accessibility, hashed passwords). The six items, their deliverables and their proofs are in the section "Mandatory baseline — projects with user accounts" of `CLAUDE.md` ([ADR 0083](docs/adr/0083-baseline-for-projects-with-user-accounts.md)). They apply even when the trigger below does not.
+
 ### Trigger
 
 Applies as soon as one of these criteria is true: an external data-collection form, payment (one-off
