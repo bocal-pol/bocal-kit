@@ -220,6 +220,8 @@ Invoke `angular-developer` or `react-developer` depending on the detected framew
 **Input**: framework + version + functional description + stack (Material/Tailwind/NGXS/Zustand…)
 **Expected output**: complete component(s) following conventions + tests
 
+**Page footer**: when the component or page builds a footer (layout, landing, shell), call the Skill tool with `footer-design` and code its spec with the project tokens — never a generic footer (copyright alone on a grey strip). **⚠️ Fallback**: if unavailable → footer with the project tokens, legal strip and real links, noted in the report.
+
 **Modern web**: before you write HTML, CSS, or client-side JS for a platform capability (modal, popover, table, form, dark mode, transitions, scroll animation, performance), call the Skill tool with `modern-web-guidance`. It reads the up-to-date guides (Google Chrome). It replaces obsolete patterns and avoids a needless dependency. If the project targets a restricted runtime or excludes a browser, record the policy `**Browser Support:**` in `DESIGN.md`. Rule: ADR 0080.
 **⚠️ Fallback**: if unavailable, use native primitives with established support and a fallback, and say so.
 

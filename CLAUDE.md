@@ -730,6 +730,10 @@ Before any design or UI generation work, classify the surface using one of these
 The mode drives decisions about density, animation, palette, and typography. One project may cover
 several modes (e.g. a Persuade landing page + an Operate app).
 
+### Page footer
+
+The footer is designed like the rest of the site: archetype derived from the surface mode, content taken from the real sitemap, project tokens and voice, integrated legal strip, careful rendering at 390 px. A copyright alone on a grey strip is not a finished footer. Single source: skill [`footer-design`](skills/footer-design/SKILL.md), called by `ux-designer`, `taste`, `design-agent`, `frontend-agent` and `team-dev`.
+
 ### UI quality detector (Impeccable)
 
 In every frontend project, `frontend-agent` and `design-agent` offer to install the automatic

@@ -67,6 +67,7 @@ What the script does not measure, to review on the screenshots (or on the specs 
 | Icons | One family (Lucide), same stroke weight, no invented logo (a letter in a colored square)? |
 | Keyboard | `Tab` follows the visual order, focus visible everywhere? (full audit: `accessibility-lead`) |
 | Density | No void under a list, no row three times taller than its text? |
+| Footer | Background and typography taken from the site tokens, titled link groups, readable legal strip, nothing against the edge at 390 px? (design: `footer-design`) |
 
 ### Phase 5 — Fresh-eye review (optional)
 

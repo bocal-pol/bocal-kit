@@ -359,6 +359,7 @@ To create your own: `/po-creator`, which adds the agent and its registry entry.
 | `ux-researcher` | User testing, behavioral personas, journey maps, Nielsen heuristics |
 | `ux-designer` | Mermaid wireframes, user flows, UI token specs, micro-interactions, a11y |
 | `ux-details-audit` | Small UX defect hunt on the real rendering: text on edges, touch targets, orphans, cut icons, overflows |
+| `footer-design` | Polished footer that fits the site: archetype by surface mode, content from the sitemap, project tokens and voice, integrated legal strip |
 | `skill-gap-analyzer` | Analysis of past sessions: missing skills, skills to change, Notion report |
 | `ship-chain` | Chained delivery: develop PR, main PR, mirrors, branch cleanup (`team-dev --ship`) |
 | `goldfish-review` | Review of a design doc by reviewers without conversation history in 5 steps (`goldfish-*` family: brainstorm, draft, review-loop, resolve, lite, drift-report, bootstrap — derived from the Elephant-Goldfish Model, Apache-2.0) |

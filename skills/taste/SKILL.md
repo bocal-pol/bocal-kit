@@ -177,6 +177,8 @@ box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
 For other styles: apply the style's characteristic patterns (textures, palettes, associated
 typography).
 
+**Page footer**: the chosen style applies to the footer too. Call the Skill tool with `footer-design` and pass it the style and the three dials; do not leave the footer in default neutral grey. **⚠️ Fallback**: if unavailable → apply the style tokens to the footer by hand and note it.
+
 ### Phase 5 — Anti-slop verification (via impeccable)
 
 After applying changes, call the `impeccable` skill with the `audit` command on the modified files.

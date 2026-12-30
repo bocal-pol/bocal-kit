@@ -20,6 +20,7 @@ be added or enriched without being a breaking change.
 
 ### Added
 
+- **`footer-design` skill.** Designs a polished footer that fits the site: archetype derived from the surface mode (Persuade, Operate, Read, Experience), content taken from the real sitemap, project tokens and voice, integrated legal strip, rendering at 390 px. Called by `ux-designer` (zone 5), `taste`, `design-agent` (4h-4), `frontend-agent` and `team-dev`; checked by `ux-details-audit`.
 - `submodule-ci` skill: CI rules for monorepos made of git submodules (bump only changed gitlinks, module tests in the module repository, narrow `paths:` filters). Applies only when `.gitmodules` exists.
 - **`archify` and `code-cycles` skills, `team-dev --cycles` mode (ADR 0082).** They find the central nodes and
   the loops (dependency cycles) of the code. `archify` wraps the archify package (Apache-2.0, fork

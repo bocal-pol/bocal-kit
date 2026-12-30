@@ -390,6 +390,14 @@ Invoke the `ux-details-audit` skill:
 - **Expected output**: ranked list of defects (layout, hierarchy, interaction, finishing touches), candidates judged intentional, what was not checked
 - **⚠️ Fallback**: if the skill is unavailable → display `⚠️ ux-details-audit unavailable — manual review of finishing touches recommended before delivery`
 
+**4h-4: Page footer**
+
+Call the `footer-design` skill:
+- **Input**: surface mode, `DESIGN.md` (tokens, `taste:` dials), `PRODUCT.md`, sitemap from `ux-designer`
+- **Action**: choose the archetype and compose the footer to fit the site content
+- **Expected output**: footer spec (desktop and mobile zones, microcopy, legal links), merged into the wireframes
+- **⚠️ Fallback**: if the skill is unavailable → display `⚠️ footer-design unavailable — footer to rework before delivery`
+
 ### Phase 5 — Accessibility audit delegation
 
 Invoke the `accessibility-lead` skill (Quality group) passing the wireframes/specs produced by `ux-designer`.

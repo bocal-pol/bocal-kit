@@ -212,9 +212,7 @@ Before you draw the wireframes, look at real sites built with these libraries (W
 - Error feedback: a specific message per field
 
 ### Zone 5 — Footer
-- Secondary navigation: Legal notice | Terms | Privacy
-- Social links: icons + explicit aria-labels
-- Copyright
+Call the Skill tool with `footer-design` (surface mode, `DESIGN.md`, sitemap): it chooses the archetype and composes the footer to fit the site. Take its spec back here. **⚠️ Fallback**: if unavailable → `⚠️ footer-design unavailable — minimal footer (legal, social links with aria-label, copyright), to rework` and specify these three elements with the project tokens.
 
 ---
 
