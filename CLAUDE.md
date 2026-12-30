@@ -738,6 +738,14 @@ A palette is derived from **one primary color** with the golden ratio: secondary
 
 The footer is designed like the rest of the site: archetype derived from the surface mode, content taken from the real sitemap, project tokens and voice, integrated legal strip, careful rendering at 390 px. A copyright alone on a grey strip is not a finished footer. Single source: skill [`footer-design`](skills/footer-design/SKILL.md), called by `ux-designer`, `taste`, `design-agent`, `frontend-agent` and `team-dev`.
 
+### Creative choices, scroll pages and short video
+
+Three skills run **inside `team-dev`, at the right sub-agent, before the default choice is fixed**:
+
+- [`antialgorithm`](skills/antialgorithm/SKILL.md) — as soon as a creative choice is left to the agent (style, composition, idea, mechanic, name, hook): `design-agent` (Phase 4b-0), `frontend-agent` (layout with no spec), `game-dev-agent` (3b-bis), `public-communications-agent`. Standing rules (`DESIGN.md`, `golden-palette`, `icon-design`, 3-element error messages) always win.
+- [`scroll-pages`](skills/scroll-pages/SKILL.md) — Persuade or Experience surfaces (landing, showcase, product page, hero): scroll moment and spec by `design-agent` (4b-0), code and checkpoint capture (desktop and phone) by `frontend-agent`. Never for Operate or Read.
+- [`short-video-studio`](skills/short-video-studio/SKILL.md) — short animation, short, Reel: `design-agent` (4i); picks the route (`animate`, `animate-lemo` or 3D story) and keeps a sourced script, sound, separate captions and the 8.5 review. Any spend (voice, paid service) waits for explicit approval.
+
 ### UI quality detector (Impeccable)
 
 In every frontend project, `frontend-agent` and `design-agent` offer to install the automatic

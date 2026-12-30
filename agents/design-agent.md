@@ -303,6 +303,13 @@ Invoke the `21st-cli-use` skill with:
 - **Direction already chosen** (direct implementation of a layout/page/section) → call the Skill tool with `21st-ui-build`, which carries through into actual implementation (the project's framework) — the handoff to `frontend-agent` happens with this skill's report as input.
 - **⚠️ Fallback**: if `21st-ui-explore`/`21st-ui-build` are unavailable → continue with `ux-designer` alone, without the 21st.dev component.
 
+#### 4b-0 — Creative direction and scroll pages (if the layout, style or key moment is still open)
+
+> Run this **before** `ux-designer`: once the wireframes exist, the default choice is already fixed.
+
+1. **Open creative choice** (visual style, composition, page idea, name, hook): call the Skill tool with `antialgorithm` (`visual` for the look, `idea` for the concept, `text` for hooks). Pass `DESIGN.md`, `PRODUCT.md`, the Surface-mode and the decisions already made (palette, icons, tone): they win over the skill. Record the choice and its reason in one sentence in `DESIGN.md`. **⚠️ Fallback**: if `antialgorithm` is not available → note `⚠️ antialgorithm not available` and offer the obvious choice first, then one alternative that differs in kind.
+2. **Persuade or Experience surface** (landing, showcase, product page, portfolio, launch): call the Skill tool with `scroll-pages` to set the **scroll moment**, pick the pattern and write the stage-by-stage layout spec (lengths, beats, two media cuts, reduced motion). `frontend-agent` writes the code and runs the checkpoint capture in Phase 6. Skip for Operate and Read. **⚠️ Fallback**: if `scroll-pages` is not available → note `⚠️ scroll-pages not available` and specify a classic page of sections.
+
 #### 4b — UX Designer (always if wireframes/UI/interaction checked)
 
 Invoke the `ux-designer` skill with:
@@ -365,6 +372,10 @@ Invoke the `threejs-3d` skill with:
 - **⚠️ Fallback**: if skill unavailable → produce an animated CSS background with `@property` + `animation` as a degraded alternative
 
 > Don't invoke `threejs-3d` automatically — always confirm with the user that a WebGL experience is wanted (non-negligible perf/bundle cost).
+
+#### 4i — Short video (if the brief contains an animation, a short or a vertical video)
+
+Call the Skill tool with `short-video-studio`. It picks the route (AI clip `animate`, coded short `animate-lemo`, or 3D story), and keeps the script, sources, voice, mix, separate captions and the 8.5 review. Pass the brief, audience, language, duration and brand tokens. **⚠️ Fallback**: if it is not available → `⚠️ short-video-studio not available`; offer `animate` for a 2 to 4 s clip.
 
 ### Phase 4h — Visual quality (taste + impeccable)
 

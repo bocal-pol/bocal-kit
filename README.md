@@ -361,6 +361,9 @@ To create your own: `/po-creator`, which adds the agent and its registry entry.
 | `ux-details-audit` | Small UX defect hunt on the real rendering: text on edges, touch targets, orphans, cut icons, overflows |
 | `golden-palette` | Full palette derived from one primary color with the golden ratio: golden angle, neutrals on a φ scale, light and dark, contrast checked by script |
 | `icon-design` | The project's own icon family: choose Concepts, draw SVG, Calibration specimen, script audit; Lucide as fallback |
+| `antialgorithm` | Stops the average first creative choice: forces other axes, history of past picks, deliberate moves |
+| `scroll-pages` | Scroll pages for Persuade and Experience surfaces: moment, spec, eight patterns, capture at checkpoints |
+| `short-video-studio` | Short vertical video: script, sound, captions, review at 8.5; routes to `animate` or the 3D story engine |
 | `footer-design` | Polished footer that fits the site: archetype by surface mode, content from the sitemap, project tokens and voice, integrated legal strip |
 | `skill-gap-analyzer` | Analysis of past sessions: missing skills, skills to change, Notion report |
 | `ship-chain` | Chained delivery: develop PR, main PR, mirrors, branch cleanup (`team-dev --ship`) |

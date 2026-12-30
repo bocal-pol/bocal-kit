@@ -32,6 +32,10 @@ If mechanic + genre + current state are provided as input:
 
 Otherwise: run the workflow from Phase 1.
 
+## Ideas and mechanics — `antialgorithm`
+
+When the core idea, the signature mechanic or the theme is open, call the Skill tool with `antialgorithm` (`idea`) before you propose a mechanic: do not offer the best-known one of the genre. **⚠️ Fallback**: if `antialgorithm` is not available → note `⚠️ antialgorithm not available` and offer the obvious choice first, then one alternative that differs in kind.
+
 ## Workflow
 
 ### Phase 1 — Context gathering

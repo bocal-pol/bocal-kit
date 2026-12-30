@@ -25,6 +25,8 @@ Based on bocal-pol/taste-skill (a fork of Leonxlnx/taste-skill).
 If the dials and target style are provided (from `DESIGN.md`), skip Phase 1 and apply directly at
 Phase 2.
 
+> **Creative choices**: picking the style among the 50 is an open choice. If the user named none, call the Skill tool with `antialgorithm` before you keep the most common style. For a scrolling page (Persuade/Experience), set the *Motion Intensity* dial with `scroll-pages` (one loop, reduced motion respected).
+
 ## The 3 dials
 
 ### Design Variance (1–10)

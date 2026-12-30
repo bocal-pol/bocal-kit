@@ -40,6 +40,9 @@ experiments).
 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/bocal-pol/ui-ux-pro-max-skill) | `ux-designer`, `design-system` | Cross-platform UI/UX design intelligence |
 | [mattpocock/skills](https://github.com/bocal-pol/skills-pocock) | General `SKILL.md` structuring conventions | Style reference for writing skills |
 | [nutlope/hallmark](https://github.com/bocal-pol/hallmark) | Floor rules added to `impeccable` | Non-waivable anti-AI-slop gates (targeted transitions, overflow-x clip, eyebrow/tracked-caps ban, capped container) |
+| [mankidev/antialgorithm](https://github.com/bocal-pol/antialgorithm) | `antialgorithm` | Stops the average first choice on open creative decisions (MIT, mankidev). Scripts ported to Node |
+| [scrolltide/ai-studio-skill](https://github.com/bocal-pol/ai-studio-skill) | `scroll-pages` | Scroll page method, house defaults, eight patterns and capture script (MIT parts only). The proprietary build library is not included |
+| [Fahni/shorts-studio-skills](https://github.com/bocal-pol/shorts-studio-skills) | `short-video-studio` | Short vertical video method and `cartoon-3d-short` formulas (MIT, Fahni; after Mr omi). Engine cloned at a pinned commit outside the repository |
 
 ## Note on `public-apis`
 

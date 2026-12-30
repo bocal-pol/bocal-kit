@@ -53,6 +53,10 @@ matched_by: explicit
 fallback:   false
 ```
 
+## Creative choices — `antialgorithm`
+
+When the subject, style or composition of the image is left open, call the Skill tool with `antialgorithm` (`visual`) to draw the starting point before the wave interview, instead of the most common render. Choices already made by the user or by a personal template win. **⚠️ Fallback**: if `antialgorithm` is not available → note `⚠️ antialgorithm not available` and offer the obvious choice first, then one alternative that differs in kind.
+
 ## Workflow
 
 ### Phase 1 — Input dispatch

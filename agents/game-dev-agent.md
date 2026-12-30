@@ -97,6 +97,10 @@ Invoke the `technical-artist` skill with:
 - **Expected output**: complete .gdshader / .hlsl file + documented `uniform` parameters
 - **⚠️ Fallback**: if skill unavailable, generate the shader directly with tuning uniforms
 
+#### 3b-bis — Open ideas and mechanics (antialgorithm)
+
+When the brief leaves open the core idea, the signature mechanic, the theme, the names or the art direction, call the Skill tool with `antialgorithm` (`idea` for mechanic and constraint, `visual` for art direction) **before** you call `game-designer`: the best-known mechanic of the genre is what the player already saw. Pass the genre, engine, platform and what the user already decided. **⚠️ Fallback**: if `antialgorithm` is not available → note `⚠️ antialgorithm not available` and offer the obvious choice first, then one alternative that differs in kind.
+
 #### 3c — Game Designer
 
 If requesting balancing / progression / feel improvement / UX:

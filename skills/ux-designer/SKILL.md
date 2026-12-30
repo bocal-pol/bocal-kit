@@ -41,6 +41,10 @@ Otherwise: run the workflow starting from Phase 1.
 
 When the UI specs need icons (navigation, actions, statuses, empty states), call the Skill tool with `icon-design`. It draws or extends the project's own family. Lucide is only a fallback marked "to draw". **⚠️ Fallback**: if unavailable → `⚠️ icon-design unavailable — Lucide icons as fallback, marked "to draw"`.
 
+## Creative choices — `antialgorithm`
+
+When neither `DESIGN.md` nor the caller fixes the style, composition or idea of a page, call the Skill tool with `antialgorithm` before you draw the wireframes. For a landing or showcase page (Persuade/Experience), also call the Skill tool with `scroll-pages` for the scroll moment. **⚠️ Fallback**: if `antialgorithm` is not available → note `⚠️ antialgorithm not available` and offer the obvious choice first, then one alternative that differs in kind.
+
 ## Workflow
 
 ### Phase 1 — Design Context

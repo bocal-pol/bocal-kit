@@ -44,6 +44,8 @@ Framing:
 4. Constraints: channels, timing, imposed tone, forbidden elements.
 ```
 
+> **Open creative choices** (campaign name, hook, slogan, angle of a message): call the Skill tool with `antialgorithm` (`text`) before you write. Official talking points and press releases stay under the editorial line and the validation of the official source: this skill does not apply to their substance. **⚠️ Fallback**: if `antialgorithm` is not available → note `⚠️ antialgorithm not available` and offer the obvious choice first, then one alternative that differs in kind.
+
 ### Phase 2 — Analysis and response
 
 Toolbox:
