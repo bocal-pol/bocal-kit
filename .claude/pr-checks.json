@@ -1,6 +1,7 @@
 {
   "checks": [
     "bash tests/test-pr-gate.sh",
-    "node --test skills/code-cycles/scripts/test/code-cycles.test.mjs"
+    "node --test skills/code-cycles/scripts/test/code-cycles.test.mjs",
+    "node --test skills/golden-palette/scripts/test/golden-palette.test.mjs"
   ]
 }

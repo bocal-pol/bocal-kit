@@ -177,6 +177,8 @@ box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
 For other styles: apply the style's characteristic patterns (textures, palettes, associated
 typography).
 
+**Palette**: from the primary color of the chosen style, call the Skill tool with `golden-palette` to get the other colors (golden angle, neutrals on a φ scale, 61.8 / 23.6 / 14.6 split) instead of picking them one by one. **⚠️ Fallback**: if unavailable → compose the palette by hand and check the contrast.
+
 **Page footer**: the chosen style applies to the footer too. Call the Skill tool with `footer-design` and pass it the style and the three dials; do not leave the footer in default neutral grey. **⚠️ Fallback**: if unavailable → apply the style tokens to the footer by hand and note it.
 
 ### Phase 5 — Anti-slop verification (via impeccable)

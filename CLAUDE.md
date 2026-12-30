@@ -730,6 +730,10 @@ Before any design or UI generation work, classify the surface using one of these
 The mode drives decisions about density, animation, palette, and typography. One project may cover
 several modes (e.g. a Persuade landing page + an Operate app).
 
+### Golden palette
+
+A palette is derived from **one primary color** with the golden ratio: secondary and accent at the golden angle (137.5°) in OKLCH, neutrals on a φ-ratio scale, states, statuses, light and dark themes, 61.8 / 23.6 / 14.6 surface split, WCAG contrast checked by script. Single source: skill [`golden-palette`](skills/golden-palette/SKILL.md), called by `design-system`, `design-dna`, `taste`, `design-agent` and `team-dev`. The hue of the primary is never changed; only the lightness moves.
+
 ### Page footer
 
 The footer is designed like the rest of the site: archetype derived from the surface mode, content taken from the real sitemap, project tokens and voice, integrated legal strip, careful rendering at 390 px. A copyright alone on a grey strip is not a finished footer. Single source: skill [`footer-design`](skills/footer-design/SKILL.md), called by `ux-designer`, `taste`, `design-agent`, `frontend-agent` and `team-dev`.

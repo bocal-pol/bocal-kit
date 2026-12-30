@@ -323,6 +323,8 @@ Invoke the `ux-writer` skill with:
 
 #### 4d — Design System (if "Design System" checked or multi-screen redesign)
 
+**Palette**: before the tokens, call the Skill tool with `golden-palette` with the primary color from `DESIGN.md` (or the one given). It derives all layout colors with the golden ratio and checks the contrast. **⚠️ Fallback**: if the skill is unavailable → `⚠️ golden-palette unavailable — palette to check by hand`.
+
 Invoke the `design-system` skill with:
 - **Input**: mockups from `ux-designer` + DS maturity + frontend stack if known
 - **Expected output**: DS charter, 3-tier token architecture, initial token catalog, P0/P1/P2 component list, theming strategy, governance, migration plan

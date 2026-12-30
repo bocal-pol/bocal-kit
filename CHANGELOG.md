@@ -20,6 +20,7 @@ be added or enriched without being a breaking change.
 
 ### Added
 
+- **`golden-palette` skill.** Derives the whole palette of a layout from one primary color with the golden ratio: secondary and accent at the golden angle (137.5°) in OKLCH, neutrals on a φ-ratio scale, hover/active states, statuses, light and dark themes, 61.8 / 23.6 / 14.6 split. A Node script with no dependency (`scripts/golden-palette.mjs`; Markdown, CSS, Tailwind and JSON output) moves the lightness, never the hue, to reach WCAG AA. Called by `design-system`, `design-dna`, `taste`, `design-agent` (4d) and `team-dev`.
 - **`footer-design` skill.** Designs a polished footer that fits the site: archetype derived from the surface mode (Persuade, Operate, Read, Experience), content taken from the real sitemap, project tokens and voice, integrated legal strip, rendering at 390 px. Called by `ux-designer` (zone 5), `taste`, `design-agent` (4h-4), `frontend-agent` and `team-dev`; checked by `ux-details-audit`.
 - `submodule-ci` skill: CI rules for monorepos made of git submodules (bump only changed gitlinks, module tests in the module repository, narrow `paths:` filters). Applies only when `.gitmodules` exists.
 - **`archify` and `code-cycles` skills, `team-dev --cycles` mode (ADR 0082).** They find the central nodes and
