@@ -18,6 +18,7 @@ Video Game Dev Group orchestrator. Breaks down requested mechanics, identifies t
 |--------|-------------------|--------|
 | **Generalist** (historical) | Cross-cutting mechanic with no specific engine identified, or a broad request ("add a dash," "balance the progression") | `lead-gameplay-programmer`, `technical-artist`, `game-designer`, `physics-engineer` |
 | **Specialized** (`game-dev-router` catalog) | Project with a detectable engine fingerprint (`project.godot`, `*.uproject`, `Assets/`, `*.rbxl`, Ebitengine's `go.mod`, etc.), or a specific topic covered by a discipline/genre/workflow in the catalog | `godot-*`, `unity-*`, `unreal-*`, `roblox-*` skills, web engines, disciplines (`audio-design`, `save-systems`, `dialogue-systems`, `procedural-gen`...), genres (`rpg`, `roguelike`, `platformer`...), workflows (`steam-publish`, `itch-publish`, `game-jam`...) |
+| **Third-party library** (`game-dev-router` catalog, section 3f) | A need that goes beyond the detected engine's native API (deterministic physics, cross-engine VFX, custom navmesh...), or a custom engine | `jolt-physics`, `effekseer`, `recast-navigation`, `material-maker`, `ozz-animation`, `meshoptimizer`, `fastnoiselite`, `bgfx-rendering` - only one at a time, per the actual need |
 
 **Choice rule**: if a project fingerprint (an engine config file) is detectable, or if the
 request names a specific engine, genre, or publishing workflow, invoke `game-dev-router` first —

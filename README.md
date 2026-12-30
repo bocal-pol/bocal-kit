@@ -151,6 +151,23 @@ Invoke them directly:
 
 ---
 
+## Game-dev entry point (`/game-dev`)
+
+Dedicated game-development front door, equivalent to `/team-dev --game-dev` but without a detour
+through the root — reserved for requests clearly scoped to game development (for a project that
+mixes game development with another domain, go through `/team-dev`):
+
+```bash
+/game-dev <description>                    # full studio request -> game-dev-agent
+/game-dev --engine <engine> <description>  # engine already known, skips detection
+/game-dev --polish [context]               # final visual polish pass (technical-artist 3bis)
+/game-dev --lib <library> [context]        # physics | vfx | navmesh | materials | animation | mesh | noise | render
+/game-dev --ask <skill> [context]          # invoke a catalog skill directly
+/game-dev --ship [--stop-at develop|main]  # full ship chain (ship-chain)
+```
+
+---
+
 ## team-dev modes
 
 Short aliases are accepted in place of the long mode (e.g. `/team-dev -back` = `/team-dev --backend`).
@@ -427,6 +444,14 @@ Thirteen skills from [instagram-agent-skill](https://github.com/Jakeschincariol/
 | `technical-artist` | HLSL/GLSL shaders (Godot/Unity), particle systems, visual optimization |
 | `game-designer` | Balancing, progression curves, juiciness (coyote time, screenshake) |
 | `physics-engineer` | Vectors, quaternions, ballistics, guided projectiles, IK |
+| `jolt-physics` | Deterministic/multithreaded 3D physics engine in C++ (MIT) — custom engine or alternative to native physics |
+| `effekseer` | Visually authored 2D/3D VFX, cross-engine (MIT) — Godot/Unity/Unreal/bgfx |
+| `recast-navigation` | Navmesh generation + A* pathfinding (zlib) — custom engine or need outside the native API |
+| `material-maker` | Node-based procedural PBR textures and materials (MIT) — feeds the final visual polish pass |
+| `ozz-animation` | Data-oriented runtime skeletal animation (MIT) — custom engine |
+| `meshoptimizer` | Mesh optimization, LOD generation, compression (MIT) |
+| `fastnoiselite` | Perlin/Simplex/Worley procedural noise (MIT) — already native in Godot 4 |
+| `bgfx-rendering` | Low-level cross-platform rendering for a custom engine (BSD-2-Clause) |
 
 ### ICT — Network & Infrastructure
 
