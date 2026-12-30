@@ -1120,6 +1120,30 @@ A web delivery is only done when:
 
 A web app with no cookie consent management = an unfinished task.
 
+## Baseline technical SEO — permanent rule for all web projects
+
+Every delivered web page (frontend, SaaS, public site) ships eight items, **unless the project
+declares the artifact `backend`** (`seo: backend`, `sitemap: backend`... in `README.md` or
+`.env.example`): favicon, Open Graph, per-page title, per-page meta description, `alt` on every
+image that carries meaning, sitemap, real canonical URL, 301 redirect on every changed URL. Single
+source for generation and audit: skill [`seo-geo`](skills/seo-geo/SKILL.md), invoked by
+`frontend-agent` at Phase 0 of every `--build`.
+
+### Definition of "done" for baseline technical SEO
+
+A web delivery is only done when:
+
+1. **Favicon** present (`favicon.ico`/`.svg` + `apple-touch-icon`), referenced in `<head>`.
+2. **Open Graph** (`og:title`, `og:description`, `og:url`, `og:image`, `og:type`) on every shareable page.
+3. **Title** unique per page — never the same value copied across two routes.
+4. **Meta description** unique per page, 120-160 characters, summarizing that page's real content.
+5. **`alt`** on every informative image (never the file name); explicit `alt=""` on decorative images; `aria-label` on a text-less icon button.
+6. **Sitemap** (`sitemap.xml`) up to date with the real routes, unless delegated to the backend.
+7. **Canonical** pointing to the real production URL, never `localhost` or a preview, without sort/pagination/tracking parameters.
+8. **301 redirect** (never 302) on every migrated or renamed URL, and on `http→https`/non-www↔www per the chosen canonical domain.
+
+A page shipped without one of these eight items = an unfinished task.
+
 ## Product rules — interfaces and back-offices
 
 Eight rules apply to every delivery with an interface. **Their detail — completion checklists,
