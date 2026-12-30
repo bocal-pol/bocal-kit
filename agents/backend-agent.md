@@ -47,6 +47,8 @@ Rule: section "Mandatory baseline — projects with user accounts" of `CLAUDE.md
 - **Passwords**: framework hasher (Argon2id or bcrypt); never in clear text, never `md5`/`sha1`/reversible encryption, never logged, absent from seeders and emails. Test: the column does not hold the typed password.
 - **Deletion**: a server action that deletes the account (immediate access removal, scheduled purge or anonymization of linked tables, cascade shown per ADR 0012) and exports the data; automated test.
 - **Cancellation**: subscription cancellation and order cancellation on the server (`payments` skill, safeguard 6); automated test.
+
+**SMS**: if the flow sends SMS (transactional or marketing), check that the required SMS consent exists (`legal-pages` skill, "SMS consent" section) before any marketing send, and that the `STOP` keyword is handled server-side with immediate effect. Never presume the provider (Twilio, Vonage…) — ask through `AskUserQuestion`.
 - **Breach**: `legal/breach-response-plan.md` present (`legal-pages`).
 
 ## API responses — cross-cutting rule for all backend projects

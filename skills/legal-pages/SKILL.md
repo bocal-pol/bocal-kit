@@ -140,6 +140,24 @@ requested service):
 
 Flag in the final report (Phase 5), without blocking the generation of other documents, any
 field collected with no declared purpose in `data-dictionary.md` or in Phase 1's answers — this
+
+### SMS consent (if the project sends SMS)
+
+Same principle as the marketing consent above, stricter — an email opt-in never counts as an SMS
+opt-in:
+
+- **Transactional SMS** (2FA code, delivery alert on an order in progress, a reminder for an
+  appointment already booked): no separate marketing consent checkbox; it follows from the
+  explicit action that gave the number for that exact purpose.
+- **Marketing or informational SMS** (promotion, newsletter, follow-up): produce the same
+  **never pre-checked** checkbox as for email marketing, with a purpose and channel stated
+  ("by SMS"), distinct from any email checkbox. The consent text states that the proof (date,
+  exact text shown, IP if given online) is kept server-side.
+- **Withdrawal**: the privacy policy or the terms mention the `STOP` keyword by SMS reply and the
+  preference-management link, applied immediately server-side.
+
+Flag in the final report if the project sends SMS with no such checkbox in the produced documents
+— a gap to pass on to `compliance-officer`, same tracker as the rest of consent.
 is a minimization gap to pass on to `compliance-officer` (pillar R-02), not to fix yourself.
 
 ### Phase 3 — Document generation (5 possible, depending on applicability)
