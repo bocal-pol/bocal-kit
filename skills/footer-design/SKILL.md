@@ -53,7 +53,7 @@ Ask the user one question only (`AskUserQuestion`), and only if nothing else set
 6. **Separation and breathing room**: the footer stands out through a change of surface and a vertical space of at least twice the space between sections, not through a 1 px line.
 7. **Legal strip integrated in the design**: links to the privacy policy, the legal notice, the terms if they exist, and "Cookie management" (`legal-pages`). Same typographic quality as the rest, not a block stuck on afterwards. For a project with accounts, the link to "My data" appears here (section "Mandatory baseline" of `CLAUDE.md`).
 8. **`taste:` dials**: high `variance` → asymmetric composition, large brand typography; low → regular grid. `motion`: discreet link hover, never a continuous animation, `prefers-reduced-motion` respected. `density` sets the spacing.
-9. **Lucide icons**; social links with an explicit `aria-label` (not a logo alone).
+9. **Icons from the project family** (`icon-design`, Lucide as fallback); social links with an explicit `aria-label` (not a logo alone).
 10. **Mobile at 390 px**: order action → navigation → legal; groups as accordions or a stacked list; touch targets ≥ 44 px; no text against the edge.
 11. **Semantics**: one page `<footer>` element, one `<nav aria-label>` per link group, tab order = visual order.
 

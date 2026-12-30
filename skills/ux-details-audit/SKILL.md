@@ -64,7 +64,7 @@ What the script does not measure, to review on the screenshots (or on the specs 
 | States | Empty, loading (skeleton at the content's geometry), error (3 elements: what, why, what to do)? |
 | Input | No data requested that is already known (ADR 0013)? A specialized component rather than a text field? |
 | Alignment | Even inner margins, icon centered in its button, text on the same baseline as its neighbor? |
-| Icons | One family (Lucide), same stroke weight, no invented logo (a letter in a colored square)? |
+| Icons | One family (the project family, `icon-design`; Lucide as fallback), same stroke weight, no invented logo (a letter in a colored square)? |
 | Keyboard | `Tab` follows the visual order, focus visible everywhere? (full audit: `accessibility-lead`) |
 | Density | No void under a list, no row three times taller than its text? |
 | Footer | Background and typography taken from the site tokens, titled link groups, readable legal strip, nothing against the edge at 390 px? (design: `footer-design`) |

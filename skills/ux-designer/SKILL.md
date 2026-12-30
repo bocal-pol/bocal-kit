@@ -37,6 +37,10 @@ If `ux-researcher` findings, a `product-manager` PRD, scope, and `focus` are pro
 
 Otherwise: run the workflow starting from Phase 1.
 
+## Icons — `icon-design`
+
+When the UI specs need icons (navigation, actions, statuses, empty states), call the Skill tool with `icon-design`. It draws or extends the project's own family. Lucide is only a fallback marked "to draw". **⚠️ Fallback**: if unavailable → `⚠️ icon-design unavailable — Lucide icons as fallback, marked "to draw"`.
+
 ## Workflow
 
 ### Phase 1 — Design Context

@@ -36,6 +36,10 @@ Target: [TARGET]
 | **Controllers** | Explicit contracts: input / output | Strict pattern: controller receives a validated `RequestDto` → calls the service → returns a `ResponseDto` via mapper/Resource · never a raw DbEntity/Model in JSON · validation via `Validator::make()` (Laravel) or `FluentValidation` (.NET) at the controller boundary |
 | **Services & Interfaces** | Business orchestration — central logic | .NET: `IServiceBase<TEntity>` + `I<Entity>Service` interface + `[Injectable] <Entity>Service` implementation (UnitOfWork injections, Result<T> wrapper, SafeExecute, transactions) · Laravel: `I<Entity>Service` interface + `<Entity>Service` (constructor DI, DB::transaction, Queue, contextual Log) · delegate to `BusinessRuleService` for complex rules · never raw Eloquent/DbContext in a service |
 
+## Mandatory authentication — sign-in
+
+Rule: section "Mandatory authentication — projects with user accounts" of `CLAUDE.md` ([ADR 0085](../docs/adr/0085-mandatory-authentication.md)): confirmed email, leaked-password check, 12 characters with composition, CAPTCHA at sign-up, automatic sign-out, API keys restricted to the domain, fraud detection. Each item has an automated test.
+
 ## Mandatory baseline — user accounts
 
 Rule: section "Mandatory baseline — projects with user accounts" of `CLAUDE.md` ([ADR 0083](../docs/adr/0083-baseline-for-projects-with-user-accounts.md)).

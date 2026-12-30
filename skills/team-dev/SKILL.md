@@ -315,6 +315,8 @@ reproduce → minimize → ranked hypotheses → instrument → fix → regressi
 
 **Golden palette** (`golden-palette`): in every mode that calls the design skills (`--frontend`, `--design`, `--auto`, and `--full` at step B3), the agent call the Skill tool with `golden-palette` as soon as a primary color is known and the project palette must be built or completed. `design-agent` does it in Phase 4d, before `design-system`. **⚠️ Fallback**: if unavailable → note `⚠️ golden-palette unavailable` and compose the palette by hand.
 
+**Icons** (`icon-design`): in every mode that calls the design skills or builds an interface (`--iris`, `--frontend`, `--auto`, and `--full` at step B3), the agent calls the Skill tool with `icon-design` while the design is built, to draw the icons the project's own family needs. `design-agent` does this in Phase 4d. `frontend-agent` does it before coding a screen. **⚠️ Fallback**: if unavailable → `⚠️ icon-design unavailable — Lucide icons as fallback, marked "to draw"`.
+
 **Page footer** (`footer-design`): in every mode that calls the design skills or builds an interface (`--frontend`, `--design`, `--auto`, and `--full` at step B3), the agent calls the Skill tool with `footer-design` as soon as the project has a footer to design or to build. `design-agent` does it in Phase 4h-4, `frontend-agent` before it codes a layout. **⚠️ Fallback**: if unavailable → note `⚠️ footer-design unavailable` and continue with a footer built from the project tokens.
 
 **Working branch** (`git-workflow`, ADR 0079): before any code, read `git branch --show-current`. If the branch is `main` or `master`: run `git checkout develop && git pull origin develop` **before** you launch the stack agent. An isolated work item can live on a **local** branch `feature/<slug>` (optional, never pushed: GitHub carries only `develop` and `main`). No commit on `main`. The work is integrated locally into `develop`, which is pushed after a green `pr-gate.sh`. Call the Skill tool with `git-workflow` if the git hooks of the project are missing.
@@ -1519,7 +1521,7 @@ Dispatch: `Agent(subagent_type: "data-agent", prompt: "SCOPE: <value provided �
 Dispatch: `Agent(subagent_type: "design-agent", prompt: "DESCRIPTION: <value provided — otherwise "current project">")` — see *Dispatch convention* (Phase 2).
 
 **Expected output**: a consolidated report `design/design-agent/YYYY-MM-DD_design-report.md` + artifacts per dimension under `design/`
-**⚠️ Fallback**: if the agent file isn't found or the agent fails, invoke the skill matching the highest-priority dimension directly and display the available dimension list: `ux-researcher`, `ux-designer`, `ux-writer`, `design-system`, `service-designer`, `footer-design`, `golden-palette`
+**⚠️ Fallback**: if the agent file isn't found or the agent fails, invoke the skill matching the highest-priority dimension directly and display the available dimension list: `ux-researcher`, `ux-designer`, `ux-writer`, `design-system`, `service-designer`, `footer-design`, `golden-palette`, `icon-design`
 
 #### `--diagram [description]`
 

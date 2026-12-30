@@ -58,6 +58,8 @@ Invoke the `integrations-catalog` skill with APP_SPEC as input.
 No secrets in the catalog. Store INTEGRATIONS.
 ⚠️ Fallback: if unavailable, produce the catalog from memory.
 
+Authentication (mandatory as soon as accounts exist): add to the Feature Backlog the seven items of the section "Mandatory authentication — projects with user accounts" of `CLAUDE.md` (ADR 0085): confirmed email, leaked-password check, 12 characters with composition, CAPTCHA, automatic sign-out, restricted API keys, fraud detection.
+
 Phase 6b — Legal and accessibility compliance (Mandatory baseline as soon as accounts exist):
 If APP_SPEC plans user accounts, this phase is **mandatory** (section "Mandatory baseline" of CLAUDE.md, ADR 0083): add to the Feature Backlog the privacy policy, data deletion, cancellation (if payments exist), breach response plan, accessibility and password hashing; add an "erasable / anonymizable" column to the Data Dictionary.
 Otherwise, if APP_SPEC or DATA_DICTIONARY indicates external forms, payment, or external users with personal

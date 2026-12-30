@@ -24,6 +24,10 @@ If context is provided (preliminary Phase 3 findings, suspicious file paths):
 
 Otherwise: run the full workflow starting at Phase 1.
 
+## Mandatory authentication — sign-in
+
+Rule: section "Mandatory authentication — projects with user accounts" of `CLAUDE.md` ([ADR 0085](../../docs/adr/0085-mandatory-authentication.md)): confirmed email, leaked-password check, 12 characters with composition, CAPTCHA at sign-up, automatic sign-out, API keys restricted to the domain, fraud detection. Each item has an automated test.
+
 ## Mandatory baseline — passwords
 
 Rule: section "Mandatory baseline — projects with user accounts" of `CLAUDE.md` ([ADR 0083](../../docs/adr/0083-baseline-for-projects-with-user-accounts.md)). A password stored in clear text, as `md5`/`sha1`, or reversibly encrypted is a **Critical** finding. Required: Argon2id or bcrypt through the framework hasher, never logged or returned by the API, absent from seeders and emails. Proof: a column test plus grep.

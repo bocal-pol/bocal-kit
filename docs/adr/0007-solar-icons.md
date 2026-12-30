@@ -1,6 +1,6 @@
 # ADR 0007 — Icon library: the single standard (Lucide, replaces Solar)
 
-- **Status**: accepted — revised on 2026-11-20 (Solar replaced by Lucide)
+- **Status**: accepted — revised on 2026-11-20 (Solar replaced by Lucide) — partially superseded on 2026-12-30 by [ADR 0084](0084-own-icon-family.md)
 - **Date**: 2026-08-21
 
 ## Context

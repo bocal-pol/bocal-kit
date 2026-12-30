@@ -757,15 +757,14 @@ developer overrides).
 
 ## Icons — global convention for all projects
 
-Use the **Lucide** library (ISC license) for all icons, frontend and backend alike: `lucide-react`,
-`lucide-angular`, `lucide-static` (SVG), or the official package of the platform (Filament, Flutter).
+The project's own **icon family** is the reference, frontend and backend alike ([ADR 0084](docs/adr/0084-own-icon-family.md)). It is drawn, extended, and checked with the [`icon-design`](skills/icon-design/SKILL.md) skill. The skill is called while the design is built (`design-agent`, `ux-designer`, `design-system`, `frontend-agent`) to make the icons the screens need. A project without a family starts with its family rules and a Calibration specimen.
 
-- Never introduce Solar, Heroicons, Material Icons, or another library without explicit agreement.
-  Solar is dropped: its license is GPL-3.0, which does not allow distributing the code.
-- If no Lucide icon exists for a precise need, flag it and propose the closest Lucide alternative
-  before using something else.
+- **Lucide is a fallback**, not a standard: a Concept that is not drawn yet takes the closest Lucide icon (`lucide-react`, `lucide-angular`, `lucide-static`, or the official package of the platform: Filament, Flutter). Mark it "to draw" in the family Registry.
+- Never introduce Solar, Heroicons, Material Icons, or another library without explicit agreement. Solar is dropped: its license is GPL-3.0, which does not allow distributing the code ([ADR 0007](docs/adr/0007-solar-icons.md)).
+- A Glyph copied from a third-party library keeps its license and its attribution.
 
-**Animation (React only)** — Lucide icons are animated with the **Animate UI** mechanism (`IconWrapper`,
+
+**Animation (React only)** — until `shared/animated-icons` is migrated to the own family (plan in ADR 0084), Lucide icons are animated with the **Animate UI** mechanism (`IconWrapper`,
 `AnimateIcon`). A shared module (`shared/animated-icons`) supplies them: one file per icon, named
 `<LucideName>Icon` (`CircleCheckIcon`, `HouseIcon`...). It uses the animated version drawn by Animate UI when
 one exists. Otherwise it generates one with the identical Lucide drawing. In React, import the icons from that
@@ -855,6 +854,22 @@ Every project that registers users produces the six items below, **whatever happ
 **Reduced baseline** (internal tool without accounts, pure API, MVP under two weeks): the privacy policy if personal data is processed, and hashing if passwords exist. An item that does not apply (for example cancellation without payments) is declared in the report. It is not omitted silently.
 
 **Definition of "done"**: a project with accounts that lacks one of the six items = task not done.
+
+## Mandatory authentication — projects with user accounts
+
+The sign-in system produces the seven items below ([ADR 0085](docs/adr/0085-mandatory-authentication.md)). Skills and agents link to this section by its title. Do not copy the table elsewhere.
+
+| # | Requirement | Rule | Proof of "done" |
+| --- | --- | --- | --- |
+| 1 | Confirmed email | One-time link with a short expiry. No access to account functions before confirmation. Resend is rate-limited | test: unconfirmed account refused on the server; replayed or expired link refused |
+| 2 | Leaked password | k-anonymity check (first 5 characters of the SHA-1) at sign-up and at password change. Trivial passwords refused. Service unreachable = explicit behavior (refuse or warn), never silent | test: a password known from leaks is refused |
+| 3 | Length and composition | 12 characters minimum, uppercase, lowercase, digit, and symbol. Maximum of at least 64. Paste allowed. Rules shown before typing | test: each rule has a refusal case and the message names the missing rule |
+| 4 | CAPTCHA | At sign-up. Token verified on the server. Script loaded on that page only and declared in the privacy policy. Accessible alternative (WCAG). Provider asked through `AskUserQuestion`, never assumed | test: sign-up without a valid token refused |
+| 5 | Automatic sign-out | 30 minutes of inactivity, 12 hours absolute, server-side invalidation. A sensitive action (password, email, payment) asks for the password again. The screen warns before expiry | test: expired session = redirect to sign-in; replayed token refused |
+| 6 | Restricted API keys | Browser key limited to the HTTP referrers of the project domain. Server key limited to IP addresses. Each key limited to the APIs it uses. A secret never goes in client code | review: no unrestricted key; test or capture of the provider console |
+| 7 | Fraud detection | Token-bucket rate limit on sign-up and sign-in, detection of credential stuffing, disposable addresses, and abnormal spikes, alert, temporary lock. Payment fraud: `payments` skill | test: N failures = readable 429, alert sent |
+
+The durations and the composition are the owner's defaults (ADR 0085). A project can tighten them. It never loosens them without a written decision. **Definition of "done"**: a project with accounts that lacks one of the seven items = task not done.
 
 ## Upfront Alignment — cross-cutting rule for all projects
 

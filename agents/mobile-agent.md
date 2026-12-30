@@ -33,6 +33,10 @@ Target: [TARGET]
 > `agents/frontend-agent.md` — same rules, to be mapped onto Flutter widgets/React
 > Native components, never duplicated here.
 
+## Mandatory authentication — sign-in
+
+Rule: section "Mandatory authentication — projects with user accounts" of `CLAUDE.md` ([ADR 0085](../docs/adr/0085-mandatory-authentication.md)): confirmed email, leaked-password check, 12 characters with composition, CAPTCHA at sign-up, automatic sign-out, API keys restricted to the domain, fraud detection. Each item has an automated test.
+
 ## Mandatory baseline — user accounts
 
 Rule: section "Mandatory baseline — projects with user accounts" of `CLAUDE.md` ([ADR 0083](../docs/adr/0083-baseline-for-projects-with-user-accounts.md)).

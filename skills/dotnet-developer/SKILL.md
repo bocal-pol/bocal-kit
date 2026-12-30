@@ -426,6 +426,10 @@ Every public API method returns a `Result<T>` where **T is a DTO or a primitive 
 As soon as the deliverable collects money (payment provider, subscription, payment webhook, paywall): **call the Skill tool with `payments`** before you write code. Do not declare the deliverable done without its "Definition of done". Ask for the provider; never assume it. Stack points: Webhook signature verified on the raw body (`EventUtility.ConstructEvent` for Stripe); processed-events table with a unique index `(Provider, EventId)` written in the same EF Core transaction as the effect; idempotent handlers; one `Entitlements` service fed by the subscription status; `RateLimiter` (token bucket) on payment endpoints.
 ⚠️ Fallback: If `payments` is unavailable, apply the five safeguards of ADR 0078 by hand.
 
+## Mandatory authentication — sign-in
+
+Rule: section "Mandatory authentication — projects with user accounts" of `CLAUDE.md` ([ADR 0085](../../docs/adr/0085-mandatory-authentication.md)): confirmed email, leaked-password check, 12 characters with composition, CAPTCHA at sign-up, automatic sign-out, API keys restricted to the domain, fraud detection. Each item has an automated test.
+
 ## Mandatory baseline — user accounts
 
 Rule: section "Mandatory baseline — projects with user accounts" of `CLAUDE.md` ([ADR 0083](../../docs/adr/0083-baseline-for-projects-with-user-accounts.md)).

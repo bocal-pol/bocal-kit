@@ -49,6 +49,10 @@ Before you write HTML, CSS, or client-side JS for a platform capability (modal, 
 As soon as a screen starts a payment, manages a subscription, or shows a paywall: **call the Skill tool with `payments`**. Angular: only the provider public key is in the bundle; the card is typed in Stripe Elements/Checkout, never in a custom field; the client never sends the amount; the button is disabled during submission; the return page shows "payment being verified" and confirms only after the server confirms; the anti-bot token is sent with the request; an unpaid subscription shows a banner with a link to update the payment method, and `upgrade_required` is handled as a state, not as an error (a route guard is not enough). Displayed rights stay backed by a server check.
 ⚠️ Fallback: If `payments` is unavailable, apply the five safeguards of ADR 0078 by hand.
 
+## Mandatory authentication — sign-in
+
+Rule: section "Mandatory authentication — projects with user accounts" of `CLAUDE.md` ([ADR 0085](../../docs/adr/0085-mandatory-authentication.md)): confirmed email, leaked-password check, 12 characters with composition, CAPTCHA at sign-up, automatic sign-out, API keys restricted to the domain, fraud detection. Each item has an automated test.
+
 ## Mandatory baseline — user accounts
 
 Rule: section "Mandatory baseline — projects with user accounts" of `CLAUDE.md` ([ADR 0083](../../docs/adr/0083-baseline-for-projects-with-user-accounts.md)).

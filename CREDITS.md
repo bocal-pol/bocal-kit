@@ -14,6 +14,7 @@ experiments).
 | Source | Skill(s) in this repo | Nature of the link |
 | --- | --- | --- |
 | [Leonxlnx/unlazy](https://github.com/Leonxlnx/unlazy) | `unlazy` | Acceptance-gates discipline, adapted to this ecosystem's multi-agent context |
+| [Jaksenc/icon-design](https://github.com/bocal-pol/icon-design) (MIT license, © 2026 Jaksen; fork `bocal-pol/icon-design`) | `icon-design` | Method for drawing icon families (references, evaluations, check tool). The tool and the evaluations are ported from Python to Node. The license text is kept in the skill folder |
 | [Leonxlnx/taste-skill](https://github.com/bocal-pol/taste-skill) | `taste` | Generic anti-slop principle, reused and extended |
 | [DietrichGebert/ponytail](https://github.com/bocal-pol/ponytail) | `minimal-code-discipline` | Minimal-code discipline, decision ladder |
 | [gabrielle-pch/reslop](https://github.com/bocal-pol/reslop) (MIT licence) | `slop-score` | Scoring table of 17 AI-slop patterns and the list of slop flavors, kept for detection. The upstream skill that *makes* slop is not included |

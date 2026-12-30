@@ -2,7 +2,7 @@
 
 Structural decisions for this ecosystem and the cross-cutting conventions applied to every project.
 
-- **84 ADRs** — 0000 to 0083, one superseded (0032) and three partially superseded (0048 §2 by 0062, 0020 branches/PR by 0079, 0070 by 0083)
+- **86 ADRs** — 0000 to 0085, one superseded (0032) and three partially superseded (0048 §2 by 0062, 0020 branches/PR by 0079, 0070 by 0083)
 - **Template**: [0000-template.md](0000-template.md) — includes the "when an ADR is justified" rule
 - An ADR is never deleted: an abandoned decision moves to `superseded by` or `deprecated` status
 
@@ -97,6 +97,8 @@ Structural decisions for this ecosystem and the cross-cutting conventions applie
 | [0081](0081-goldfish-cold-context-review.md) | Goldfish review: `goldfish-*` family, personas as resources, one subagent level | accepted | goldfish-review, goldfish-review-loop, goldfish-resolve, gauntlet-council |
 | [0082](0082-archify-and-code-cycles.md) | Nodes and loops of the code: `archify` as a wrapper around a pinned clone outside the repository, in-house `code-cycles` for PHP and C# | accepted | archify, code-cycles, team-dev, architecture-agent |
 | [0083](0083-baseline-for-projects-with-user-accounts.md) | Mandatory baseline for projects with user accounts: privacy policy, data deletion, cancellation, breach plan, accessibility, hashing (partially supersedes 0070) | accepted | All projects with accounts |
+| [0084](0084-own-icon-family.md) | Own icon family drawn with `icon-design`, Lucide as fallback, migration plan for animated icons (partially supersedes 0007) | accepted | All projects |
+| [0085](0085-mandatory-authentication.md) | Mandatory authentication requirements: confirmed email, leaked-password check, 12 characters with composition, CAPTCHA, automatic sign-out, restricted API keys, fraud detection (completes 0083 and 0078) | accepted | Projects with accounts |
 
 ## Environment and configuration
 

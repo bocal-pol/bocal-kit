@@ -27,6 +27,10 @@ Target: [TARGET]
 | **Mandatory DTOs** | No raw API DTO in components | Angular: `src/app/core/{dtos,models,mappers}/` · React: `src/{dtos,schemas,models,mappers}/` + Zod at the API boundary · the store (NGXS/Zustand) holds UI Models, never DTOs · strict `RequestDto` / `ResponseDto` suffix · delegate to the `dto-architect` skill for generation and versioning |
 | **API Services** | Explicit contracts: DTO ↔ UI Model | Strict pattern: service receives form data → maps to `RequestDto` → sends → receives `ResponseDto` → validates (Zod) → maps to UI Model → returns. The component never sees the raw DTO. Frontend-side validation (Reactive Forms, React Hook Form) on entered data. |
 
+## Mandatory authentication — sign-in
+
+Rule: section "Mandatory authentication — projects with user accounts" of `CLAUDE.md` ([ADR 0085](../docs/adr/0085-mandatory-authentication.md)): confirmed email, leaked-password check, 12 characters with composition, CAPTCHA at sign-up, automatic sign-out, API keys restricted to the domain, fraud detection. Each item has an automated test.
+
 ## Mandatory baseline — user accounts
 
 Rule: section "Mandatory baseline — projects with user accounts" of `CLAUDE.md` ([ADR 0083](../docs/adr/0083-baseline-for-projects-with-user-accounts.md)).
@@ -219,6 +223,8 @@ Read `package.json` to detect:
 Invoke `angular-developer` or `react-developer` depending on the detected framework.
 **Input**: framework + version + functional description + stack (Material/Tailwind/NGXS/Zustand…)
 **Expected output**: complete component(s) following conventions + tests
+
+**Icons**: before coding a screen, call the Skill tool with `icon-design` for any icon that is not in the project family (Registry). Never import a third-party library instead. **⚠️ Fallback**: if unavailable → `⚠️ icon-design unavailable — Lucide icons as fallback, marked "to draw"`.
 
 **Page footer**: when the component or page builds a footer (layout, landing, shell), call the Skill tool with `footer-design` and code its spec with the project tokens — never a generic footer (copyright alone on a grey strip). **⚠️ Fallback**: if unavailable → footer with the project tokens, legal strip and real links, noted in the report.
 

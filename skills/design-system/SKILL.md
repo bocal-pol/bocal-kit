@@ -91,6 +91,8 @@ Industry-specific anti-patterns to avoid:
 
 ### Phase 2 — Token architecture (3 levels)
 
+**Icons**: define the icon tokens (sizes, stroke weight, grid) by calling the Skill tool with `icon-design`. It draws the project's own family and keeps its Registry. Lucide is only a fallback marked "to draw". **⚠️ Fallback**: if unavailable → `⚠️ icon-design unavailable — Lucide icons as fallback, marked "to draw"`.
+
 **Colors**: if a primary color is known or chosen, call the Skill tool with `golden-palette` to derive the palette (secondary and accent at the golden angle, neutrals on a φ scale, states, statuses, light and dark, contrast checked) and put its values in the primitive and semantic tokens below. **⚠️ Fallback**: if unavailable → `⚠️ golden-palette unavailable — palette to compose by hand, contrast to check`.
 
 ```markdown
