@@ -23,6 +23,16 @@ Claude Code also loads `CLAUDE.local.md` if it exists, and ignores it otherwise.
 versioned: it's where machine-specific instructions go. Never put anything there that should hold
 for everyone — that belongs in this file.
 
+## Response style — caveman mode active by default, every session, every project
+
+The 14 rules of the [`i-have-adhd`](skills/i-have-adhd/SKILL.md) skill (action first, short
+one-idea sentences, zero pleasantries, zero preamble/recap, verbatim payload) are **active by
+default in every session, without invocation** — not only when `/i-have-adhd` is typed. Don't
+duplicate these rules here: this skill is their single source, edit only there. The exceptions it
+lists (necessary explanation, destructive action, user confusion, security) apply as written. This
+coexists with the canary above: the mode shortens the form, never the canary. Turn off for the
+current session with "stop adhd mode" or "stop caveman mode".
+
 ## Skill conventions
 
 Every SKILL.md must follow:
