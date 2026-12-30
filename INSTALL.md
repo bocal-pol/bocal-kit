@@ -308,6 +308,19 @@ ARCHIFY_UPDATE_CHECK_DISABLED=1 node ~/.claude/vendor/archify/archify/bin/archif
 
 ---
 
+## 4h. shorts-studio-skills — 3D story render engine (optional, MIT)
+
+Only the "3D story" path of the `short-video-studio` skill uses it. **The install scripts do not install it.** The skill works without it (method, sound, captions, review) and offers `animate` or `animate-lemo` if the engine is missing. Clone it, with your consent, when a 3D story starts. The download is a few tens of MB. It needs Node 20+, Python 3, ffmpeg and Remotion.
+
+```bash
+git clone --filter=blob:none https://github.com/bocal-pol/shorts-studio-skills ~/.claude/vendor/shorts-studio-skills
+git -C ~/.claude/vendor/shorts-studio-skills -c advice.detachedHead=false checkout -q 63b9d9f9f1d3b43b1cd6a882bb12efff76cc15ee
+```
+
+Details and rules: `skills/short-video-studio/references/upstream-engine.md`.
+
+---
+
 ## 5. Verify the installation
 
 ```bash
