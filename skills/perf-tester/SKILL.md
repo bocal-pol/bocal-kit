@@ -22,6 +22,8 @@ If endpoints and an environment URL are supplied as input:
 
 Otherwise: run the full workflow from Phase 1.
 
+> **Visual stability.** CLS (layout shift) is measured and fixed with `fix-layout-shift`: call the Skill tool with `fix-layout-shift` for a before and after report. **⚠️ Fallback**: if unavailable → `⚠️ fix-layout-shift unavailable — layout shifts not measured`.
+
 ## Workflow
 
 ### Phase 1 — Context collection

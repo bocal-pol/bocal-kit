@@ -26,6 +26,8 @@ Check the **real rendering** of an interface and report the defects that an exac
 
 If the URL (or the dev server), the screens to cover and the surface mode are passed: skip Phase 1 and start at Phase 2. If only `ux-designer` specs are passed: static mode. Otherwise: run from Phase 1.
 
+> **Layout shift.** Content that moves when the user did nothing (font, image, data arriving) is measured and fixed with `fix-layout-shift`: call the Skill tool with `fix-layout-shift` when the audit finds one. **⚠️ Fallback**: if unavailable → `⚠️ fix-layout-shift unavailable — layout shifts not measured`.
+
 ## Workflow
 
 ### Phase 1 — Target and mode
@@ -64,9 +66,10 @@ What the script does not measure, to review on the screenshots (or on the specs 
 | States | Empty, loading (skeleton at the content's geometry), error (3 elements: what, why, what to do)? |
 | Input | No data requested that is already known (ADR 0013)? A specialized component rather than a text field? |
 | Alignment | Even inner margins, icon centered in its button, text on the same baseline as its neighbor? |
-| Icons | One family (Lucide), same stroke weight, no invented logo (a letter in a colored square)? |
+| Icons | One family (the project family, `icon-design`; Lucide as fallback), same stroke weight, no invented logo (a letter in a colored square)? |
 | Keyboard | `Tab` follows the visual order, focus visible everywhere? (full audit: `accessibility-lead`) |
 | Density | No void under a list, no row three times taller than its text? |
+| Footer | Background and typography taken from the site tokens, titled link groups, readable legal strip, nothing against the edge at 390 px? (design: `footer-design`) |
 
 ### Phase 5 — Fresh-eye review (optional)
 

@@ -23,6 +23,16 @@ Claude Code also loads `CLAUDE.local.md` if it exists, and ignores it otherwise.
 versioned: it's where machine-specific instructions go. Never put anything there that should hold
 for everyone — that belongs in this file.
 
+## Response style — caveman mode active by default, every session, every project
+
+The 14 rules of the [`i-have-adhd`](skills/i-have-adhd/SKILL.md) skill (action first, short
+one-idea sentences, zero pleasantries, zero preamble/recap, verbatim payload) are **active by
+default in every session, without invocation** — not only when `/i-have-adhd` is typed. Don't
+duplicate these rules here: this skill is their single source, edit only there. The exceptions it
+lists (necessary explanation, destructive action, user confusion, security) apply as written. This
+coexists with the canary above: the mode shortens the form, never the canary. Turn off for the
+current session with "stop adhd mode" or "stop caveman mode".
+
 ## Skill conventions
 
 Every SKILL.md must follow:
@@ -325,6 +335,19 @@ Do not enable these groups by default on a project with no current need for them
 Use the **MCP server** `sequential-thinking` (not a skill: there is no
 `skills/sequential-thinking/`) for any complex multi-step reasoning — architecture decisions,
 difficult debugging, sprint planning, complexity estimation.
+
+## TokenEconomizer — Token cost control (Claude Code plugin)
+
+Third-party plugin (fork `bocal-pol/TokenEconomizer`, MIT) installed via `install.ps1`/`install.sh`
+(phase 4k, `INSTALL.md` §4k) — check it is present with `claude plugin list`. It acts
+**automatically on every session of every project once active**: no CLAUDE.md wiring, no skill or
+agent invocation needed. Three mechanisms: micro-skills (repo facts learned after three sessions
+that confirm each other, dropped as soon as a session contradicts), pruning of unused tools
+(reversible via its own command), an anti-loop guard (redirects a turn stuck on the same failure,
+never forces a stop — stopping stays a human decision). Its model calls go through the current
+Claude session, no separate API key; its learnings stay local in `~/.tokeneconomizer`. Raising the
+version: change the pinned commit at the same places as for `archify` (`install.ps1`, `install.sh`,
+`INSTALL.md` §4k).
 
 ## MCP and plugin consent — propose, remember, never re-ask a refusal
 
@@ -730,6 +753,34 @@ Before any design or UI generation work, classify the surface using one of these
 The mode drives decisions about density, animation, palette, and typography. One project may cover
 several modes (e.g. a Persuade landing page + an Operate app).
 
+### Golden palette
+
+A palette is derived from **one primary color** with the golden ratio: secondary and accent at the golden angle (137.5°) in OKLCH, neutrals on a φ-ratio scale, states, statuses, light and dark themes, 61.8 / 23.6 / 14.6 surface split, WCAG contrast checked by script. Single source: skill [`golden-palette`](skills/golden-palette/SKILL.md), called by `design-system`, `design-dna`, `taste`, `design-agent` and `team-dev`. The hue of the primary is never changed; only the lightness moves.
+
+### Page footer
+
+The footer is designed like the rest of the site: archetype derived from the surface mode, content taken from the real sitemap, project tokens and voice, integrated legal strip, careful rendering at 390 px. A copyright alone on a grey strip is not a finished footer. Single source: skill [`footer-design`](skills/footer-design/SKILL.md), called by `ux-designer`, `taste`, `design-agent`, `frontend-agent` and `team-dev`.
+
+### Golden proportions
+
+The geometry of a page follows the golden ratio and the Fibonacci sequence: spacing, radius and gutters in Fibonacci terms, type in ratio √φ, line height φ, containers 610 / 987 / 1597 px, columns 8 / 5 / 3, text-media split 61.8 / 38.2, section heights 61.8 / 100 / 161.8 svh. On a landing page (Persuade, Experience), the **golden spiral** composes the hero: large square for the media or the title, main CTA at the eye of the spiral, portrait rectangle on mobile. Single source: skill [`golden-layout`](skills/golden-layout/SKILL.md), called by `design-agent`, `ux-designer`, `design-system`, `taste`, `frontend-agent`, `scroll-pages` and `team-dev`. Colors stay with `golden-palette`; `antialgorithm` varies the start side and the content, never the ratios. Operate and Read keep the hard rules without the spiral.
+
+### Interface motion and layout shift
+
+An interface animation starts with the question "must it animate?": nothing above 100 times a day, nothing on a keyboard action. Otherwise it has a named purpose, uses `transform` and `opacity`, strong curves (`cubic-bezier(0.23, 1, 0.32, 1)`), stays under 300 ms and can be interrupted. `prefers-reduced-motion` and hover gating ship with the animation. Single source: skill [`ui-motion`](skills/ui-motion/SKILL.md) (build, review, choreograph, gestures), called by `design-agent`, `ux-designer`, `frontend-agent`, `mobile-agent`, `taste` and `team-dev`. Content that moves when the user did not ask for it (CLS) is handled with [`fix-layout-shift`](skills/fix-layout-shift/SKILL.md) before a screen is declared done. Recipes and catalogs are read in a local clone outside the repository.
+
+### Apple target
+
+For an iOS, iPadOS or macOS target (native, Flutter or React Native on iOS), or when an Apple style is requested, skill [`apple-design`](skills/apple-design/SKILL.md) reviews, improves or builds against the Human Interface Guidelines: five lenses, severity with page citation, specialized modes (Liquid Glass, Apple Pay, dark mode, onboarding). Called by `design-agent`, `ux-designer`, `frontend-agent`, `mobile-agent`, `taste` and `team-dev`. Arbitration: the Apple accessibility floors win. The brand color and the geometry of a web page stay with `golden-palette` and `golden-layout`. The own icon family stays the reference outside a native target. The text of the Apple pages is not under the MIT license: it is read in a local clone outside the repository and is never copied here or into the public mirrors.
+
+### Creative choices, scroll pages and short video
+
+Three skills run **inside `team-dev`, at the right sub-agent, before the default choice is fixed**:
+
+- [`antialgorithm`](skills/antialgorithm/SKILL.md) — as soon as a creative choice is left to the agent (style, composition, idea, mechanic, name, hook): `design-agent` (Phase 4b-0), `frontend-agent` (layout with no spec), `game-dev-agent` (3b-bis), `public-communications-agent`. Standing rules (`DESIGN.md`, `golden-palette`, `icon-design`, 3-element error messages) always win.
+- [`scroll-pages`](skills/scroll-pages/SKILL.md) — Persuade or Experience surfaces (landing, showcase, product page, hero): scroll moment and spec by `design-agent` (4b-0), code and checkpoint capture (desktop and phone) by `frontend-agent`. Never for Operate or Read.
+- [`short-video-studio`](skills/short-video-studio/SKILL.md) — short animation, short, Reel: `design-agent` (4i); picks the route (`animate`, `animate-lemo` or 3D story) and keeps a sourced script, sound, separate captions and the 8.5 review. Any spend (voice, paid service) waits for explicit approval.
+
 ### UI quality detector (Impeccable)
 
 In every frontend project, `frontend-agent` and `design-agent` offer to install the automatic
@@ -749,15 +800,14 @@ developer overrides).
 
 ## Icons — global convention for all projects
 
-Use the **Lucide** library (ISC license) for all icons, frontend and backend alike: `lucide-react`,
-`lucide-angular`, `lucide-static` (SVG), or the official package of the platform (Filament, Flutter).
+The project's own **icon family** is the reference, frontend and backend alike ([ADR 0084](docs/adr/0084-own-icon-family.md)). It is drawn, extended, and checked with the [`icon-design`](skills/icon-design/SKILL.md) skill. The skill is called while the design is built (`design-agent`, `ux-designer`, `design-system`, `frontend-agent`) to make the icons the screens need. A project without a family starts with its family rules and a Calibration specimen.
 
-- Never introduce Solar, Heroicons, Material Icons, or another library without explicit agreement.
-  Solar is dropped: its license is GPL-3.0, which does not allow distributing the code.
-- If no Lucide icon exists for a precise need, flag it and propose the closest Lucide alternative
-  before using something else.
+- **Lucide is a fallback**, not a standard: a Concept that is not drawn yet takes the closest Lucide icon (`lucide-react`, `lucide-angular`, `lucide-static`, or the official package of the platform: Filament, Flutter). Mark it "to draw" in the family Registry.
+- Never introduce Solar, Heroicons, Material Icons, or another library without explicit agreement. Solar is dropped: its license is GPL-3.0, which does not allow distributing the code ([ADR 0007](docs/adr/0007-solar-icons.md)).
+- A Glyph copied from a third-party library keeps its license and its attribution.
 
-**Animation (React only)** — Lucide icons are animated with the **Animate UI** mechanism (`IconWrapper`,
+
+**Animation (React only)** — until `shared/animated-icons` is migrated to the own family (plan in ADR 0084), Lucide icons are animated with the **Animate UI** mechanism (`IconWrapper`,
 `AnimateIcon`). A shared module (`shared/animated-icons`) supplies them: one file per icon, named
 `<LucideName>Icon` (`CircleCheckIcon`, `HouseIcon`...). It uses the animated version drawn by Animate UI when
 one exists. Otherwise it generates one with the identical Lucide drawing. In React, import the icons from that
@@ -820,15 +870,49 @@ Each application declares its level **during alignment**: **fully free** (can ca
 
 Each development that collects money (Stripe by default, or Mollie, PayPal, Adyen…) calls the `payments` skill ([`skills/payments`](skills/payments/SKILL.md), [ADR 0078](docs/adr/0078-payment-safeguards.md)) **without a request from the user**: agents `backend-agent`, `frontend-agent`, `mobile-agent`, `integration-agent` and skills `laravel-developer`, `dotnet-developer`, `react-developer`, `angular-developer`. **Never assume the provider**: ask with `AskUserQuestion` at development time.
 
-Five mandatory safeguards:
+Six mandatory safeguards:
 
 1. **Real confirmation** — a payment is successful only if the server confirmed it with the provider (signed webhook + object read again, amount/currency/reference compared). The return redirect or a simple notification is not enough.
 2. **Idempotency** — an operation runs only once: deterministic idempotency key on each financial call, webhooks deduplicated by `event.id` (`UNIQUE` constraint, same transaction as the effect), jobs that replay without a double effect.
 3. **Subscriptions** — the provider status controls the rights (one rights function, synchronized by webhooks and reconciliation). If the next payment fails: reminder, explicit grace period, then removal of paid access (data stays readable and exportable, ADR 0077).
 4. **Anti-fraud** — Stripe Radar (or equivalent module), 3D Secure, disputes suspend the rights.
 5. **Card testing** — rate limits (token bucket), anti-bot verified on the server, anomaly monitoring with an alert.
+6. **Cancellation and refund path** — online cancellation and order cancellation confirmed on the server by the provider status; data stays readable and exportable afterward.
 
-**Definition of "done"**: a payment flow is done only if each safeguard has an automated test in the provider test mode (forged webhook refused, browser return without confirmation has no effect, replayed event = one effect, unpaid = server refusal `upgrade_required`, limit reached = readable 429). A payment without one of the five safeguards = task not done.
+**Definition of "done"**: a payment flow is done only if each safeguard has an automated test in the provider test mode (forged webhook refused, browser return without confirmation has no effect, replayed event = one effect, unpaid = server refusal `upgrade_required`, limit reached = readable 429). A payment without one of the six safeguards = task not done.
+
+## Mandatory baseline — projects with user accounts
+
+Every project that registers users produces the six items below, **whatever happens** ([ADR 0083](docs/adr/0083-baseline-for-projects-with-user-accounts.md)). Skills and agents link to this section by its title. Do not copy the table elsewhere.
+
+| # | Requirement | Deliverable | Proof of "done" |
+| --- | --- | --- | --- |
+| 1 | Privacy policy | `legal/privacy-policy.md`, published and linked from the footer and the signup (`legal-pages`) | page reachable without login |
+| 2 | Deletion of own data | "My data" screen: delete the account and export; purge and anonymization of linked tables | automated test: after deletion, the personal data is gone |
+| 3 | Cancellation | online subscription cancellation (as easy as signup) and order cancellation before execution, if payments exist | automated server-side test (`payments` safeguard 6) |
+| 4 | Breach response plan | `legal/breach-response-plan.md`: detection, containment, authority notification within 72 h, information of persons, register | document present, contacts and roles filled in |
+| 5 | Accessibility | WCAG 2.1 AA on the touched screens | `accessibility-lead` audit reported |
+| 6 | Passwords | Argon2id or bcrypt through the framework hasher; never in clear text, never reversible, never logged | test: the column does not hold the typed password; no `md5`/`sha1`/reversible encryption |
+
+**Reduced baseline** (internal tool without accounts, pure API, MVP under two weeks): the privacy policy if personal data is processed, and hashing if passwords exist. An item that does not apply (for example cancellation without payments) is declared in the report. It is not omitted silently.
+
+**Definition of "done"**: a project with accounts that lacks one of the six items = task not done.
+
+## Mandatory authentication — projects with user accounts
+
+The sign-in system produces the seven items below ([ADR 0085](docs/adr/0085-mandatory-authentication.md)). Skills and agents link to this section by its title. Do not copy the table elsewhere.
+
+| # | Requirement | Rule | Proof of "done" |
+| --- | --- | --- | --- |
+| 1 | Confirmed email | One-time link with a short expiry. No access to account functions before confirmation. Resend is rate-limited | test: unconfirmed account refused on the server; replayed or expired link refused |
+| 2 | Leaked password | k-anonymity check (first 5 characters of the SHA-1) at sign-up and at password change. Trivial passwords refused. Service unreachable = explicit behavior (refuse or warn), never silent | test: a password known from leaks is refused |
+| 3 | Length and composition | 12 characters minimum, uppercase, lowercase, digit, and symbol. Maximum of at least 64. Paste allowed. Rules shown before typing | test: each rule has a refusal case and the message names the missing rule |
+| 4 | CAPTCHA | At sign-up. Token verified on the server. Script loaded on that page only and declared in the privacy policy. Accessible alternative (WCAG). Provider asked through `AskUserQuestion`, never assumed | test: sign-up without a valid token refused |
+| 5 | Automatic sign-out | 30 minutes of inactivity, 12 hours absolute, server-side invalidation. A sensitive action (password, email, payment) asks for the password again. The screen warns before expiry | test: expired session = redirect to sign-in; replayed token refused |
+| 6 | Restricted API keys | Browser key limited to the HTTP referrers of the project domain. Server key limited to IP addresses. Each key limited to the APIs it uses. A secret never goes in client code | review: no unrestricted key; test or capture of the provider console |
+| 7 | Fraud detection | Token-bucket rate limit on sign-up and sign-in, detection of credential stuffing, disposable addresses, and abnormal spikes, alert, temporary lock. Payment fraud: `payments` skill | test: N failures = readable 429, alert sent |
+
+The durations and the composition are the owner's defaults (ADR 0085). A project can tighten them. It never loosens them without a written decision. **Definition of "done"**: a project with accounts that lacks one of the seven items = task not done.
 
 ## Upfront Alignment — cross-cutting rule for all projects
 
@@ -1036,6 +1120,30 @@ A web delivery is only done when:
 
 A web app with no cookie consent management = an unfinished task.
 
+## Baseline technical SEO — permanent rule for all web projects
+
+Every delivered web page (frontend, SaaS, public site) ships eight items, **unless the project
+declares the artifact `backend`** (`seo: backend`, `sitemap: backend`... in `README.md` or
+`.env.example`): favicon, Open Graph, per-page title, per-page meta description, `alt` on every
+image that carries meaning, sitemap, real canonical URL, 301 redirect on every changed URL. Single
+source for generation and audit: skill [`seo-geo`](skills/seo-geo/SKILL.md), invoked by
+`frontend-agent` at Phase 0 of every `--build`.
+
+### Definition of "done" for baseline technical SEO
+
+A web delivery is only done when:
+
+1. **Favicon** present (`favicon.ico`/`.svg` + `apple-touch-icon`), referenced in `<head>`.
+2. **Open Graph** (`og:title`, `og:description`, `og:url`, `og:image`, `og:type`) on every shareable page.
+3. **Title** unique per page — never the same value copied across two routes.
+4. **Meta description** unique per page, 120-160 characters, summarizing that page's real content.
+5. **`alt`** on every informative image (never the file name); explicit `alt=""` on decorative images; `aria-label` on a text-less icon button.
+6. **Sitemap** (`sitemap.xml`) up to date with the real routes, unless delegated to the backend.
+7. **Canonical** pointing to the real production URL, never `localhost` or a preview, without sort/pagination/tracking parameters.
+8. **301 redirect** (never 302) on every migrated or renamed URL, and on `http→https`/non-www↔www per the chosen canonical domain.
+
+A page shipped without one of these eight items = an unfinished task.
+
 ## Product rules — interfaces and back-offices
 
 Eight rules apply to every delivery with an interface. **Their detail — completion checklists,
@@ -1053,6 +1161,7 @@ a screen, a form, a navigation, or a user action.
 | **Hick's Law** | [0068](docs/adr/0068-hicks-law-action-hierarchy.md) | One single primary action per screen, visually dominant; advanced options hidden by default; never two buttons of equal weight side by side |
 | **Legal pages & consent** | [0069](docs/adr/0069-legal-pages-multi-jurisdiction-eu.md) · [0070](docs/adr/0070-project-bootstrap-legal-compliance-section.md) | Privacy/Terms/Cookies/Refund published and editable (Filament if Laravel) from bootstrap; any form collecting non-essential data shows explicit, non-pre-checked consent; only necessary data is collected; the consent banner and forms meet WCAG 2.1 AA |
 | **Perceived performance** | [0071](docs/adr/0071-perceived-performance-responsiveness-confirmation.md) | A click reacts visually in under 100 ms; any long task (known as a % or not) shows its progress; an important successful step is explicitly confirmed; an error message explains without ever over-disclosing (technical or sensitive detail) |
+| **Direct manipulation** | [0086](docs/adr/0086-direct-manipulation-autosave-skeleton-inline-edit.md) | Autosave by default unless financial/legal criticality (stays explicit SaveMe); mandatory skeleton, never a generic spinner, for any content with a known shape; inline editing on direct click in data tables, unless complex cross-validation |
 
 These rules **don't apply** to internal tools with no interface, to APIs, or to validation MVPs
 under two weeks old.

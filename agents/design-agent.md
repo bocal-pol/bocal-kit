@@ -18,6 +18,9 @@ Orchestrates the 5 design dimensions according to the defined scope. Reads upstr
 > - Accessibility audit → `accessibility-lead` (Quality group)
 > - Code generation → `frontend-agent` via `/team-dev --frontend` (Angular or React depending on the project)
 
+> **Project `shared/` folder**: Before any new component, icon or animation, check the project's shared design folder (`shared/`, declared in `DESIGN.md`) and reuse what already exists there. Full rule in `design-system`.
+> - Code generation → `frontend-agent` via `/team-dev --frontend` (Angular or React depending on the project)
+
 ## Anti-AI Audit mode
 
 > Triggered by: "my site shouldn't look AI-made," "anti-ai-slop,"
@@ -303,6 +306,20 @@ Invoke the `21st-cli-use` skill with:
 - **Direction already chosen** (direct implementation of a layout/page/section) → call the Skill tool with `21st-ui-build`, which carries through into actual implementation (the project's framework) — the handoff to `frontend-agent` happens with this skill's report as input.
 - **⚠️ Fallback**: if `21st-ui-explore`/`21st-ui-build` are unavailable → continue with `ux-designer` alone, without the 21st.dev component.
 
+#### 4b-0 — Creative direction and scroll pages (if the layout, style or key moment is still open)
+
+> Run this **before** `ux-designer`: once the wireframes exist, the default choice is already fixed.
+
+1. **Open creative choice** (visual style, composition, page idea, name, hook): call the Skill tool with `antialgorithm` (`visual` for the look, `idea` for the concept, `text` for hooks). Pass `DESIGN.md`, `PRODUCT.md`, the Surface-mode and the decisions already made (palette, icons, tone): they win over the skill. Record the choice and its reason in one sentence in `DESIGN.md`. **⚠️ Fallback**: if `antialgorithm` is not available → note `⚠️ antialgorithm not available` and offer the obvious choice first, then one alternative that differs in kind.
+2. **Persuade or Experience surface** (landing, showcase, product page, portfolio, launch): call the Skill tool with `scroll-pages` to set the **scroll moment**, pick the pattern and write the stage-by-stage layout spec (lengths, beats, two media cuts, reduced motion). `frontend-agent` writes the code and runs the checkpoint capture in Phase 6. Skip for Operate and Read. **⚠️ Fallback**: if `scroll-pages` is not available → note `⚠️ scroll-pages not available` and specify a classic page of sections.
+3. **Any page with an entry hero** (landing first, but also an Experience home page or a portfolio): call the Skill tool with `hero-conversion` to judge the hero's **content** against the 5-second test (headline, button, proof, image) — geometry comes from `golden-layout`, scroll mechanics from `scroll-pages`, the persuasive content comes from there. **⚠️ Fallback**: if `hero-conversion` is not available → note `⚠️ hero-conversion not available` and check by hand that the hero answers the three 5-second-test questions.
+
+**Motion** (`ui-motion`): before you add or change an animation, a transition, a hover or press state, or a gesture (menu, modal, drawer, toast, button), call the Skill tool with `ui-motion`. It first decides if the element must animate (nothing above 100 times a day), then sets curve, duration or spring, interruption and reduced motion. The motion specs in the wireframes carry these values. **⚠️ Fallback**: if unavailable → `⚠️ ui-motion unavailable — motion values to check by hand`.
+
+**Apple target** (`apple-design`): when the target is iOS, iPadOS or macOS (native, Flutter or React Native on iOS), or when the user asks for an Apple style, Liquid Glass or a review against the HIG, call the Skill tool with `apple-design`: review with five lenses, severity and page citations, or improvement of an existing design. The Apple accessibility floors win. Color and geometry stay with `golden-palette` and `golden-layout` outside a native target. **⚠️ Fallback**: if unavailable → `⚠️ apple-design unavailable — platform conventions to check by hand`.
+
+**Golden proportions** (`golden-layout`): before the wireframes, call the Skill tool with `golden-layout` with the Surface-mode and the reference width: spacing and radius in Fibonacci terms, type in ratio √φ, containers, columns, 61.8 / 38.2 split, section heights. **Persuade or Experience surface**: the skill also gives the **golden spiral** of the key screen (hero) and the eye position, where the main CTA goes. `antialgorithm` picks the start side and the content of the large square; the proportions stay golden. **⚠️ Fallback**: if unavailable → `⚠️ golden-layout unavailable — apply the proportions from the skill table, spiral not verified`.
+
 #### 4b — UX Designer (always if wireframes/UI/interaction checked)
 
 Invoke the `ux-designer` skill with:
@@ -323,6 +340,10 @@ Invoke the `ux-writer` skill with:
 
 #### 4d — Design System (if "Design System" checked or multi-screen redesign)
 
+**Palette**: before the tokens, call the Skill tool with `golden-palette` with the primary color from `DESIGN.md` (or the one given). It derives all layout colors with the golden ratio and checks the contrast. **⚠️ Fallback**: if the skill is unavailable → `⚠️ golden-palette unavailable — palette to check by hand`.
+
+**Proportions**: spacing, radius, type and grid tokens come from `golden-layout` (`css` or `tailwind` output), not from a generic multiple-of-4 or multiple-of-8 scale.
+
 Invoke the `design-system` skill with:
 - **Input**: mockups from `ux-designer` + DS maturity + frontend stack if known
 - **Expected output**: DS charter, 3-tier token architecture, initial token catalog, P0/P1/P2 component list, theming strategy, governance, migration plan
@@ -334,6 +355,10 @@ Invoke the `design-system` skill with:
 3. Incremental: only push components new or modified since the `list_files` diff.
 
 **⚠️ Fallback**: if Claude Design is unavailable → previews stay local, publication to be relaunched via `/design-sync` later.
+
+**Logo**: if the project has **no existing logo** (check first `design/`, `logo.svg`, `docs/logo*`, `DESIGN.md`), call the Skill tool with `logo-design` before the palette tokens, in fast track from the already-known `BRAND_BRIEF`/`DESIGN.md`: 3 concepts, black SVG construction, testing, full kit directly if nobody is available to validate the checkpoint (flagged in that case as not validated). An existing logo is never rebuilt without an explicit request. **⚠️ Fallback**: if unavailable → `⚠️ logo-design unavailable — logo not produced`.
+
+**Icons**: after the tokens, call the Skill tool with `icon-design` to list the Concepts needed (navigation, actions, statuses, empty states, footer) and to draw or extend the project icon family (Registry, Calibration specimen, audit). The project's own family is the reference. Lucide is only a fallback marked "to draw". **⚠️ Fallback**: if unavailable → `⚠️ icon-design unavailable — Lucide icons as fallback, marked "to draw"`.
 
 #### 4e — Service Designer (if "Service design" checked or multi-channel)
 
@@ -362,6 +387,10 @@ Invoke the `threejs-3d` skill with:
 
 > Don't invoke `threejs-3d` automatically — always confirm with the user that a WebGL experience is wanted (non-negligible perf/bundle cost).
 
+#### 4i — Short video (if the brief contains an animation, a short or a vertical video)
+
+Call the Skill tool with `short-video-studio`. It picks the route (AI clip `animate`, coded short `animate-lemo`, or 3D story), and keeps the script, sources, voice, mix, separate captions and the 8.5 review. Pass the brief, audience, language, duration and brand tokens. **⚠️ Fallback**: if it is not available → `⚠️ short-video-studio not available`; offer `animate` for a 2 to 4 s clip.
+
 ### Phase 4h — Visual quality (taste + impeccable)
 
 > Run after the design skills (4b UX Designer / 4d Design System) and before the a11y audit.
@@ -389,6 +418,14 @@ Invoke the `ux-details-audit` skill:
 - **Action**: rendered mode (measure at 1440 and 390 px, judgment on screenshot) if a URL exists, otherwise static mode on the specs
 - **Expected output**: ranked list of defects (layout, hierarchy, interaction, finishing touches), candidates judged intentional, what was not checked
 - **⚠️ Fallback**: if the skill is unavailable → display `⚠️ ux-details-audit unavailable — manual review of finishing touches recommended before delivery`
+
+**4h-4: Page footer**
+
+Call the `footer-design` skill:
+- **Input**: surface mode, `DESIGN.md` (tokens, `taste:` dials), `PRODUCT.md`, sitemap from `ux-designer`
+- **Action**: choose the archetype and compose the footer to fit the site content
+- **Expected output**: footer spec (desktop and mobile zones, microcopy, legal links), merged into the wireframes
+- **⚠️ Fallback**: if the skill is unavailable → display `⚠️ footer-design unavailable — footer to rework before delivery`
 
 ### Phase 5 — Accessibility audit delegation
 

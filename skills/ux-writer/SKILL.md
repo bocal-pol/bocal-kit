@@ -28,6 +28,10 @@ If wireframes/specs from `ux-designer` + product context are provided:
 
 Otherwise: run the workflow starting from Phase 1.
 
+## Creative choices — `antialgorithm`
+
+For the **brand voice** and for welcome, hook or empty-state texts whose form is open, call the Skill tool with `antialgorithm` (`text`). Error messages (3 elements), standard labels and legal notices are out of scope. **⚠️ Fallback**: if `antialgorithm` is not available → note `⚠️ antialgorithm not available` and offer the obvious choice first, then one alternative that differs in kind.
+
 ## Workflow
 
 ### Phase 1 — Editorial context

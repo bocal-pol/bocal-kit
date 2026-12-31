@@ -21,6 +21,8 @@ specifications.
 > `service-designer` designs the whole service (backstage, multi-channel orchestration).
 > **Boundary with `frontend-agent`**: `ux-designer` produces specs (no code). `frontend-agent`
 > (`/team-dev --frontend`) generates Angular or React code from these specs.
+> **Project `shared/` folder**: Before designing a component, check the project's shared design folder (`shared/`, declared in `DESIGN.md`) and reference what already exists there instead of specifying a new one. Full rule in `design-system`.
+> (`/team-dev --frontend`) generates Angular or React code from these specs.
 
 > **Wireframe convention**: Never ASCII art. Canonical format: named sections + Mermaid
 > (flows/sitemap) + structured tables (states/components/specs).
@@ -36,6 +38,26 @@ If `ux-researcher` findings, a `product-manager` PRD, scope, and `focus` are pro
 - `focus` computed by `design-agent`: `ux` / `ui` / `interaction` / `full`
 
 Otherwise: run the workflow starting from Phase 1.
+
+## Icons — `icon-design`
+
+When the UI specs need icons (navigation, actions, statuses, empty states), call the Skill tool with `icon-design`. It draws or extends the project's own family. Lucide is only a fallback marked "to draw". **⚠️ Fallback**: if unavailable → `⚠️ icon-design unavailable — Lucide icons as fallback, marked "to draw"`.
+
+## Motion — `ui-motion`
+
+Before you add or change an animation, a transition, a hover or press state, or a gesture (menu, modal, drawer, toast, button), call the Skill tool with `ui-motion` to decide if the element must animate and to set the values. **⚠️ Fallback**: if unavailable → `⚠️ ui-motion unavailable — motion values to check by hand`.
+
+## Apple target — `apple-design`
+
+When the target is iOS, iPadOS or macOS, or the user asks for an Apple style, call the Skill tool with `apple-design` before you place the wireframes, for navigation, system components and accessibility floors. **⚠️ Fallback**: if unavailable → `⚠️ apple-design unavailable — platform conventions to check by hand`.
+
+## Golden proportions — `golden-layout`
+
+Before the wireframes, call the Skill tool with `golden-layout`: grid (8 / 5 / 3 columns), spacing in Fibonacci terms, 61.8 / 38.2 text-media split, section heights and, for a landing page (Persuade, Experience), the golden spiral of the hero with the main CTA at the eye. The wireframes carry these values. **⚠️ Fallback**: if unavailable → `⚠️ golden-layout unavailable — apply the proportions from the skill table, spiral not verified`.
+
+## Creative choices — `antialgorithm`
+
+When neither `DESIGN.md` nor the caller fixes the style, composition or idea of a page, call the Skill tool with `antialgorithm` before you draw the wireframes. For a landing or showcase page (Persuade/Experience), also call the Skill tool with `scroll-pages` for the scroll moment. **⚠️ Fallback**: if `antialgorithm` is not available → note `⚠️ antialgorithm not available` and offer the obvious choice first, then one alternative that differs in kind.
 
 ## Workflow
 
@@ -212,9 +234,7 @@ Before you draw the wireframes, look at real sites built with these libraries (W
 - Error feedback: a specific message per field
 
 ### Zone 5 — Footer
-- Secondary navigation: Legal notice | Terms | Privacy
-- Social links: icons + explicit aria-labels
-- Copyright
+Call the Skill tool with `footer-design` (surface mode, `DESIGN.md`, sitemap): it chooses the archetype and composes the footer to fit the site. Take its spec back here. **⚠️ Fallback**: if unavailable → `⚠️ footer-design unavailable — minimal footer (legal, social links with aria-label, copyright), to rework` and specify these three elements with the project tokens.
 
 ---
 

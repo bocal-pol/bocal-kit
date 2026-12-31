@@ -65,7 +65,7 @@ requests, vendor tools, reading protocol, worked examples, pitfalls) is in
 [`references/routing-table.md`](references/routing-table.md) — read it before any non-trivial
 dispatch rather than guessing.
 
-## The three additive categories
+## The four additive categories
 
 - **Disciplines** (cross-engine concepts): `ai-behavior-trees-utility-ai`, `audio-design`,
   `camera-systems`, `create-game-assets`, `dialogue-systems`, `game-ai`, `game-feel`,
@@ -75,6 +75,10 @@ dispatch rather than guessing.
   `roguelike`, `rpg`, `survival-crafting`, `tower-defense`, `visual-novel`.
 - **Workflows** (process / publishing, engine-independent): `game-docs`, `game-jam`,
   `itch-publish`, `prototype-fast`, `steam-publish`.
+- **Third-party libraries** (engine-agnostic C++ bricks, outside the native engine catalog -
+  section 3f below): `jolt-physics`, `effekseer`, `recast-navigation`, `material-maker`,
+  `ozz-animation`, `meshoptimizer`, `fastnoiselite`, `bgfx-rendering`. Loaded only when the need
+  goes beyond what the detected engine provides natively, or for a custom engine.
 
 Engine skills load **together with** a discipline or a genre, never alone for a concept request:
 "my jump feels mushy, add coyote time" loads the detected engine's movement skill **and**

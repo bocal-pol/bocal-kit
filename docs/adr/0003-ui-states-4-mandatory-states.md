@@ -3,6 +3,7 @@
 - **Status**: accepted — canonical ADR on the topic
 - **Date**: 2026-08-21
 - **Amended on**: 2026-09-17 — absorbs [ADR 0032](0032-4-mandatory-ui-states-superseded.md), which covered the same topic and is now marked superseded
+- **Amended on**: 2026-12-30 — the Loading state is refined by [ADR 0086](0086-direct-manipulation-autosave-skeleton-inline-edit.md): skeleton is mandatory (not a free choice with the spinner) once the content has a known shape
 
 ## Context
 
@@ -14,7 +15,7 @@ Every conditional render of asynchronous data must cover **4 states** in an inva
 
 | State | When | What to show |
 | --- | --- | --- |
-| **Loading** | Request in flight | Skeleton, spinner, or progress bar |
+| **Loading** | Request in flight | Skeleton if the content has a known shape (list, card, table, detail view); spinner or progress bar only for a one-off action with no associated content shape (ADR 0086) |
 | **Error** | Request failed | 3-part message (ADR 0005) + a retry action — never raw `error.message` |
 | **Empty** | Request succeeded, no data | Contextual message depending on the cause: `no-data` / `filtered` / `search` |
 | **Success** | Data available | Normal render, optionally with an entry transition |

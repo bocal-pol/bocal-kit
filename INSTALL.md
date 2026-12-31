@@ -308,6 +308,86 @@ ARCHIFY_UPDATE_CHECK_DISABLED=1 node ~/.claude/vendor/archify/archify/bin/archif
 
 ---
 
+## 4h. shorts-studio-skills — 3D story render engine (optional, MIT)
+
+Only the "3D story" path of the `short-video-studio` skill uses it. **The install scripts do not install it.** The skill works without it (method, sound, captions, review) and offers `animate` or `animate-lemo` if the engine is missing. Clone it, with your consent, when a 3D story starts. The download is a few tens of MB. It needs Node 20+, Python 3, ffmpeg and Remotion.
+
+```bash
+git clone --filter=blob:none https://github.com/bocal-pol/shorts-studio-skills ~/.claude/vendor/shorts-studio-skills
+git -C ~/.claude/vendor/shorts-studio-skills -c advice.detachedHead=false checkout -q 63b9d9f9f1d3b43b1cd6a882bb12efff76cc15ee
+```
+
+Details and rules: `skills/short-video-studio/references/upstream-engine.md`.
+
+---
+
+## 4i. apple-design-skill — Human Interface Guidelines pages (optional)
+
+The `apple-design` skill uses it. **The install scripts do not install it.** The skill works without it (method and the values of `references/tokens.md`), but its citations are then not checked against the page text. The clone holds the text of the Apple pages (**not free**: keep it on your machine, never copy it into this repository or into a public mirror) and MIT guides (Liquid Glass, code audit, cross-platform translation). Clone it with your consent, at first use. The skill reads its content and never runs it:
+
+```bash
+git clone --filter=blob:none https://github.com/bocal-pol/apple-design-skill ~/.claude/vendor/apple-design-skill
+git -C ~/.claude/vendor/apple-design-skill -c advice.detachedHead=false checkout -q 1a49b2289d23e34be196334786c8d176827586a5
+```
+
+---
+
+## 4j. skills-emilkowalski — Motion recipes and catalogs (optional, MIT)
+
+The `ui-motion` and `fix-layout-shift` skills use it. **The install scripts do not install it.** The skills work without it (the decision sequence and the values are in their `SKILL.md`), but the recipes (menu, modal, toast), the six ways to review motion and the catalog of shift causes are then not read. Clone it with your consent, at first use. The skills read its content and never run it:
+
+```bash
+git clone --filter=blob:none https://github.com/bocal-pol/skills-emilkowalski ~/.claude/vendor/skills-emilkowalski
+git -C ~/.claude/vendor/skills-emilkowalski -c advice.detachedHead=false checkout -q 3ee2f065beba5b627beba0217d79d17b9c2a8423
+```
+
+---
+
+## 4k. TokenEconomizer — Token cost control (Claude Code plugin, MIT)
+
+Plugin **installed by the scripts** (phase 4k): pinned clone into `~/.claude/vendor/TokenEconomizer`,
+then `claude plugin marketplace add`/`claude plugin install`. Once active (on the next Claude Code
+session), it acts automatically on **every** session of **every** project — no CLAUDE.md wiring
+needed: micro-skills (repo facts learned after three confirmed sessions, dropped on contradiction),
+pruning of unused tools (reversible via its own command), an anti-loop guard (redirection, never a
+forced stop of a turn). Its model calls (the fact proposer, the anti-loop judge) go through the
+current Claude session — no separate API key, no credential managed by the plugin. Its learnings
+stay local in `~/.tokeneconomizer`. Verify with `claude plugin list`; its first recommended setup
+(`/tokeneconomizer:status`, then once per machine `/tokeneconomizer:toolprune refresh-catalog`) is
+done manually in a Claude Code session, not by this script:
+
+```bash
+git clone https://github.com/bocal-pol/TokenEconomizer ~/.claude/vendor/TokenEconomizer
+git -C ~/.claude/vendor/TokenEconomizer -c advice.detachedHead=false checkout -q 7cdeb264383e9600445b1d86a6d5a4304a540ead
+claude plugin marketplace add ~/.claude/vendor/TokenEconomizer
+claude plugin install tokeneconomizer@tokeneconomizer
+```
+
+To raise the version: change the commit above, in `install.ps1` and `install.sh` (phase 4k).
+
+---
+
+## 4l. logo-design-skill — Logo design (optional, MIT)
+
+Used by the `logo-design` skill. **Not installed by the scripts**: the skill works without it for
+principles and red flags (text in its `SKILL.md`), but its Python scripts for SVG audit, test
+sheet, presentation board and export, as well as its library of 1400+ reference logos (study only,
+never traced — the clone's `TRADEMARKS.md`), are then unavailable. Unlike `apple-design-skill`/
+`skills-emilkowalski` (content read only), its scripts are **meant to be run** as part of the
+design process: get the agreement (`AskUserQuestion`, key `cli:logo-design-skill` in
+`.claude/mcp-choices.json`) before the very first run, not just before cloning. To clone with your
+agreement, on first use:
+
+```bash
+git clone --filter=blob:none https://github.com/bocal-pol/logo-design-skill ~/.claude/vendor/logo-design-skill
+git -C ~/.claude/vendor/logo-design-skill -c advice.detachedHead=false checkout -q 9e92d677c1c4b971c13f492d62d81a3de7d27442
+```
+
+PNG rendering: `python skills/logo-design/scripts/render_png.py --which` (from the clone's root)
+reports the available backends (Chrome headless is enough).
+
+---
+
 ## 5. Verify the installation
 
 ```bash

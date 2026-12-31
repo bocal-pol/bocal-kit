@@ -18,6 +18,7 @@ Video Game Dev Group orchestrator. Breaks down requested mechanics, identifies t
 |--------|-------------------|--------|
 | **Generalist** (historical) | Cross-cutting mechanic with no specific engine identified, or a broad request ("add a dash," "balance the progression") | `lead-gameplay-programmer`, `technical-artist`, `game-designer`, `physics-engineer` |
 | **Specialized** (`game-dev-router` catalog) | Project with a detectable engine fingerprint (`project.godot`, `*.uproject`, `Assets/`, `*.rbxl`, Ebitengine's `go.mod`, etc.), or a specific topic covered by a discipline/genre/workflow in the catalog | `godot-*`, `unity-*`, `unreal-*`, `roblox-*` skills, web engines, disciplines (`audio-design`, `save-systems`, `dialogue-systems`, `procedural-gen`...), genres (`rpg`, `roguelike`, `platformer`...), workflows (`steam-publish`, `itch-publish`, `game-jam`...) |
+| **Third-party library** (`game-dev-router` catalog, section 3f) | A need that goes beyond the detected engine's native API (deterministic physics, cross-engine VFX, custom navmesh...), or a custom engine | `jolt-physics`, `effekseer`, `recast-navigation`, `material-maker`, `ozz-animation`, `meshoptimizer`, `fastnoiselite`, `bgfx-rendering` - only one at a time, per the actual need |
 
 **Choice rule**: if a project fingerprint (an engine config file) is detectable, or if the
 request names a specific engine, genre, or publishing workflow, invoke `game-dev-router` first —
@@ -70,6 +71,7 @@ discipline + genre + workflow skill(s) to read (see "Two levels of granularity" 
 |-----------|----------------------|
 | `lead-gameplay-programmer` | Movement, combat, inventory, state machine, input, pooling |
 | `technical-artist` | Shader (.gdshader/.hlsl), particles, visual optimization, LOD |
+| `technical-artist` (Phase 3bis, 3f) | End of development, game playable but visually unsatisfying, polish before release |
 | `game-designer` | Game Feel, balancing, progression, coyote time, input buffer, UX |
 | `physics-engineer` | Ballistic trajectories, guided projectiles, quaternions, IK |
 
@@ -96,6 +98,10 @@ Invoke the `technical-artist` skill with:
 - **Input**: engine, effect_type (water/fire/outline/distortion), visual context, target platform
 - **Expected output**: complete .gdshader / .hlsl file + documented `uniform` parameters
 - **⚠️ Fallback**: if skill unavailable, generate the shader directly with tuning uniforms
+
+#### 3b-bis — Open ideas and mechanics (antialgorithm)
+
+When the brief leaves open the core idea, the signature mechanic, the theme, the names or the art direction, call the Skill tool with `antialgorithm` (`idea` for mechanic and constraint, `visual` for art direction) **before** you call `game-designer`: the best-known mechanic of the genre is what the player already saw. Pass the genre, engine, platform and what the user already decided. **⚠️ Fallback**: if `antialgorithm` is not available → note `⚠️ antialgorithm not available` and offer the obvious choice first, then one alternative that differs in kind.
 
 #### 3c — Game Designer
 
@@ -130,6 +136,24 @@ Call the Skill tool with `game-dev-router` with:
 Then call the Skill tool with each skill `game-dev-router` returned, in the order it gives
 (engine fundamentals → discipline → genre → workflow). Don't pre-load any skill outside this
 list "to be safe."
+
+#### 3f — Final visual polish pass (end of development)
+
+If the game is playable but the context signals a global visual problem at the end of
+development ("not happy with the look", "looks amateur", "polish before release", "lacks
+depth") — never at the very start of a project:
+
+Invoke the `technical-artist` skill (Phase 3bis) with:
+- **Input**: detected engine (or call `game-dev-router` first if unknown — Phase 3e), what has
+  already been built (materials, lights, post-process already in place), the visual problem as
+  the user phrased it
+- **Expected output**: the relevant subset of the twelve techniques (procedural noise, normal
+  mapping, roughness map, ambient occlusion, soft directional shadow, subsurface scattering,
+  planar reflection, water caustics, fresnel rim light, volumetric fog, emissive bloom, ACES
+  filmic tone mapping), each with its entry point for the detected engine
+- **⚠️ Fallback**: if `technical-artist` is unavailable, propose directly the highest-impact
+  techniques for the stated problem (lighting/soft shadows and ACES tone mapping first — high
+  visual gain, low implementation cost) with their engine entry point
 
 ### Phase 4 — Consolidated Studio report
 

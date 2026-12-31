@@ -175,6 +175,29 @@ note, sync the GDD; only on request or if a GDD already exists). Steamworks SDK 
 game's own code (achievements, overlay, lobbies) have no skill: point to the engine binding
 (GodotSteam, Steamworks.NET or Facepunch.Steamworks, Online Subsystem Steam) and say so.
 
+### 3f. Engine-agnostic third-party libraries
+
+A catalog of open-source C++ libraries, independent of any engine, used either alongside an
+established engine (Godot/Unity/Unreal) when its native API isn't enough, or as building blocks
+of a custom engine. Never loaded by default - only when the exact need goes beyond what the
+detected engine provides natively, or for a custom engine that has none of these bricks yet.
+
+| Need | Skill | Engine already covering it natively (don't double up without a reason) |
+|---|---|---|
+| Deterministic/multithreaded 3D physics engine | `jolt-physics` | Godot 4.4+ (`godot-jolt`, a candidate default); `physics-tuning`/`godot-physics`/`unity-physics` for tuning only |
+| Visually authored cross-engine VFX | `effekseer` | `unreal-niagara` (native Niagara), Godot GPUParticles, Unity VFX Graph |
+| Custom navmesh and pathfinding | `recast-navigation` | `unity-navmesh` (already built on it), native Unreal navigation, Godot's navigation server (not built on it) |
+| Procedural PBR textures and materials | `material-maker` | none - complements `technical-artist` Phase 3bis (supplies the maps the polish pass consumes) |
+| Low-level runtime skeletal animation | `ozz-animation` | `godot-animation`, `unity-animation` |
+| Mesh optimization, custom LOD | `meshoptimizer` | native glTF import settings (Godot/Unity/Unreal already use it under the hood) |
+| Procedural noise (Perlin/Simplex/Worley) | `fastnoiselite` | **native in Godot** (`FastNoiseLite`/`NoiseTexture2D` - it's the same library, don't re-import it) |
+| Low-level cross-platform rendering | `bgfx-rendering` | no established engine - reserved for a custom engine |
+
+**Custom engine on `bgfx`**: the other seven libraries naturally articulate around
+`bgfx-rendering` as the rendering base (`EffekseerRendererBGFX`, `ozz-animation` skinning
+consumed by bgfx, `meshoptimizer` preparing buffers before GPU upload). Load `bgfx-rendering`
+first in this case, then only the libraries the task needs - never all eight by default.
+
 ## 4. Official vendor tools
 
 Some engine vendors ship their own skills or editor connections. When the session already has

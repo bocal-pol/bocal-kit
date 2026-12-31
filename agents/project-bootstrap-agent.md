@@ -37,6 +37,16 @@ Invoke the `brand-brief` skill with PROJECT_CONTEXT. Store BRAND_BRIEF.
 Never generate an image automatically (propose, wait for validation).
 ⚠️ Fallback: if unavailable, produce the Brand Brief from memory.
 
+Phase 3b — Logo (mandatory baseline if no logo exists yet):
+Check first for an already existing logo (project design folder, `logo.svg`, `docs/logo*`,
+`DESIGN.md`). If one exists, skip straight to Phase 4 without rebuilding it. Otherwise, invoke the
+`logo-design` skill with BRAND_BRIEF as input, in fast track (brief already known, no new
+questions): 3 concepts, black SVG construction, testing, then the full kit directly if nobody is
+available to validate the checkpoint — flagged in that case as not validated. Store LOGO (path to
+the final SVG and exported variants).
+⚠️ Fallback: if unavailable, note `⚠️ logo-design not available — logo not produced` and continue
+without blocking the following phases.
+
 Phase 4 — Data Dictionary:
 Invoke the `data-dictionary` skill with APP_SPEC as input (entities follow from the scope).
 Systematic PII flagging. Store DATA_DICTIONARY.
@@ -58,8 +68,11 @@ Invoke the `integrations-catalog` skill with APP_SPEC as input.
 No secrets in the catalog. Store INTEGRATIONS.
 ⚠️ Fallback: if unavailable, produce the catalog from memory.
 
-Phase 6b — Legal and accessibility compliance (conditional):
-If APP_SPEC or DATA_DICTIONARY indicates external forms, payment, or external users with personal
+Authentication (mandatory as soon as accounts exist): add to the Feature Backlog the seven items of the section "Mandatory authentication — projects with user accounts" of `CLAUDE.md` (ADR 0085): confirmed email, leaked-password check, 12 characters with composition, CAPTCHA, automatic sign-out, restricted API keys, fraud detection.
+
+Phase 6b — Legal and accessibility compliance (Mandatory baseline as soon as accounts exist):
+If APP_SPEC plans user accounts, this phase is **mandatory** (section "Mandatory baseline" of CLAUDE.md, ADR 0083): add to the Feature Backlog the privacy policy, data deletion, cancellation (if payments exist), breach response plan, accessibility and password hashing; add an "erasable / anonymizable" column to the Data Dictionary.
+Otherwise, if APP_SPEC or DATA_DICTIONARY indicates external forms, payment, or external users with personal
 data collection: if `.claude/country.md` doesn't exist yet, ask for the jurisdiction in one
 question (ISO country code, or `EU`/`WORLD`) and write it there — a convention shared with
 `legal-pages`/`dpo-toolkit`, never to be asked again on this project. Invoke `compliance-officer`
@@ -68,7 +81,7 @@ question (ISO country code, or `EU`/`WORLD`) and write it there — a convention
 a consent banner. If the data collected looks sensitive, large-scale, or involves profiling/
 systematic monitoring, also invoke `dpo-toolkit` for a draft processing register (and a DPIA if
 the necessity test triggers one). Store LEGAL_COMPLIANCE.
-If the project is an internal tool with no public exposure and no external personal data: silent
+If the project is an internal tool with no accounts, no public exposure and no external personal data: silent
 skip, note `⏭️ Legal section not produced — internal tool with no public exposure (Phase 6b)`.
 ⚠️ Fallback: if `compliance-officer`, `legal-pages` or `dpo-toolkit` is unavailable, note the gap
 and continue without blocking the following phases — these are bootstrap drafts, not a blocking
@@ -84,6 +97,7 @@ Write to the `intake/` folder at the root of the current project:
 
 - intake/app-spec.md         ← APP_SPEC
 - intake/brand-brief.md      ← BRAND_BRIEF
+- intake/logo/               ← LOGO (if produced in Phase 3b)
 - intake/data-dictionary.md  ← DATA_DICTIONARY
 - intake/feature-backlog.md  ← FEATURE_BACKLOG
 - intake/integrations.md     ← INTEGRATIONS

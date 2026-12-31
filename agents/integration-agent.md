@@ -65,7 +65,9 @@ Invoke `integration-developer` with source/target systems + appropriate focus.
 **Input**: systems to connect + protocol + volume + reliability constraint
 **Expected output**: resilient connector (circuit breaker + retry) + OpenAPI schema if REST + Camel/Kafka config if applicable + idempotency policy
 
-**Payment**: if the flow connects a payment provider (Stripe, Mollie, PayPal…) or handles a payment webhook, also call the Skill tool with `payments` (server confirmation, idempotency, subscriptions ↔ rights, anti-fraud, card testing). Rule: ADR 0078.
+
+
+**SMS**: if the flow connects an SMS-sending provider (Twilio, Vonage, a local aggregator — never presumed, ask through `AskUserQuestion`), check the required consent on the `legal-pages` side ("SMS consent" section) before any marketing send, and that `STOP` is handled server-side.**Payment**: if the flow connects a payment provider (Stripe, Mollie, PayPal…) or handles a payment webhook, also call the Skill tool with `payments` (server confirmation, idempotency, subscriptions ↔ rights, anti-fraud, card testing). Rule: ADR 0078.
 
 ⚠️ Fallback: if `integration-developer` is unavailable, note it in the report.
 

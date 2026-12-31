@@ -16,6 +16,11 @@
 
 ## Entries
 
+### 2026-12-30 — A popular third-party repository is not a demonstrated benefit
+
+- **Context**: evaluation of a popular third-party fork (a CLI tool, tens of thousands of stars, depends on an extra runtime, several skills plus hooks it auto-registers in `settings.json`) proposed for integration. Total overlap with what was already in place: the destructive-command guard (`pre-tool-use.sh`), a review skill (`code-review`, `themis-agent`, `cerbere-agent`), a ship skill (`ship-chain` + `pr-gate.sh`), planning skills (`cadrage`, `sdd-specify`), a benchmark skill (`perf-tester`). The project's own published evals say "no benefit shown" or "unclear" for most of those skills compared with a plain model call, and two of its skills had already been removed by its own maintainers for lack of measured benefit.
+- **Lesson**: before proposing to integrate a third-party tool — even a popular, well-rated one — check overlap with skills/agents already in place first, then look for the project's own benefit numbers. A high star or fork count is not proof of effectiveness, and a project honest enough to publish its own failures (removed skills, "no benefit") gives exactly what's needed to decide without installing it. Decision: not integrated — an extra runtime dependency, auto-registered hooks and telemetry judged too costly for an unproven gain over what already exists here.
+
 ### 2026-11-24 — A named Docker volume can show inconsistent views between two consecutive `docker exec` calls
 
 - **Context**: on a backend service whose code lives in a named volume (not a bind mount), writing a test file with `docker exec -i ... tee` and reading it back with `docker exec ... ls`, `find` or `php -r 'file_exists(...)'` gave results that changed from one call to the next, with no action in between. Sometimes the file was present, sometimes absent, sometimes another file took its place. `ls` and `php` in the **same** `docker exec` agreed with each other but disagreed with the next call. `MSYS_NO_PATHCONV=1` was already set, so this was not the usual Git Bash path trap. A `docker restart` fixed only half of it: the view became stable, but the missing file stayed missing after a new write, and writes through `docker exec ... tee` did not persist reliably between two separate calls.

@@ -25,6 +25,15 @@ Based on bocal-pol/taste-skill (a fork of Leonxlnx/taste-skill).
 If the dials and target style are provided (from `DESIGN.md`), skip Phase 1 and apply directly at
 Phase 2.
 
+> **Creative choices**: picking the style among the 50 is an open choice. If the user named none, call the Skill tool with `antialgorithm` before you keep the most common style. For a scrolling page (Persuade/Experience), set the *Motion Intensity* dial with `scroll-pages` (one loop, reduced motion respected).
+> **Hero converts**: on a landing page or a home page, the chosen style must never erase the hero's 5-second test — call the Skill tool with `hero-conversion` to check that the headline, button, proof and image stay legible once the style is applied.
+
+> **Motion**: the Motion Intensity dial sets the global intensity. The values (curves, durations, springs, interruption, reduced motion) come from `ui-motion`. Call the Skill tool with `ui-motion` before you tune the animations. **⚠️ Fallback**: if unavailable → `⚠️ ui-motion unavailable — motion values to check by hand`.
+
+> **Apple target**: an "Apple", "iOS" or "Liquid Glass" style is not one of the 50 to pick lightly. Call the Skill tool with `apple-design` for the platform conventions and the rule "glass only on the functional layer". **⚠️ Fallback**: if unavailable → `⚠️ apple-design unavailable — platform conventions to check by hand`.
+
+> **Proportions**: the chosen style sets the dials. The page proportions (spacing in Fibonacci terms, type in ratio √φ, golden split, hero spiral on a landing page) come from `golden-layout`. Call the Skill tool with `golden-layout` before you set the density. **⚠️ Fallback**: if unavailable → `⚠️ golden-layout unavailable — apply the proportions from the skill table, spiral not verified`.
+
 ## The 3 dials
 
 ### Design Variance (1–10)
@@ -176,6 +185,10 @@ box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
 
 For other styles: apply the style's characteristic patterns (textures, palettes, associated
 typography).
+
+**Palette**: from the primary color of the chosen style, call the Skill tool with `golden-palette` to get the other colors (golden angle, neutrals on a φ scale, 61.8 / 23.6 / 14.6 split) instead of picking them one by one. **⚠️ Fallback**: if unavailable → compose the palette by hand and check the contrast.
+
+**Page footer**: the chosen style applies to the footer too. Call the Skill tool with `footer-design` and pass it the style and the three dials; do not leave the footer in default neutral grey. **⚠️ Fallback**: if unavailable → apply the style tokens to the footer by hand and note it.
 
 ### Phase 5 — Anti-slop verification (via impeccable)
 

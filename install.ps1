@@ -16,6 +16,7 @@
       Phase 4e  - agent-desktop (desktop app driving CLI; installed only with -WithAgentDesktop)
       Phase 4f  - SkillSpector (security scanner for skills/agents/MCP; via uv, pinned version)
       Phase 4g  - archify (pinned clone in ~/.claude/vendor; code map, cycles, diagrams)
+      Phase 4k  - TokenEconomizer (pinned clone in ~/.claude/vendor; token cost control plugin)
       Phase 5   — Headroom (token usage reduction)
       Phase 5b  — brag (FFmpeg + Hyperframes check for the launch video)
       Phase 6   — Final check and summary
@@ -731,6 +732,41 @@ if (-not $gitExe -or -not $nodeExe) {
         $env:ARCHIFY_UPDATE_CHECK_DISABLED = '1'; $env:ARCHIFY_UPDATE_NOTICE_DISABLED = '1'
         & $nodeExe $archifyCli doctor | Select-Object -Last 1
         if ($LASTEXITCODE -ne 0) { Write-Step WARN 'archify doctor reports a problem (see above).' }
+    }
+}
+
+# ----------------------------------------------- Phase 4k — TokenEconomizer (§4k)
+Write-Host ''
+Write-Host '--- Phase 4k: TokenEconomizer (token cost control, Claude Code plugin) ---' -ForegroundColor Magenta
+# Third-party plugin cloned at the pinned commit into ~/.claude/vendor (gitignored) — the plugin runs
+# from this clone, never copied into the repository. Acts automatically on every session once
+# installed: no CLAUDE.md wiring. To raise the version: change $teCommit here and in install.sh.
+$teRepo   = 'https://github.com/bocal-pol/TokenEconomizer'
+$teCommit = '7cdeb264383e9600445b1d86a6d5a4304a540ead'
+$teDir    = Join-Path $env:USERPROFILE '.claude\vendor\TokenEconomizer'
+$gitExe = Get-NativeCommand 'git'
+if (-not $gitExe) {
+    Write-Step WARN 'git missing — TokenEconomizer skipped.'
+    Add-Result 'TokenEconomizer' 'skipped' 'git missing'
+} else {
+    $current = $null
+    if (Test-Path (Join-Path $teDir '.git')) { $current = (& $gitExe -C $teDir rev-parse HEAD 2>$null) }
+    if ($current -ne $teCommit) {
+        if (-not (Test-Path (Join-Path $teDir '.git'))) {
+            Write-Step INSTALL 'Cloning TokenEconomizer...'
+            New-Item -ItemType Directory -Force -Path (Split-Path $teDir) | Out-Null
+            & $gitExe clone $teRepo $teDir
+        } else {
+            Write-Step INSTALL "Pinning TokenEconomizer to commit ($($teCommit.Substring(0, 7)))..."
+            & $gitExe -C $teDir fetch origin
+        }
+        if ($LASTEXITCODE -eq 0) { & $gitExe -C $teDir -c advice.detachedHead=false checkout -q $teCommit }
+    }
+    if (Test-Path (Join-Path $teDir '.git')) {
+        Add-ClaudePlugin -Label 'TokenEconomizer' -Marketplace $teDir -Plugin 'tokeneconomizer@tokeneconomizer'
+    } else {
+        Write-Step FAIL 'Cloning TokenEconomizer failed (network or GitHub access).'
+        Add-Result 'TokenEconomizer' 'failed' 'git clone'
     }
 }
 

@@ -1,6 +1,12 @@
 {
   "checks": [
     "bash tests/test-pr-gate.sh",
-    "node --test skills/code-cycles/scripts/test/code-cycles.test.mjs"
+    "node --test skills/code-cycles/scripts/test/code-cycles.test.mjs",
+    "node --test skills/golden-palette/scripts/test/golden-palette.test.mjs",
+    "node --test skills/icon-design/scripts/test/icon-tool.test.mjs",
+    "node --test skills/icon-design/evals/test/grade.test.mjs",
+    "node --test skills/antialgorithm/scripts/test/antialgorithm.test.mjs",
+    "node --test skills/scroll-pages/scripts/test/scrollshot.test.mjs",
+    "node --test skills/golden-layout/scripts/test/golden-layout.test.mjs"
   ]
 }

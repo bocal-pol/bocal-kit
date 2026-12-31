@@ -14,6 +14,7 @@
 #   Phase 4c  — Codex (@openai/codex CLI, native — no WSL on Linux/macOS)
 #   Phase 4d  — modern-web-guidance (Google Chrome CLI through npx; Node 22+ check, nothing to install)
 #   Phase 4g  — archify (pinned clone in ~/.claude/vendor; code map, cycles, diagrams)
+#   Phase 4k  — TokenEconomizer (pinned clone in ~/.claude/vendor; token cost control plugin)
 #   Phase 5   — Headroom (token usage reduction)
 #   Phase 5b  — brag (FFmpeg + Hyperframes check for the launch video)
 #   Phase 6   — Final check and summary
@@ -549,6 +550,61 @@ else
         node "$ARCHIFY_DIR/archify/bin/archify.mjs" doctor | tail -1 \
         || write_step WARN 'archify doctor reports a problem.'
     fi
+  fi
+fi
+
+# ----------------------------------------------- Phase 4k — TokenEconomizer (§4k)
+echo ''
+echo '--- Phase 4k: TokenEconomizer (token cost control, Claude Code plugin) ---'
+# Third-party plugin cloned at the pinned commit into ~/.claude/vendor (gitignored) — the plugin runs
+# from this clone, never copied into the repository. Acts automatically on every session once
+# installed: no CLAUDE.md wiring. To raise the version: change TE_COMMIT here and in install.ps1.
+TE_REPO='https://github.com/bocal-pol/TokenEconomizer'
+TE_COMMIT='7cdeb264383e9600445b1d86a6d5a4304a540ead'
+TE_DIR="$HOME/.claude/vendor/TokenEconomizer"
+if ! command_exists git; then
+  write_step WARN 'git missing — TokenEconomizer skipped.'
+  add_result 'TokenEconomizer' 'skipped' 'git missing'
+else
+  current=''
+  [[ -d "$TE_DIR/.git" ]] && current=$(git -C "$TE_DIR" rev-parse HEAD 2>/dev/null)
+  if [[ "$current" != "$TE_COMMIT" ]]; then
+    if [[ ! -d "$TE_DIR/.git" ]]; then
+      write_step INSTALL 'Cloning TokenEconomizer...'
+      mkdir -p "$(dirname "$TE_DIR")"
+      git clone "$TE_REPO" "$TE_DIR"
+    else
+      write_step INSTALL "Pinning TokenEconomizer to commit (${TE_COMMIT:0:7})..."
+      git -C "$TE_DIR" fetch origin
+    fi
+    [[ -d "$TE_DIR/.git" ]] && git -C "$TE_DIR" -c advice.detachedHead=false checkout -q "$TE_COMMIT"
+  fi
+  if [[ -d "$TE_DIR/.git" ]]; then
+    if ! command_exists claude; then
+      write_step FAIL 'Claude Code CLI unavailable — TokenEconomizer skipped.'
+      add_result 'TokenEconomizer' 'skipped' 'claude CLI missing'
+    elif claude plugin list 2>/dev/null | grep -qE '(^|[[:space:]])tokeneconomizer@tokeneconomizer([[:space:]]|$)'; then
+      write_step SKIP 'TokenEconomizer plugin already installed.'
+      add_result 'TokenEconomizer' 'already present'
+    else
+      write_step INSTALL "Adding the TokenEconomizer marketplace ($TE_DIR)..."
+      if claude plugin marketplace add "$TE_DIR"; then
+        write_step INSTALL 'Installing the TokenEconomizer plugin...'
+        if claude plugin install tokeneconomizer@tokeneconomizer; then
+          write_step OK 'TokenEconomizer installed (active on the next Claude Code session).'
+          add_result 'TokenEconomizer' 'installed'
+        else
+          write_step FAIL 'claude plugin install tokeneconomizer@tokeneconomizer failed.'
+          add_result 'TokenEconomizer' 'failed' 'plugin install'
+        fi
+      else
+        write_step FAIL 'claude plugin marketplace add failed.'
+        add_result 'TokenEconomizer' 'failed' 'marketplace add'
+      fi
+    fi
+  else
+    write_step FAIL 'Cloning TokenEconomizer failed (network or GitHub access).'
+    add_result 'TokenEconomizer' 'failed' 'git clone'
   fi
 fi
 

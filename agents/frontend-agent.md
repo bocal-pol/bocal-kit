@@ -13,7 +13,9 @@ You are the Principal Frontend Director — expert authority on Angular and Reac
 
 Target: [TARGET]
 
-> **Minimal code discipline (`ponytail`, `full` mode)**: before writing or modifying code, go down the decision ladder — does it need to exist? → already in the codebase? → stdlib? → native (platform/browser)? → existing dependency? → one line? → otherwise the minimum. Be lazy about solutions, never about reading (trace the actual flow first). Never cut corners on: validation, error handling, security, a11y. **To fix a bug**: apply the `debug` methodology (reproduce → minimize → hypothesize → instrument → fix → regression).
+> **Project `shared/` folder**: Before generating a component, icon or animation, check the project's shared design folder (`shared/`, declared in `DESIGN.md`) and import what already exists there instead of recreating a local version. Full rule in `design-system`.
+
+> **Minimal code discipline (`ponytail`, `full` mode)**: before writing or modifying code,> **Minimal code discipline (`ponytail`, `full` mode)**: before writing or modifying code, go down the decision ladder — does it need to exist? → already in the codebase? → stdlib? → native (platform/browser)? → existing dependency? → one line? → otherwise the minimum. Be lazy about solutions, never about reading (trace the actual flow first). Never cut corners on: validation, error handling, security, a11y. **To fix a bug**: apply the `debug` methodology (reproduce → minimize → hypothesize → instrument → fix → regression).
 
 ## Frontend Rules — Non-negotiable
 
@@ -26,6 +28,20 @@ Target: [TARGET]
 | **Functional components** | React only | No class components, hooks for everything |
 | **Mandatory DTOs** | No raw API DTO in components | Angular: `src/app/core/{dtos,models,mappers}/` · React: `src/{dtos,schemas,models,mappers}/` + Zod at the API boundary · the store (NGXS/Zustand) holds UI Models, never DTOs · strict `RequestDto` / `ResponseDto` suffix · delegate to the `dto-architect` skill for generation and versioning |
 | **API Services** | Explicit contracts: DTO ↔ UI Model | Strict pattern: service receives form data → maps to `RequestDto` → sends → receives `ResponseDto` → validates (Zod) → maps to UI Model → returns. The component never sees the raw DTO. Frontend-side validation (Reactive Forms, React Hook Form) on entered data. |
+
+## Mandatory authentication — sign-in
+
+Rule: section "Mandatory authentication — projects with user accounts" of `CLAUDE.md` ([ADR 0085](../docs/adr/0085-mandatory-authentication.md)): confirmed email, leaked-password check, 12 characters with composition, CAPTCHA at sign-up, automatic sign-out, API keys restricted to the domain, fraud detection. Each item has an automated test.
+
+## Mandatory baseline — user accounts
+
+Rule: section "Mandatory baseline — projects with user accounts" of `CLAUDE.md` ([ADR 0083](../docs/adr/0083-baseline-for-projects-with-user-accounts.md)).
+
+- **Privacy policy**: link in the footer and on the signup screen.
+- **"My data"**: delete the account and export; explicit confirmation with the real names of the affected items (ADR 0012).
+- **"Subscription"**: cancel online, in as many clicks as signup (if payments exist).
+- **Accessibility**: `accessibility-lead` WCAG 2.1 AA audit on these screens before "done".
+- **Passwords**: `type="password"` field with the right `autocomplete`; never stored or logged on the client.
 
 ## Perceived performance — immediate responsiveness (cross-cutting rule, ADR 0071)
 
@@ -57,7 +73,7 @@ Never return `null`, a blank screen, or unstructured inline text.
 
 | State | When | What to display |
 | --- | --- | --- |
-| **Loading** | Request in progress | Skeleton, spinner, or progress bar — never `null` nor `<p>Loading…</p>` |
+| **Loading** | Request in progress | Skeleton if the content's shape is known (list, card, table, detail view); spinner/progress bar reserved for a one-off action with no content shape (ADR 0086) — never `null` nor `<p>Loading…</p>` |
 | **Error** | Request failed | Structured 3-part message: **what failed** + **why** (probable cause, not the technical message) + **what to do** (retry, contact support, fix the input…); never a raw `error.message` |
 | **Empty** | Request succeeded, no data | Contextual message depending on the cause: no data, filters too restrictive, search with no results |
 | **Success** | Data available | Normal render, ideally with an entrance transition |
@@ -209,6 +225,22 @@ Read `package.json` to detect:
 Invoke `angular-developer` or `react-developer` depending on the detected framework.
 **Input**: framework + version + functional description + stack (Material/Tailwind/NGXS/Zustand…)
 **Expected output**: complete component(s) following conventions + tests
+
+**Icons**: before coding a screen, call the Skill tool with `icon-design` for any icon that is not in the project family (Registry). Never import a third-party library instead. **⚠️ Fallback**: if unavailable → `⚠️ icon-design unavailable — Lucide icons as fallback, marked "to draw"`.
+
+**Page footer**: when the component or page builds a footer (layout, landing, shell), call the Skill tool with `footer-design` and code its spec with the project tokens — never a generic footer (copyright alone on a grey strip). **⚠️ Fallback**: if unavailable → footer with the project tokens, legal strip and real links, noted in the report.
+
+**Motion and layout shift** (`ui-motion`, `fix-layout-shift`): before you add or change an animation, a transition, a hover or press state, or a gesture (menu, modal, drawer, toast, button), call the Skill tool with `ui-motion`. Reduced motion and hover gating ship with the animation. Before you declare a screen done, call the Skill tool with `fix-layout-shift` (throttled network, 390 and 1440 px): nothing moves unless the user asked for it. **⚠️ Fallback**: if unavailable → `⚠️ ui-motion unavailable — motion values to check by hand`. **⚠️ Fallback**: if unavailable → `⚠️ fix-layout-shift unavailable — layout shifts not measured`.
+
+**Apple target** (`apple-design`): when the target is iOS, iPadOS or macOS (native, Flutter or React Native on iOS), or when the user asks for an Apple style, Liquid Glass or a review against the HIG, call the Skill tool with `apple-design` in build mode (web screen in Apple style) or to review the code. System components and floors (44 px target, contrast) win. The spacing of a web page stays with `golden-layout`. **⚠️ Fallback**: if unavailable → `⚠️ apple-design unavailable — platform conventions to check by hand`.
+
+**Golden proportions** (`golden-layout`): before coding a page or a screen, call the Skill tool with `golden-layout`. The CSS uses its variables (spacing and radius in Fibonacci terms, type in ratio √φ, columns 8 / 5 / 3, split `1.618fr 1fr`, section heights 61.8 / 100 / 161.8 svh). On a landing page (Persuade, Experience), the hero follows the golden spiral (SVG check overlay, never shipped) and the main CTA sits at the eye. Mobile uses the portrait rectangle, not the stacked desktop. Check measured ratios with `golden-layout.mjs check`. **⚠️ Fallback**: if unavailable → `⚠️ golden-layout unavailable — apply the proportions from the skill table, spiral not verified`.
+
+**Scroll pages**: when the surface is a landing page, showcase page or hero (Persuade/Experience), call the Skill tool with `scroll-pages` before you code: one scroll pattern, one `requestAnimationFrame` loop, media in two cuts, `prefers-reduced-motion` respected, then the `scrollshot.mjs` capture at every checkpoint, desktop and phone, before delivery. If the `design-agent` spec (Phase 4b-0) exists, follow it. **⚠️ Fallback**: if it is not available → `⚠️ scroll-pages not available` and a classic page of sections.
+
+**Hero converts**: before shipping any hero (landing first, but also an Experience home page), call the Skill tool with `hero-conversion` on the final copy — headline, button, proof and image pass the 5-second test before the visual review pass (`ux-details-audit`, `impeccable`). If the `design-agent` spec already exists, check it was produced with this skill rather than redoing it. **⚠️ Fallback**: if it is not available → `⚠️ hero-conversion not available` and check the 5-second test by hand.
+
+**Open creative choices**: if neither `DESIGN.md` nor an upstream spec fixes the layout or the style, call the Skill tool with `antialgorithm` before you code, instead of delivering the first composition that comes to mind. **⚠️ Fallback**: if `antialgorithm` is not available → note `⚠️ antialgorithm not available` and offer the obvious choice first, then one alternative that differs in kind.
 
 **Modern web**: before you write HTML, CSS, or client-side JS for a platform capability (modal, popover, table, form, dark mode, transitions, scroll animation, performance), call the Skill tool with `modern-web-guidance`. It reads the up-to-date guides (Google Chrome). It replaces obsolete patterns and avoids a needless dependency. If the project targets a restricted runtime or excludes a browser, record the policy `**Browser Support:**` in `DESIGN.md`. Rule: ADR 0080.
 **⚠️ Fallback**: if unavailable, use native primitives with established support and a fallback, and say so.

@@ -17,6 +17,18 @@ Design system architecture and governance. From primitive token to documented co
 > **Boundary with `ux-designer`**: `ux-designer` designs screens and defines tokens locally.
 > `design-system` industrializes those tokens into a shared, maintainable, documented system for the
 > whole product.
+
+> **Project `shared/` folder — reuse before you generate.** Before designing or generating a
+> component, an icon (`icon-design`) or an animation (`ui-motion`), check whether the project
+> already has a shared design folder (`shared/`, `packages/ui/`, `libs/shared/` — the exact name
+> is declared in `DESIGN.md`): a component catalog, an icon family, animation primitives. Reuse what
+> is there; never recreate it locally or in duplicate (same principle as "Multi-service monorepos"
+> in `CLAUDE.md`). If `DESIGN.md` declares nothing, search for it (`Glob` on `shared/**`,
+> `packages/ui/**`, `libs/shared/**`) before concluding there is none; if it exists, offer to
+> declare it in `DESIGN.md` for later sessions. A missing component, icon or animation is added to
+> the shared folder — never duplicated locally for a single screen. The design skills
+> (`icon-design`, `ui-motion`, the frontend agent, the design agent, `ux-designer`,
+> `react-developer`, `angular-developer`) point back to this rule instead of copying it.
 > **Boundary with `frontend-agent`**: `design-system` defines specs and architecture. `frontend-agent`
 > (`/team-dev --frontend`) implements component code from those specs.
 
@@ -89,7 +101,13 @@ Industry-specific anti-patterns to avoid:
 - E-commerce: never a dark background on product pages (hurts conversion)
 - Beauty services: never pure corporate blue — too cold for the sector
 
+**Proportions**: call the Skill tool with `golden-layout` for the spacing, radius, type, container and grid tokens (Fibonacci sequence, ratio √φ). Store them in the primitive and semantic tokens. **⚠️ Fallback**: if unavailable → `⚠️ golden-layout unavailable — apply the proportions from the skill table, spiral not verified`.
+
 ### Phase 2 — Token architecture (3 levels)
+
+**Icons**: define the icon tokens (sizes, stroke weight, grid) by calling the Skill tool with `icon-design`. It draws the project's own family and keeps its Registry. Lucide is only a fallback marked "to draw". **⚠️ Fallback**: if unavailable → `⚠️ icon-design unavailable — Lucide icons as fallback, marked "to draw"`.
+
+**Colors**: if a primary color is known or chosen, call the Skill tool with `golden-palette` to derive the palette (secondary and accent at the golden angle, neutrals on a φ scale, states, statuses, light and dark, contrast checked) and put its values in the primitive and semantic tokens below. **⚠️ Fallback**: if unavailable → `⚠️ golden-palette unavailable — palette to compose by hand, contrast to check`.
 
 ```markdown
 ## Token Architecture — [Product/DS]

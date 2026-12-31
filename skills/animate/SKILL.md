@@ -38,6 +38,10 @@ matched_by: explicit
 fallback:   false
 ```
 
+## Above a clip: `short-video-studio`
+
+For a full video (story, voice, sound, captions, 30 to 70 s), call the Skill tool with `short-video-studio`. It picks the route and comes back here for the 2 to 4 s shots. For an open subject or movement, call the Skill tool with `antialgorithm` (`visual`). **⚠️ Fallback**: if `antialgorithm` is not available → note `⚠️ antialgorithm not available` and offer the obvious choice first, then one alternative that differs in kind.
+
 ## Workflow
 
 ### Phase 1 — Input dispatch

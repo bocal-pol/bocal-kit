@@ -33,6 +33,20 @@ Target: [TARGET]
 > `agents/frontend-agent.md` — same rules, to be mapped onto Flutter widgets/React
 > Native components, never duplicated here.
 
+## Mandatory authentication — sign-in
+
+Rule: section "Mandatory authentication — projects with user accounts" of `CLAUDE.md` ([ADR 0085](../docs/adr/0085-mandatory-authentication.md)): confirmed email, leaked-password check, 12 characters with composition, CAPTCHA at sign-up, automatic sign-out, API keys restricted to the domain, fraud detection. Each item has an automated test.
+
+## Mandatory baseline — user accounts
+
+Rule: section "Mandatory baseline — projects with user accounts" of `CLAUDE.md` ([ADR 0083](../docs/adr/0083-baseline-for-projects-with-user-accounts.md)).
+
+- **Privacy policy**: link in the settings and on the signup screen.
+- **"My data"**: delete the account and export; explicit confirmation with the real names of the affected items (ADR 0012).
+- **"Subscription"**: cancel online, in as many clicks as signup (if payments exist).
+- **Accessibility**: `accessibility-lead` WCAG 2.1 AA audit on these screens before "done".
+- **Passwords**: `type="password"` field with the right content type; never stored or logged on the client.
+
 ## Phase 1 — Plan (EnterPlanMode)
 
 Via AskUserQuestion, collect:
@@ -59,6 +73,10 @@ ExitPlanMode before any execution.
 **React Native**: read `package.json` to detect the RN version, Expo or bare, state management (Zustand, Redux Toolkit), navigation (React Navigation, Expo Router), tests (Jest, Detox).
 
 ## Phase 3 — Conditional dispatch
+
+**Apple target** (`apple-design`): for any mobile app that targets iOS (Flutter and React Native included), call the Skill tool with `apple-design` before you code the screens and for the review: tab bar, sheets, safe areas, Dynamic Type, 44 pt targets, Liquid Glass only on the functional layer. On a native target, the system type scale wins over any imposed scale. **⚠️ Fallback**: if unavailable → `⚠️ apple-design unavailable — platform conventions to check by hand`.
+
+**Motion** (`ui-motion`): before you add or change an animation, a transition, a hover or press state, or a gesture (menu, modal, drawer, toast, button), call the Skill tool with `ui-motion`. In React Native the same decision sequence applies (Reanimated, Gesture Handler). The gesture tracks the finger and stays interruptible. **⚠️ Fallback**: if unavailable → `⚠️ ui-motion unavailable — motion values to check by hand`.
 
 ### 3a — Build (--build)
 

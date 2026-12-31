@@ -308,10 +308,34 @@ modules), not just the lines.
 
 Skip, and say so in one line in the plan: rename or an obvious isolated fix, a mechanical change with no ambiguity (dependency bump, typo), alignment already done in this session for this task. When in doubt between "fix" and "feature", align: an unneeded alignment costs one question, a missing one costs a rework. `--full` calls `upfront-alignment` in B1: do not double it.
 
+**Long investigation of shipped software** (analysis of an executable, an APK, an Electron app, a network capture; an audit larger than one context window): call the Skill tool with `evidence-trail` — brief, plan, hypotheses, findings with evidence and handoff written in `.claude/tmp/`. Only in an authorized frame. **⚠️ Fallback**: if `evidence-trail` is unavailable, keep these five sections in the reply.
+
 **For bug fixes** (`--fix`, or a dev fixing something): call the Skill tool with `debug` —
 reproduce → minimize → ranked hypotheses → instrument → fix → regression test → cleanup.
 
 **Modern web** (`modern-web-guidance`): before you launch the agent of a mode that writes HTML, CSS, or client-side JS (`--frontend`, `--design`, `--auto`, and `--full` when the target has a web interface), the agent calls the Skill tool with `modern-web-guidance`. It reads the up-to-date guide of each platform capability it touches (modal, popover, form, dark mode, transitions, performance). Skip for a backend, a script, infra, or tooling, and for a fix with no platform capability. The skill asks for consent before its first call (external CLI through `npx`, telemetry off, pinned version). Respect a refusal and use the fallback. **⚠️ Fallback**: if unavailable, use native primitives with established support and a fallback, and announce it in one line.
+
+**Golden palette** (`golden-palette`): in every mode that calls the design skills (`--frontend`, `--design`, `--auto`, and `--full` at step B3), the agent call the Skill tool with `golden-palette` as soon as a primary color is known and the project palette must be built or completed. `design-agent` does it in Phase 4d, before `design-system`. **⚠️ Fallback**: if unavailable → note `⚠️ golden-palette unavailable` and compose the palette by hand.
+
+**Motion and layout shift** (`ui-motion`, `fix-layout-shift`): in every mode that builds an interface (`--iris`, `--frontend`, `--mobile`, `--auto` and `--full` at step B3), the agent calls the Skill tool with `ui-motion` before you add or change an animation, a transition, a hover or press state, or a gesture (menu, modal, drawer, toast, button), and with `fix-layout-shift` before it declares a screen done. `design-agent` sets the motion in its specs, `frontend-agent` writes it and measures the shifts, `mobile-agent` applies it in React Native or Flutter. A reference clone, outside the repository, is offered with consent (INSTALL.md section 4j). **⚠️ Fallback**: if unavailable → `⚠️ ui-motion unavailable — motion values to check by hand`. **⚠️ Fallback**: if unavailable → `⚠️ fix-layout-shift unavailable — layout shifts not measured`.
+
+**Apple target** (`apple-design`): when the target is iOS, iPadOS or macOS (native, Flutter or React Native on iOS), or when the user asks for an Apple style, Liquid Glass or a review against the HIG, the agent calls the Skill tool with `apple-design` (review, improvement or build). `design-agent` does it before 4b, `frontend-agent` before it codes a web screen in Apple style, `mobile-agent` before it codes an iOS screen. It asks for consent before it clones the reference repository (outside the repository, INSTALL.md section 4i). **⚠️ Fallback**: if unavailable → `⚠️ apple-design unavailable — platform conventions to check by hand`.
+
+**Golden proportions** (`golden-layout`): in every mode that calls the design skills or builds a page (`--iris`, `--frontend`, `--auto` and `--full` at step B3), the agent calls the Skill tool with `golden-layout` before the wireframes and before the code: hard proportion rules on all surfaces, golden spiral of the hero on a landing page (Persuade, Experience). `design-agent` does it before 4b, `frontend-agent` before it codes a screen. **⚠️ Fallback**: if unavailable → `⚠️ golden-layout unavailable — apply the proportions from the skill table, spiral not verified`.
+
+**Icons** (`icon-design`): in every mode that calls the design skills or builds an interface (`--iris`, `--frontend`, `--auto`, and `--full` at step B3), the agent calls the Skill tool with `icon-design` while the design is built, to draw the icons the project's own family needs. `design-agent` does this in Phase 4d. `frontend-agent` does it before coding a screen. **⚠️ Fallback**: if unavailable → `⚠️ icon-design unavailable — Lucide icons as fallback, marked "to draw"`.
+
+**Page footer** (`footer-design`): in every mode that calls the design skills or builds an interface (`--frontend`, `--design`, `--auto`, and `--full` at step B3), the agent calls the Skill tool with `footer-design` as soon as the project has a footer to design or to build. `design-agent` does it in Phase 4h-4, `frontend-agent` before it codes a layout. **⚠️ Fallback**: if unavailable → note `⚠️ footer-design unavailable` and continue with a footer built from the project tokens.
+
+**Creative choices** (`antialgorithm`): in every mode where a creative choice is left to the agent (`--iris`: style, composition, concept, hooks; `--frontend`: unspecified layout; `--arcade`: idea and mechanic; `--auto` and `--full` at step B3), the agent calls the Skill tool with `antialgorithm` **before** the choice is fixed, not after: `design-agent` does it in Phase 4b-0, `frontend-agent` before it codes a screen with no spec, `game-dev-agent` in 3b-bis, `public-communications-agent` before it writes a name or a slogan. Skip: backend, infra, data and security modes, non-creative persona modes, an obvious fix, and everything that `DESIGN.md`, `PRODUCT.md` or the user already fixed. **⚠️ Fallback**: if it is not available → note `⚠️ antialgorithm not available` and offer an alternative that differs in kind from the obvious one.
+
+**Scroll pages** (`scroll-pages`): in `--iris`, `--frontend`, `--auto` and `--full` at step B3, when the surface is a landing page, showcase page or hero (Persuade/Experience), `design-agent` calls the Skill tool with `scroll-pages` in Phase 4b-0 for the scroll moment and the spec, then `frontend-agent` calls it before it codes, with the checkpoint capture before delivery. Skip for Operate and Read. **⚠️ Fallback**: if it is not available → `⚠️ scroll-pages not available` and a classic page of sections.
+
+**Hero converts** (`hero-conversion`): in `--iris`, `--frontend`, `--auto` and `--full` at step B3, on any page with an entry hero (landing first, Experience home page, portfolio), `design-agent` calls the Skill tool with `hero-conversion` in Phase 4b-0 to judge the headline, button, proof and image against the 5-second test, then `frontend-agent` rechecks it on the final copy before delivery. Never invented social proof. **⚠️ Fallback**: if it is not available → `⚠️ hero-conversion not available` and check the 5-second test by hand.
+
+**Short video** (`short-video-studio`): when the request contains an animation, a short, a Reel or a vertical video, `design-agent` calls the Skill tool with `short-video-studio` (Phase 4i); it picks the route and calls `animate` or `animate-lemo` for a clip. Any spend (voice, paid service) waits for the explicit approval of the user. **⚠️ Fallback**: if it is not available → `⚠️ short-video-studio not available` and offer `animate`.
+
+**Logo** (`logo-design`): in `--socle` and in `--iris`/`--auto`/`--full` when a new development has **no existing logo** (check first in the project's design folder — `design/`, `logo.svg`, `docs/logo*`, `DESIGN.md` — before calling the skill; an existing logo is never rebuilt without an explicit request), `project-bootstrap-agent`/`design-agent` calls the Skill tool with `logo-design` in fast track: a short brief from what is already known (name, business, adjectives), 3 concepts, black SVG construction, testing, then the full kit directly if nobody is available to validate the checkpoint — flagged in that case as not validated by a human in the phase report. **⚠️ Fallback**: if it is not available → `⚠️ logo-design not available — logo to build by hand` and follow only the skill's principles and red flags.
 
 **Working branch** (`git-workflow`, ADR 0079): before any code, read `git branch --show-current`. If the branch is `main` or `master`: run `git checkout develop && git pull origin develop` **before** you launch the stack agent. An isolated work item can live on a **local** branch `feature/<slug>` (optional, never pushed: GitHub carries only `develop` and `main`). No commit on `main`. The work is integrated locally into `develop`, which is pushed after a green `pr-gate.sh`. Call the Skill tool with `git-workflow` if the git hooks of the project are missing.
 
@@ -717,6 +741,11 @@ WHILE (P0/P1 bugs OR P0/P1 GDPR violations OR P0/P1 security findings):
          legal-notice.md, terms.md/sales-terms.md. If absent at the end of C2 on a project with
          public exposure, log them as a P1 item in the GDPR tracker rather than closing the loop.
 
+       → Mandatory baseline: if the project has user accounts, check the six items of the section
+         "Mandatory baseline — projects with user accounts" of CLAUDE.md (privacy policy, data deletion,
+         cancellation, breach response plan, hashing) and invoke accessibility-lead on the touched
+         screens. A missing item = P1 in the tracker, never "done".
+
   C3 — Security (security-agent)
        → Agent(subagent_type: "security-agent", prompt: target + cumulative context)
          (includes the declared-vs-implemented matrix, the SSO S1–S10
@@ -791,7 +820,10 @@ Two invocation mechanisms depending on the step's nature — don't confuse them:
 | D4 | Memory | `memory-ritual` | Always — Call the Skill tool with `memory-ritual` | ⚠️ Skip |
 | D5 | Pedagogical wrap-up | `explain-diff` | Always — Call the Skill tool with `explain-diff`, passing it the mode used, the agents launched, and the decisions made during the run | ⚠️ Skip |
 | D6 | Environment retrospective (consolidation — continuous capture already active in phases B/C) | `friction-retro` | Always — Call the Skill tool with `friction-retro` | ⚠️ Skip |
+| D6.5 | Anti-copy obfuscation (client artifact, proprietary project) | `bla` | If the app ships a proprietary client artifact (Electron, native binary, APK, WASM) — Call the Skill tool with `bla` | ⚠️ Skip |
 | D7 | Chained delivery | `ship-chain` | Always in `--full` when code is committed — Call the Skill tool with `ship-chain` (merge to `main` on explicit request only) | ⚠️ Skip + commands by hand |
+
+**D6.5**: silent skip for a pure backend, an API with no distributed artifact, or an open-source project — `bla` says so itself and steps back if called outside its scope.
 
 **D0 and the rest of loop C**: if `threat-intelligence` (D0) finds an active CVE (an affected
 version overlapping the stack in place), it's logged in `BACKLOG.md` (SEC section) as an ordinary
@@ -967,6 +999,13 @@ Dispatch: `Agent(subagent_type: "sprint-agent", prompt: "Goal: <value provided>"
 
 **Expected output**: an estimated backlog + deliverable tracking
 **⚠️ Fallback**: invoke `estimator` directly then note the missing skills
+
+#### `--bla`
+
+Call the Skill tool with `bla` directly (standalone, outside `--full`), to harden an already-produced build artifact.
+
+**Expected output**: dry-run report, then hardened, then promoted if accepted, then the test result after promotion
+**⚠️ Fallback**: say that `npx`/Node is required and offer to continue without hardening
 
 #### `--ship [--stop-at develop|main]`
 
@@ -1510,7 +1549,7 @@ Dispatch: `Agent(subagent_type: "data-agent", prompt: "SCOPE: <value provided �
 Dispatch: `Agent(subagent_type: "design-agent", prompt: "DESCRIPTION: <value provided — otherwise "current project">")` — see *Dispatch convention* (Phase 2).
 
 **Expected output**: a consolidated report `design/design-agent/YYYY-MM-DD_design-report.md` + artifacts per dimension under `design/`
-**⚠️ Fallback**: if the agent file isn't found or the agent fails, invoke the skill matching the highest-priority dimension directly and display the available dimension list: `ux-researcher`, `ux-designer`, `ux-writer`, `design-system`, `service-designer`
+**⚠️ Fallback**: if the agent file isn't found or the agent fails, invoke the skill matching the highest-priority dimension directly and display the available dimension list: `ux-researcher`, `ux-designer`, `ux-writer`, `design-system`, `service-designer`, `footer-design`, `golden-palette`, `icon-design`
 
 #### `--diagram [description]`
 

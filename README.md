@@ -151,6 +151,23 @@ Invoke them directly:
 
 ---
 
+## Game-dev entry point (`/game-dev`)
+
+Dedicated game-development front door, equivalent to `/team-dev --game-dev` but without a detour
+through the root — reserved for requests clearly scoped to game development (for a project that
+mixes game development with another domain, go through `/team-dev`):
+
+```bash
+/game-dev <description>                    # full studio request -> game-dev-agent
+/game-dev --engine <engine> <description>  # engine already known, skips detection
+/game-dev --polish [context]               # final visual polish pass (technical-artist 3bis)
+/game-dev --lib <library> [context]        # physics | vfx | navmesh | materials | animation | mesh | noise | render
+/game-dev --ask <skill> [context]          # invoke a catalog skill directly
+/game-dev --ship [--stop-at develop|main]  # full ship chain (ship-chain)
+```
+
+---
+
 ## team-dev modes
 
 Short aliases are accepted in place of the long mode (e.g. `/team-dev -back` = `/team-dev --backend`).
@@ -359,6 +376,20 @@ To create your own: `/po-creator`, which adds the agent and its registry entry.
 | `ux-researcher` | User testing, behavioral personas, journey maps, Nielsen heuristics |
 | `ux-designer` | Mermaid wireframes, user flows, UI token specs, micro-interactions, a11y |
 | `ux-details-audit` | Small UX defect hunt on the real rendering: text on edges, touch targets, orphans, cut icons, overflows |
+| `golden-palette` | Full palette derived from one primary color with the golden ratio: golden angle, neutrals on a φ scale, light and dark, contrast checked by script |
+| `golden-layout` | Page proportions with the golden ratio and Fibonacci: spacing, type in ratio √φ, 8 / 5 / 3 grid, 61.8 / 38.2 split, golden spiral of the hero |
+| `apple-design` | Reviews, improves and builds interfaces against the Apple Human Interface Guidelines, translated for Flutter, React Native, Tauri and Electron |
+| `ui-motion` | Interface motion: decides if an element must animate, then sets curve, duration, spring, interruption and reduced motion; reviews, choreographs, gestures |
+| `fix-layout-shift` | Finds and fixes layout shifts, with a before and after video proof |
+| `evidence-trail` | Evidence-based investigation of a binary, an APK or a shipped app, with working memory that outlives the context |
+| `bla` | Hardens a proprietary build artifact against copying and reverse engineering before shipping |
+| `icon-design` | The project's own icon family: choose Concepts, draw SVG, Calibration specimen, script audit; Lucide as fallback |
+| `antialgorithm` | Stops the average first creative choice: forces other axes, history of past picks, deliberate moves |
+| `scroll-pages` | Scroll pages for Persuade and Experience surfaces: moment, spec, eight patterns, capture at checkpoints |
+| `hero-conversion` | Audits and rewrites a hero for conversion: 5-second test, 4 mandatory elements (headline, button, proof, image), never invented social proof |
+| `logo-design` | Professional logo design in 7 phases: discovery, concepts, geometric SVG construction, testing (scale, reversed, shelf), full kit; library of 1400+ reference logos (study only) |
+| `short-video-studio` | Short vertical video: script, sound, captions, review at 8.5; routes to `animate` or the 3D story engine |
+| `footer-design` | Polished footer that fits the site: archetype by surface mode, content from the sitemap, project tokens and voice, integrated legal strip |
 | `skill-gap-analyzer` | Analysis of past sessions: missing skills, skills to change, Notion report |
 | `ship-chain` | Chained delivery: develop PR, main PR, mirrors, branch cleanup (`team-dev --ship`) |
 | `goldfish-review` | Review of a design doc by reviewers without conversation history in 5 steps (`goldfish-*` family: brainstorm, draft, review-loop, resolve, lite, drift-report, bootstrap — derived from the Elephant-Goldfish Model, Apache-2.0) |
@@ -415,6 +446,14 @@ Thirteen skills from [instagram-agent-skill](https://github.com/Jakeschincariol/
 | `technical-artist` | HLSL/GLSL shaders (Godot/Unity), particle systems, visual optimization |
 | `game-designer` | Balancing, progression curves, juiciness (coyote time, screenshake) |
 | `physics-engineer` | Vectors, quaternions, ballistics, guided projectiles, IK |
+| `jolt-physics` | Deterministic/multithreaded 3D physics engine in C++ (MIT) — custom engine or alternative to native physics |
+| `effekseer` | Visually authored 2D/3D VFX, cross-engine (MIT) — Godot/Unity/Unreal/bgfx |
+| `recast-navigation` | Navmesh generation + A* pathfinding (zlib) — custom engine or need outside the native API |
+| `material-maker` | Node-based procedural PBR textures and materials (MIT) — feeds the final visual polish pass |
+| `ozz-animation` | Data-oriented runtime skeletal animation (MIT) — custom engine |
+| `meshoptimizer` | Mesh optimization, LOD generation, compression (MIT) |
+| `fastnoiselite` | Perlin/Simplex/Worley procedural noise (MIT) — already native in Godot 4 |
+| `bgfx-rendering` | Low-level cross-platform rendering for a custom engine (BSD-2-Clause) |
 
 ### ICT — Network & Infrastructure
 
